@@ -14,7 +14,7 @@
 static uint8_t rxbuf[TEST_MAX];
 
 // Matches netboot.c / netboot_server.py defaults (this PC = 192.168.1.200).
-static const uint8_t mac[6] = {0x02, 0x4d, 0x4b, 0x52, 0x46, 0x01};
+static const uint8_t mac[6] = {0x02, 0x4d, 0x4b, 0x52, 0x10, 0x01};
 static const uint8_t ip[4] = {192, 168, 1, 199};
 static const uint8_t gw[4] = {192, 168, 1, 1};
 static const uint8_t sub[4] = {255, 255, 255, 0};

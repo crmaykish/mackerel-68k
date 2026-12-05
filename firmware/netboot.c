@@ -10,8 +10,14 @@
 #define NETBOOT_GATEWAY     192, 168, 1, 1
 #define NETBOOT_NETMASK     255, 255, 255, 0
 #define NETBOOT_SERVER_PORT 5000
-// 02=locally-administered unicast; 4D4B5246="MKRF"; 01=unit#
-#define NETBOOT_MAC         0x02, 0x4d, 0x4b, 0x52, 0x46, 0x01  
+// 02 = locally administered unicast, 4D4B52 = "MKR", then a byte per board type, then the unit number
+#if defined(MACKEREL_10)
+#define NETBOOT_MAC         0x02, 0x4d, 0x4b, 0x52, 0x10, 0x01
+#elif defined(MACKEREL_F)
+#define NETBOOT_MAC         0x02, 0x4d, 0x4b, 0x52, 0x46, 0x01 // 0x46 = 'F'
+#else
+#error "No netboot MAC for this board"
+#endif
 // =================================================================
 
 // W5500 register/connect calls take octet arrays, so expand the macros into them.
