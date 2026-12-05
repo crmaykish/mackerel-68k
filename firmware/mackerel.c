@@ -17,6 +17,17 @@ void set_interrupts(bool enabled)
     }
 }
 
+bool load_fits(uint32_t addr, uint32_t len)
+{
+#ifdef LOAD_END
+    return addr <= LOAD_END && len <= LOAD_END - addr;
+#else
+    (void)addr;
+    (void)len;
+    return true;
+#endif
+}
+
 void set_exception_handler(unsigned char exception_number, void (*exception_handler)())
 {
 #ifdef MACKEREL_30

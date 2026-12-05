@@ -49,6 +49,7 @@
 #define SPI2_BASE 0xFFFC00 // slot 4: tiny_spi master (W5500 NIC)
 #define WS2812_BASE 0xFFFE00 // slot 6: onboard WS2812B RGB LED
 #define PROGRAM_START 0x400
+#define LOAD_END 0x7F0000 // loaded images must end here: the bootloader's stack is in the top 64 KB of SDRAM
 #define CPU_CLK_HZ 32400000UL
 // fx68k 68000; estimate matching Mackerel-10's 68000 -- calibrate if sleep_*() timing matters
 #define SLEEP_CYCLES_PER_LOOP 40
@@ -67,6 +68,9 @@
 
 // Enable/disable CPU interrupts
 void set_interrupts(bool enabled);
+
+// True if len bytes loaded at addr stay below LOAD_END (always true on boards without one)
+bool load_fits(uint32_t addr, uint32_t len);
 
 // Assign a handler function to an exception number (0x00 - 0xFF)
 void set_exception_handler(unsigned char exception_number, void (*exception_handler)());

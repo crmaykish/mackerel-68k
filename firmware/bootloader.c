@@ -27,7 +27,7 @@
 #include "netboot.h" // network boot over the W5500
 #endif
 
-#define VERSION "0.10.3"
+#define VERSION "0.10.4"
 
 #define INPUT_BUFFER_SIZE 32
 
@@ -465,6 +465,13 @@ static int load_named_file(fat16_boot_sector_t *bs, fat16_dir_entry_t *files,
         if (strncmp(filename, name12, 12) != 0)
             continue;
 
+        if (!load_fits(addr, files[i].file_size))
+        {
+            printf("\r\n%s is too large to load at 0x%lX (%ld bytes)\r\n",
+                   name12, (unsigned long)addr, files[i].file_size);
+            return -1;
+        }
+
         printf("\r\nReading %s (%ld bytes) into RAM at 0x%lX...\r\n",
                name12, files[i].file_size, (unsigned long)addr);
 
@@ -642,12 +649,19 @@ void handler_ymodem(uint32_t addr)
         addr = PROGRAM_START;
     }
 
-    // TODO properly calculate max buffer size based on available RAM
-#ifdef MACKEREL_08
+#if defined(MACKEREL_08)
     uint32_t bufsz = 0x300000; // 3MB
+#elif defined(LOAD_END)
+    uint32_t bufsz = addr < LOAD_END ? LOAD_END - addr : 0;
 #else
     uint32_t bufsz = 0x800000; // 8 MB
 #endif
+
+    if (bufsz == 0)
+    {
+        printf("ERROR: 0x%lx is above the load limit\r\n", (unsigned long)addr);
+        return;
+    }
 
     printf("Ready to receive at 0x%lx over YMODEM...\r\n", (unsigned long)addr);
 

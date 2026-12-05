@@ -41,6 +41,11 @@ static bool netboot_blob(const char *name, uint32_t addr, uint32_t *len_out)
     }
     uint32_t len = ((uint32_t)lb[0] << 24) | ((uint32_t)lb[1] << 16) | ((uint32_t)lb[2] << 8) | lb[3];
     printf("%s: %lu bytes -> 0x%lX\r\n", name, (unsigned long)len, (unsigned long)addr);
+    if (!load_fits(addr, len))
+    {
+        printf("ERROR: %s is too large to load at 0x%lX\r\n", name, (unsigned long)addr);
+        return false;
+    }
     if (!w5500_tcp_recv((uint8_t *)addr, len))
     {
         printf("ERROR: %s data recv failed (short read)\r\n", name);
