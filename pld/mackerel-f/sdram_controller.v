@@ -39,7 +39,6 @@ module sdram_controller (
     reg         ctrl_rd, ctrl_wr, ctrl_refresh;
     reg  [22:0] ctrl_addr;
     reg  [7:0]  ctrl_din;
-    wire [31:0] ctrl_dout32;
     wire        ctrl_busy, ctrl_data_ready;
 
     sdram#(.FREQ(64_800_000)) u_ctrl (
@@ -48,7 +47,7 @@ module sdram_controller (
         .resetn(rst_n),
         .rd(ctrl_rd), .wr(ctrl_wr), .refresh(ctrl_refresh),
         .addr(ctrl_addr), .din(ctrl_din),
-        .dout(), .dout32(ctrl_dout32),
+        .dout(), .dout32(),
         .data_ready(ctrl_data_ready), .busy(ctrl_busy),
         .SDRAM_DQ(IO_sdram_dq),
         .SDRAM_A(O_sdram_addr),
@@ -61,6 +60,13 @@ module sdram_controller (
         .SDRAM_CKE(O_sdram_cke),
         .SDRAM_DQM(O_sdram_dqm)
     );
+
+    // register the SDRAM's data pins - rdata/rdata32 take this value one cycle later
+    reg        dq_ready_q;
+    always @(posedge clk) begin
+        dq_q <= IO_sdram_dq;
+        dq_ready_q <= ctrl_data_ready;
+    end
 
     // ---- refresh timer: one auto-refresh every ~5 us (>= 4096 per 64 ms) ----
     localparam [8:0] REFRESH_INT = 9'd340;   // ~5.2 us @ 64.8 MHz (well under the 15.6 us max)
@@ -111,10 +117,10 @@ module sdram_controller (
                 // !ctrl_rd/!ctrl_wr/!ctrl_refresh: don't sample busy until the
                 // command pulse has cleared (busy only rises the cycle after it).
                 S_RD: begin
-                    if (ctrl_data_ready) begin
-                        rdata <= addr[1] ? {ctrl_dout32[23:16], ctrl_dout32[31:24]}
-                                         : {ctrl_dout32[7:0],   ctrl_dout32[15:8]};
-                        rdata32 <= ctrl_dout32;
+                    if (dq_ready_q) begin
+                        rdata <= addr[1] ? {dq_q[23:16], dq_q[31:24]}
+                                         : {dq_q[7:0],   dq_q[15:8]};
+                        rdata32 <= dq_q;
                     end
                     if (!ctrl_rd && !ctrl_busy) begin dtack <= 1'b1; state <= S_ACK; end
                 end
