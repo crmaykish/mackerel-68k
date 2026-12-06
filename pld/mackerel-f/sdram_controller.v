@@ -62,6 +62,7 @@ module sdram_controller (
     );
 
     // register the SDRAM's data pins - rdata/rdata32 take this value one cycle later
+    reg [31:0] dq_q;
     reg        dq_ready_q;
     always @(posedge clk) begin
         dq_q <= IO_sdram_dq;
