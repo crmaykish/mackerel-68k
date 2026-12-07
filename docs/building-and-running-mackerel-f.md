@@ -13,7 +13,8 @@ firmware [Makefile](../firmware/Makefile)).
 ## Prerequisites
 
 - **Gowin EDA** (the free "Education" edition is fine) for synthesis and place &
-  route. The build calls its command-line tool, `gw_sh`.
+  route. The build runs its command-line tool, `gw_sh`, from your `PATH`, so add
+  Gowin's `IDE/bin` to it.
 - **[oss-cad-suite](https://github.com/YosysHQ/oss-cad-suite-build)** for
   `openFPGALoader` (loads the bitstream over the onboard JTAG) and, optionally,
   `iverilog`/`vvp`.

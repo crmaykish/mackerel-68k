@@ -1,5 +1,4 @@
-# Path to Quartus installation (override with `make QUARTUS_HOME=/path/to/quartus`)
-QUARTUS_HOME ?= ~/altera/13.0sp1/quartus
+# Quartus II 13.0sp1 tools, found on PATH (add its quartus/bin)
 
 # Project name (without .qpf/.qsf extensions)
 PROJECT := system_controller
@@ -11,12 +10,12 @@ OUTPUT_DIR := output_files
 TARGET_FILE := $(OUTPUT_DIR)/$(PROJECT).pof
 
 # Tools
-MAP := $(QUARTUS_HOME)/bin/quartus_map
-FIT := $(QUARTUS_HOME)/bin/quartus_fit
-ASM := $(QUARTUS_HOME)/bin/quartus_asm
-STA := $(QUARTUS_HOME)/bin/quartus_sta
-PGM := $(QUARTUS_HOME)/bin/quartus_pgm
-JTAGCONFIG := $(QUARTUS_HOME)/bin/jtagconfig
+MAP := quartus_map
+FIT := quartus_fit
+ASM := quartus_asm
+STA := quartus_sta
+PGM := quartus_pgm
+JTAGCONFIG := jtagconfig
 
 # Default target: build everything
 all: $(TARGET_FILE)

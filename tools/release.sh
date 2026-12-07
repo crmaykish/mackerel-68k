@@ -17,9 +17,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$SCRIPT_DIR/.." && pwd)"
 FW="$REPO/firmware"
 
-export PATH="$PATH:$HOME/x-tools/m68k-mackerel-elf/bin"   # bare-metal toolchain
-QUARTUS_MAP="$HOME/altera/13.0sp1/quartus/bin/quartus_map"
-GWSH="$HOME/Gowin_EDA/IDE/bin/gw_sh"
+# Tools are found on PATH. The bare-metal toolchain may also be in crosstool-ng's default location.
+command -v m68k-mackerel-elf-gcc >/dev/null || export PATH="$PATH:$HOME/x-tools/m68k-mackerel-elf/bin"
+if ! command -v m68k-mackerel-elf-gcc >/dev/null; then
+    echo "ERROR: m68k-mackerel-elf-gcc not found on PATH or in ~/x-tools/m68k-mackerel-elf/bin" >&2
+    exit 1
+fi
+# The toolchain's install directory, where crosstool-ng keeps its licences and newlib's headers
+TC_DIR="$(dirname "$(dirname "$(readlink -f "$(command -v m68k-mackerel-elf-gcc)")")")"
 
 # Version from the firmware, dated today; output always goes to dist/.
 VERSION="$(grep -oE '#define VERSION "[^"]+"' "$FW/bootloader.c" | grep -oE '[0-9][^"]*')"
@@ -73,8 +78,8 @@ build_bootloader() {
 #   $1 project dir (rel to repo)  $2 project/pof basename  $3 release name  $4 extra make args
 build_cpld() {
     local dir="$1" proj="$2" name="$3" margs="${4:-}"
-    if [ ! -x "$QUARTUS_MAP" ]; then
-        fail "$name -- Quartus not found at $QUARTUS_MAP"; return
+    if ! command -v quartus_map >/dev/null; then
+        fail "$name -- Quartus (quartus_map) not found on PATH"; return
     fi
     local log="/tmp/rel_cpld_$(echo "$name" | tr -c 'A-Za-z0-9' _).log"
     echo "  building $name (Quartus)..."
@@ -109,15 +114,15 @@ build_mackf() {
     fi
     stage "$FW/bootloader.bin" "mackerel-f-bootloader-$STAMP.bin"
 
-    if [ ! -x "$GWSH" ]; then
-        fail "mackerel-f bitstream -- Gowin (gw_sh) not found at $GWSH"; return
+    if ! command -v gw_sh >/dev/null; then
+        fail "mackerel-f bitstream -- Gowin (gw_sh) not found on PATH"; return
     fi
     if ! "$REPO/pld/mackerel-f/get_cores.sh" --check >/tmp/rel_cores.log 2>&1; then
         fail "mackerel-f bitstream -- cores not at their pinned commits (see /tmp/rel_cores.log)"; return
     fi
     echo "  synthesizing mackerel-f bitstream (Gowin)..."
     cp "$FW/bootloader.hex" "$REPO/pld/mackerel-f/rom.hex"
-    if ( cd "$REPO/pld/mackerel-f" && PATH="$HOME/oss-cad-suite/bin:$PATH" make ) >/tmp/rel_mackf_synth.log 2>&1; then
+    if ( cd "$REPO/pld/mackerel-f" && make ) >/tmp/rel_mackf_synth.log 2>&1; then
         stage "$REPO/pld/mackerel-f/impl/pnr/mackerel_f.fs" "mackerel-f-$STAMP.fs"
     else
         fail "mackerel-f bitstream -- Gowin synth failed (see /tmp/rel_mackf_synth.log)"
@@ -150,7 +155,7 @@ build_mackf
 # crosstool-ng under share/licenses. The OpenCores cores carry their notice in each
 # source file's header; that block must accompany any derivative work.
 echo "-- licences --"
-TCLIC="$HOME/x-tools/m68k-mackerel-elf/share/licenses"
+TCLIC="$TC_DIR/share/licenses"
 mkdir -p "$STAGE/licenses"
 stage "$REPO/LICENSE"                         "licenses/mackerel-68k-MIT.txt"
 stage "$TCLIC/newlib/COPYING.NEWLIB"          "licenses/newlib-COPYING.NEWLIB.txt"
@@ -274,10 +279,10 @@ EOF
 
 # A core's commit, or "unknown" if it isn't a git checkout
 core_rev() { git -C "$CORES/$1" describe --always --abbrev=12 --dirty 2>/dev/null || echo unknown; }
-NEWLIB="$(grep -rhoE --include=_newlib_version.h '_NEWLIB_VERSION "[^"]+"' "$HOME/x-tools/m68k-mackerel-elf" 2>/dev/null | head -1 | cut -d'"' -f2)"
+NEWLIB="$(grep -rhoE --include=_newlib_version.h '_NEWLIB_VERSION "[^"]+"' "$TC_DIR" 2>/dev/null | head -1 | cut -d'"' -f2)"
 GCC="$(m68k-mackerel-elf-gcc --version 2>/dev/null | head -1)"
 GALASM="$(galasm 2>&1 | head -1)"
-QUARTUS="$("$QUARTUS_MAP" --version 2>/dev/null | grep -m1 -oE 'Version [0-9.]+ Build [0-9]+' | sed 's/^Version //')"
+QUARTUS="$(quartus_map --version 2>/dev/null | grep -m1 -oE 'Version [0-9.]+ Build [0-9]+' | sed 's/^Version //')"
 GOWIN="$(grep -m1 'Tool Version' "$REPO/pld/mackerel-f/impl/pnr/mackerel_f.rpt.txt" 2>/dev/null | sed 's/.*: *//')"
 # Values never contain "|", so it is safe as the sed delimiter
 sed -i -e "s|@STAMP@|$STAMP|g" -e "s|@COMMIT@|$COMMIT|g" -e "s|@NEWLIB@|${NEWLIB:-unknown}|g" \

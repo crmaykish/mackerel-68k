@@ -3,6 +3,16 @@ AS = m68k-mackerel-elf-as
 LD = m68k-mackerel-elf-ld
 OBJCOPY = m68k-mackerel-elf-objcopy
 
+# The toolchain on PATH, or in crosstool-ng's default location
+ifeq ($(shell command -v $(CC)),)
+export PATH := $(PATH):$(HOME)/x-tools/m68k-mackerel-elf/bin
+ifeq ($(shell PATH="$(PATH)" command -v $(CC)),)
+ifneq ($(filter-out clean,$(or $(MAKECMDGOALS),all)),)
+$(error $(CC) not found on PATH or in ~/x-tools/m68k-mackerel-elf/bin)
+endif
+endif
+endif
+
 BOARD = mack30
 
 ifeq ($(BOARD),mack30)

@@ -21,10 +21,10 @@ tar -C ~/x-tools -xf m68k-mackerel-elf-gcc16.1.0-x86_64-linux.tar.xz
 tar -C ~/x-tools -xf m68k-mackerel-linux-musl-gcc16.1.0-x86_64-linux.tar.xz
 tar -C ~/x-tools -xf m68k-mackerel-uclinux-uclibc-gcc16.1.0-x86_64-linux.tar.xz
 
-# add the one(s) you need to PATH, e.g.:
-export PATH="$PATH:$HOME/x-tools/m68k-mackerel-elf/bin"
-m68k-mackerel-elf-gcc --version
+~/x-tools/m68k-mackerel-elf/bin/m68k-mackerel-elf-gcc --version
 ```
+
+The Mackerel builds look for a toolchain on your `PATH` first and then in `~/x-tools/<tuple>/bin`, so with the toolchains extracted there you don't need to add them to `PATH`. Installed anywhere else, add each one's `bin/` to `PATH`.
 
 To build them from source instead, follow the rest of this document.
 

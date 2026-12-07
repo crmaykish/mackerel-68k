@@ -3,11 +3,14 @@ UART   = cores/uart16550/rtl/verilog
 SDRAM  = cores/sdram-tang-nano-20k/src
 SPI    = cores/tiny_spi/rtl/verilog
 TOP    = mackerel_f
-# QT_GPA_PLATFORM=offscreen is needed to run Gowin in headless mode (e.g. over SSH)
-GW       = QT_QPA_PLATFORM=offscreen LD_LIBRARY_PATH=$(HOME)/Gowin_EDA/IDE/lib $(HOME)/Gowin_EDA/IDE/bin/gw_sh
-LOADER   = $(HOME)/oss-cad-suite/bin/openFPGALoader
-IVERILOG = $(HOME)/oss-cad-suite/bin/iverilog
-VVP      = $(HOME)/oss-cad-suite/bin/vvp
+# Tools are found on PATH: Gowin's IDE/bin (gw_sh) and openFPGALoader/iverilog/vvp (e.g.
+# oss-cad-suite's bin). gw_sh needs Gowin's lib/ next to its bin/, and QT_QPA_PLATFORM=offscreen
+# to run headless (e.g. over SSH).
+GW_SH    := $(shell readlink -f "$$(command -v gw_sh)" 2>/dev/null)
+GW       = QT_QPA_PLATFORM=offscreen LD_LIBRARY_PATH=$(dir $(GW_SH))../lib $(GW_SH)
+LOADER   = openFPGALoader
+IVERILOG = iverilog
+VVP      = vvp
 BIT      = impl/pnr/$(TOP).fs
 
 # fx68k SystemVerilog sources
@@ -18,6 +21,7 @@ SRCS   = mackerel_f.v pll.v sdram_controller.v sdram_cache.v $(SDRAM)/sdram.v ua
 INPUTS = $(SRCS) $(TOP).cst $(TOP).sdc build.tcl microrom.mem nanorom.mem rom.hex
 
 $(BIT): $(INPUTS)
+	@test -n "$(GW_SH)" || { echo "gw_sh not found on PATH (add Gowin's IDE/bin)" >&2; exit 1; }
 	$(GW) build.tcl
 
 # Load the bitstream into SPI flash (persistent)
