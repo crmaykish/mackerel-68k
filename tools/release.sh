@@ -112,6 +112,9 @@ build_mackf() {
     if [ ! -x "$GWSH" ]; then
         fail "mackerel-f bitstream -- Gowin (gw_sh) not found at $GWSH"; return
     fi
+    if ! "$REPO/pld/mackerel-f/get_cores.sh" --check >/tmp/rel_cores.log 2>&1; then
+        fail "mackerel-f bitstream -- cores not at their pinned commits (see /tmp/rel_cores.log)"; return
+    fi
     echo "  synthesizing mackerel-f bitstream (Gowin)..."
     cp "$FW/bootloader.hex" "$REPO/pld/mackerel-f/rom.hex"
     if ( cd "$REPO/pld/mackerel-f" && PATH="$HOME/oss-cad-suite/bin:$PATH" make ) >/tmp/rel_mackf_synth.log 2>&1; then
@@ -248,7 +251,7 @@ Exception: `licenses/gcc-GPL-3.0.txt`, `licenses/gcc-runtime-library-exception.t
 All licence texts are in `licenses/`.
 
 The Mackerel-F bitstream also contains these third-party cores, fetched by
-`pld/mackerel-f/get_cores.sh` and built at the commits shown:
+`pld/mackerel-f/get_cores.sh` at the commits it pins:
 
 | Core | Upstream | Commit | Licence | Licence files |
 |------|----------|--------|---------|---------------|

@@ -27,12 +27,19 @@ firmware [Makefile](../firmware/Makefile)).
 ## Fetch the soft cores
 
 The third-party cores (fx68k, the uart16550 and tiny_spi OpenCores blocks, and the
-nand2mario SDRAM controller) are pulled in by a script rather than vendored:
+nand2mario SDRAM controller) are pulled in by a script rather than vendored. The script
+pins each core to the commit the current bitstream was built and tested with:
 
 ```sh
 cd pld/mackerel-f
-./get_cores.sh        # clones the cores into pld/mackerel-f/cores/
+./get_cores.sh            # clones each core into pld/mackerel-f/cores/ at its pinned commit
+./get_cores.sh --check    # fails unless every core is at its pinned commit, unmodified
 ```
+
+An existing checkout is never changed, only reported if it's on another commit. To move
+a core forward, check out the new commit in `cores/<name>`, rebuild and test on hardware,
+then update its pin in `get_cores.sh`. `tools/release.sh` runs `--check` and refuses to
+build a release bitstream from unpinned cores.
 
 ## Build the bootloader ROM and the bitstream
 
