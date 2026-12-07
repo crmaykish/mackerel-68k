@@ -44,7 +44,7 @@ In every command below, swap the board argument (`30`, `10`, `08`, or `f`) to ta
 
    Clone it next to `mackerel-68k`, in the same parent directory: the Mackerel-08 ROM image and the kernel release script build the bootloader from there.
 
-3. **Host tools.** `parted` + `mkfs.fat`/`mkfs.ext4` for preparing the storage media. Building the Mackerel-08 root filesystem also needs `genromfs` (on Arch it is in the AUR). `lrzsz` (the `lrzsz-sb` sender) is only needed for the YMODEM fallback described at the end. The `tools/install_reqs_*` scripts in the main repo install these.
+3. **Host tools.** `parted` + `mkfs.fat`/`mkfs.ext4` for preparing the storage media. Building the Mackerel-08 root filesystem also needs `genromfs` (on Arch it is in the AUR). `lrzsz` (the `lrzsz-sb` sender) is only needed for the YMODEM fallback described at the end. The `tools/install_reqs_*` scripts in the main repo install these. For the versions known to work, see [Tested Tool Versions](tested-tool-versions.md).
 
 ## Building
 

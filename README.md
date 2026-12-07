@@ -29,6 +29,7 @@ Three discrete boards are running today (68008, 68010, and 68030), with a 68040 
 3. [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md)
 4. [Building and Booting Linux on Mackerel](docs/building-linux-for-mackerel.md)
 5. [Building and Running Mackerel-F (FPGA)](docs/building-and-running-mackerel-f.md)
+6. [Tested Tool Versions](docs/tested-tool-versions.md)
 
 ## Hardware
 

@@ -6,7 +6,7 @@ NOTE: Make sure you have the [toolchain](building-the-mackerel-toolchains.md) se
 
 ## Tool locations
 
-Every build finds its tools on your `PATH`:
+Every build finds its tools on your `PATH` (for the versions known to work, see [Tested Tool Versions](tested-tool-versions.md)):
 
 | Tool | Used for | Add to `PATH` |
 |---|---|---|
