@@ -83,6 +83,10 @@ sudo bash install_disk.sh /dev/sdX 30     # IMAGE.BIN -> boot partition, rootfs 
 
 In every case the board reads the image off its storage device and starts Linux with the `boot` command - no host connection required beyond the serial console.
 
+### Rebooting
+
+Only Mackerel-F can reset itself from software: `reboot` restarts the whole system and returns to the bootloader. Mackerel-08, Mackerel-10 and the Mackerel-30 prototype have no software-controlled reset, so `reboot` prints `reboot: Restarting system` and the board stops there. Power-cycle it to restart. On Mackerel-30, run `sync` first, so everything written to the CF card's ext4 root is on the card before the power goes.
+
 ## Transferring the image over serial (fallback)
 
 Alternatively, the Linux image can be sent to the board over the serial console with YMODEM instead of reading it from storage. This avoids pulling the card, but it is **much slower** (the image is several MB at 115200 baud) and is really just a backup path. From the bootloader prompt:
