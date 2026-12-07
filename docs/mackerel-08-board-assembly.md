@@ -1,10 +1,10 @@
 # Building Mackerel-08
 
-This document describes the process to assemble and bring up Mackerel-08. It is up to date as of the [v1.1 hardware](../releases/mackerel-08/v1.1/) revision.
+This document describes the process to assemble and bring up Mackerel-08. It is up to date as of the [v1.1 hardware](https://github.com/crmaykish/mackerel-68k/releases/tag/mackerel-08-v1.1) revision.
 
 ## Parts
 
-Most of the passives and simpler components are standard values and readily available. Refer to the [BOM](../releases/mackerel-08/v1.1/mackerel-08-v1.1-BOM.csv) for a detailed list.
+Most of the passives and simpler components are standard values and readily available. Refer to the BOM in the [v1.1 hardware release](https://github.com/crmaykish/mackerel-68k/releases/tag/mackerel-08-v1.1) for a detailed list.
 
 The 3.3v regulator is an AP1084. There are several alternate part numbers that can be dropped in here as well, just confirm the pinout. This regulator is only required if 3.3v SPI devices are used. In all other cases, it can be omitted without impacting the core system functionality.
 
@@ -52,17 +52,17 @@ Once you have all the components and sockets soldered to the board, I recommend 
 
 ### Programming The Chips
 
-Download the bootloader ROM and the three JED files from the [release folder](../releases/mackerel-08/v1.1/).
+Download the ROM image (`mackerel-08-rom-*.bin`) from the latest [kernel release](https://github.com/crmaykish/mackerel-linux/releases) and the three JED files (`mackerel-08-*-decoder-*.jed`) from the latest [firmware release](https://github.com/crmaykish/mackerel-68k/releases). The ROM image holds the bootloader plus the read-only root filesystem Linux mounts from the ROM. The firmware release also has `mackerel-08-bootloader-*.bin`, the bootloader on its own, for bare-metal use only: Linux won't find its root filesystem without the full ROM image.
 
-Use `minipro` to flash the bootloader to the ROM chip:
+Use `minipro` to flash the ROM image to the ROM chip:
 
-`minipro -p SST39SF040 -s -w bootloader.bin`
+`minipro -p SST39SF040 -s -w mackerel-08-rom-*.bin`
 
 Similarly, each of the three PLDs can be programmed:
 
-1. `minipro -p "ATF22V10C(UES)" -w address_decoder.jed`
-2. `minipro -p "ATF22V10C(UES)" -w interrupt_decoder.jed`
-3. `minipro -p "ATF22V10C(UES)" -w dtack_decoder.jed`
+1. `minipro -p "ATF22V10C(UES)" -w mackerel-08-address-decoder-*.jed`
+2. `minipro -p "ATF22V10C(UES)" -w mackerel-08-interrupt-decoder-*.jed`
+3. `minipro -p "ATF22V10C(UES)" -w mackerel-08-dtack-decoder-*.jed`
 
 If you have another method for programming ROMs and PLDs, that will almost certainly work as well.
 
@@ -73,11 +73,16 @@ Connect a serial terminal to UART B. Use 115200 baud, 1 stop bit, no parity bits
 Apply 12v DC power. You should be greeted with the Mackerel-08 bootloader.
 
 ```
-### Mackerel-08 Bootloader v0.1 ###
-###   crmaykish - 2024    ###
+========================================
+   Mackerel-08 Bootloader v0.10.4
+   Build Date: Dec  6 2026 - 18:01:55
+   Copyright (c) 2026 Colin Maykish
+   github.com/crmaykish/mackerel-68k
+========================================
+
 >
 ```
 
-I'd recommend running a memory test at this point: `memtest 8000 37F000`
+I'd recommend running a memory test at this point: `mem8 400 37BC00`. It tests the SRAM from `0x400` up to `0x37C000`, where the bootloader's own RAM starts (the arguments are a start address and a size, both in hex).
 
 If it passes without errors, congrats! Mackerel-08 is operational.
