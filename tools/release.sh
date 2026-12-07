@@ -9,6 +9,7 @@
 #   mackerel-30-bootloader-*.bin
 #   mackerel-{10,30}-{system,dram}-controller-*.pof
 #   mackerel-f-bootloader-*.bin + mackerel-f-*.fs
+#   licenses/
 
 set -uo pipefail
 
@@ -25,6 +26,18 @@ VERSION="$(grep -oE '#define VERSION "[^"]+"' "$FW/bootloader.c" | grep -oE '[0-
 [ -z "$VERSION" ] && { echo "ERROR: could not read VERSION from bootloader.c"; exit 1; }
 STAMP="v$VERSION-$(date +%Y-%m-%d)"
 STAGE="$REPO/dist/mackerel-firmware-$STAMP"
+
+# Releases must build from a committed tree, so the commit named in the README is the
+# complete source. Untracked files (local notes, dist/) are fine.
+DIRTY="$(git -C "$REPO" status -uno --porcelain 2>/dev/null)"
+if [ -n "$DIRTY" ]; then
+    echo "ERROR: repo has uncommitted tracked changes; the release would not match its commit." >&2
+    echo "       Commit or stash these, then re-run:" >&2
+    git -C "$REPO" status -uno --short >&2
+    exit 1
+fi
+COMMIT="$(git -C "$REPO" rev-parse --short=12 HEAD)"
+CORES="$REPO/pld/mackerel-f/cores"
 
 STAGED=0
 FAILED=0
@@ -130,6 +143,27 @@ build_cpld pld/mackerel-30/dram_controller   dram_controller   "mackerel-30-dram
 echo "-- Mackerel-F --"
 build_mackf
 
+# Licence texts for everything the artifacts contain. The toolchain's are installed by
+# crosstool-ng under share/licenses. The OpenCores cores carry their notice in each
+# source file's header; that block must accompany any derivative work.
+echo "-- licences --"
+TCLIC="$HOME/x-tools/m68k-mackerel-elf/share/licenses"
+mkdir -p "$STAGE/licenses"
+stage "$REPO/LICENSE"                         "licenses/mackerel-68k-MIT.txt"
+stage "$TCLIC/newlib/COPYING.NEWLIB"          "licenses/newlib-COPYING.NEWLIB.txt"
+stage "$TCLIC/gcc/COPYING3"                   "licenses/gcc-GPL-3.0.txt"
+stage "$TCLIC/gcc/COPYING.RUNTIME"            "licenses/gcc-runtime-library-exception.txt"
+stage "$TCLIC/newlib/COPYING.LIB"             "licenses/LGPL-2.1.txt"
+stage "$CORES/fx68k/LICENSE"                  "licenses/fx68k-GPL-3.0.txt"
+stage "$CORES/sdram-tang-nano-20k/LICENSE"    "licenses/sdram-tang-nano-20k-Apache-2.0.txt"
+opencores_notice() {
+    local src="$CORES/$1" name="licenses/$2"
+    awk '{print} /lgpl\.shtml/{n=NR} n&&NR>=n+2{exit}' "$src" >"$STAGE/$name" 2>/dev/null
+    if grep -q 'Lesser General Public' "$STAGE/$name"; then have "$name"; else fail "$name -- no licence header in $src"; fi
+}
+opencores_notice uart16550/rtl/verilog/uart_top.v "uart16550-NOTICE.txt"
+opencores_notice tiny_spi/rtl/verilog/tiny_spi.v  "tiny_spi-NOTICE.txt"
+
 if [ "$FAILED" -gt 0 ]; then
     echo
     echo "==================================================================="
@@ -159,6 +193,10 @@ Flash the `.bin` images to the ROM chips with `minipro` or similar programmer.
 | Mackerel-30 | `mackerel-30-bootloader-@STAMP@.bin` | one |
 | Mackerel-F  | (in the FPGA bitstream, below) | — |
 
+- **Mackerel-08 running Linux: flash the kernel release's `mackerel-08-rom-*.bin` instead.**
+  That image holds a bootloader plus the read-only root filesystem Linux mounts from the ROM.
+  Flashing the bootloader image here on its own erases that root, and the kernel panics at
+  boot with "Unable to mount root fs".
 - **Mackerel-10 uses two ROMs** — the `-upper-`/`-lower-` halves; the non-suffixed image
   is the combined one (reference only).
 
@@ -185,7 +223,7 @@ Flash the `.pof` images over JTAG with a USB Blaster (`quartus_pgm`, or the per-
 | Mackerel-30 | `mackerel-30-system-controller-@STAMP@.pof` | |
 | Mackerel-30 | `mackerel-30-dram-controller-@STAMP@.pof` | |
 
-Flashing the `sec` build on a real 68000/010 causes it run at 3x its rated speed. Don't do that. The DRAM controller is the
+Flashing the `sec` build on a real 68000/010 makes it run at about 3x its rated speed. Don't do that. The DRAM controller is the
 same for both.
 
 ## Mackerel-F (FPGA)
@@ -199,13 +237,51 @@ so the release ships the **full bitstream** `mackerel-f-@STAMP@.fs` (the
 openFPGALoader -b tangnano20k -f mackerel-f-@STAMP@.fs   # -f = persist to SPI flash
 ```
 
+## Source and licences
+
+Built from [mackerel-68k](https://github.com/crmaykish/mackerel-68k) commit `@COMMIT@`.
+The Mackerel code is under the MIT licence (`licenses/mackerel-68k-MIT.txt`).
+
+The bootloaders are linked with newlib @NEWLIB@ (BSD-style licences, listed in
+`licenses/newlib-COPYING.NEWLIB.txt`) and libgcc (GPL-3.0 with the GCC Runtime Library
+Exception: `licenses/gcc-GPL-3.0.txt`, `licenses/gcc-runtime-library-exception.txt`).
+All licence texts are in `licenses/`.
+
+The Mackerel-F bitstream also contains these third-party cores, fetched by
+`pld/mackerel-f/get_cores.sh` and built at the commits shown:
+
+| Core | Upstream | Commit | Licence | Licence files |
+|------|----------|--------|---------|---------------|
+| fx68k (68000 CPU) | <https://github.com/ijor/fx68k> | `@FX68K@` | GPL-3.0 | `fx68k-GPL-3.0.txt` |
+| uart16550 (console UART) | <https://github.com/freecores/uart16550> | `@UART16550@` | LGPL-2.1 or later | `uart16550-NOTICE.txt`, `LGPL-2.1.txt` |
+| tiny_spi (SD and Ethernet SPI) | <https://github.com/freecores/tiny_spi> | `@TINY_SPI@` | LGPL-2.1 or later | `tiny_spi-NOTICE.txt`, `LGPL-2.1.txt` |
+| sdram-tang-nano-20k (SDRAM controller) | <https://github.com/nand2mario/sdram-tang-nano-20k> | `@SDRAM@` | Apache-2.0 | `sdram-tang-nano-20k-Apache-2.0.txt` |
+
+fx68k is GPL-3.0, so the bitstream as a whole is distributed under the GPL-3.0. Its
+complete source is the mackerel-68k commit and the core commits above.
+
+Tools: @GCC@; galasm (@GALASM@); Quartus II @QUARTUS@; Gowin EDA @GOWIN@.
+
 ## Verify
 
 ```sh
 sha256sum -c SHA256SUMS
 ```
 EOF
-sed -i "s/@STAMP@/$STAMP/g" "$STAGE/README.md"
+
+# A core's commit, or "unknown" if it isn't a git checkout
+core_rev() { git -C "$CORES/$1" describe --always --abbrev=12 --dirty 2>/dev/null || echo unknown; }
+NEWLIB="$(grep -rhoE --include=_newlib_version.h '_NEWLIB_VERSION "[^"]+"' "$HOME/x-tools/m68k-mackerel-elf" 2>/dev/null | head -1 | cut -d'"' -f2)"
+GCC="$(m68k-mackerel-elf-gcc --version 2>/dev/null | head -1)"
+GALASM="$(galasm 2>&1 | head -1)"
+QUARTUS="$("$QUARTUS_MAP" --version 2>/dev/null | grep -m1 -oE 'Version [0-9.]+ Build [0-9]+' | sed 's/^Version //')"
+GOWIN="$(grep -m1 'Tool Version' "$REPO/pld/mackerel-f/impl/pnr/mackerel_f.rpt.txt" 2>/dev/null | sed 's/.*: *//')"
+# Values never contain "|", so it is safe as the sed delimiter
+sed -i -e "s|@STAMP@|$STAMP|g" -e "s|@COMMIT@|$COMMIT|g" -e "s|@NEWLIB@|${NEWLIB:-unknown}|g" \
+    -e "s|@FX68K@|$(core_rev fx68k)|g" -e "s|@UART16550@|$(core_rev uart16550)|g" \
+    -e "s|@TINY_SPI@|$(core_rev tiny_spi)|g" -e "s|@SDRAM@|$(core_rev sdram-tang-nano-20k)|g" \
+    -e "s|@GCC@|${GCC:-unknown}|g" -e "s|@GALASM@|${GALASM:-unknown}|g" \
+    -e "s|@QUARTUS@|${QUARTUS:-unknown}|g" -e "s|@GOWIN@|${GOWIN:-unknown}|g" "$STAGE/README.md"
 
 ( cd "$STAGE" && sha256sum *.bin *.jed *.pof *.fs > SHA256SUMS )
 
