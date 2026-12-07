@@ -50,6 +50,8 @@ Mackerel-10 and Mackerel-30 both implement glue logic and a DRAM controller on t
 
 The Makefiles run the Quartus command-line tools (`quartus_map`, `quartus_pgm`, ...) from your `PATH`, so add Quartus's `quartus/bin` directory to it (see [Tool locations](#tool-locations)).
 
+The Mackerel-10 system controller uses the OpenCores tiny_spi core as its W5500 SPI master. It isn't stored in this repo: run `./get_cores.sh` in [`pld/mackerel-10/system-controller`](../pld/mackerel-10/system-controller/) once before building, which clones it into `cores/` at the commit the released `.pof` was built and tested with. `./get_cores.sh --check` reports whether an existing checkout still matches that commit.
+
 Note: JTAG setup can be tricky. You may need to manually run `jtagd` (in the same `quartus/bin`) before the USB blaster is detected.
 
 ## Building the Mackerel-F FPGA Bitstream

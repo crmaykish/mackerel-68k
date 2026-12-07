@@ -33,6 +33,7 @@ all: $(TARGET_FILE)
 
 # Step 1: Synthesis
 $(PROJECT).map:
+	@test -d cores/tiny_spi || { echo "cores/tiny_spi is missing: run ./get_cores.sh first" >&2; exit 1; }
 	@echo ">> Clock mode [SEC=$(SEC)]: $(CLK_MODE)"
 	$(MAP) $(MAP_ARGS) $(PROJECT)
 

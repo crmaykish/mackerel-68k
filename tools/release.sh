@@ -42,6 +42,9 @@ if [ -n "$DIRTY" ]; then
     exit 1
 fi
 COMMIT="$(git -C "$REPO" rev-parse --short=12 HEAD)"
+# Build dates (the bootloader banner's __DATE__/__TIME__) come from the commit, not the clock,
+# so rebuilding a release's commit gives byte-identical images. GCC prints this time in UTC.
+export SOURCE_DATE_EPOCH="$(git -C "$REPO" log -1 --format=%ct HEAD)"
 CORES="$REPO/pld/mackerel-f/cores"
 
 STAGED=0
@@ -82,6 +85,9 @@ build_cpld() {
         fail "$name -- Quartus (quartus_map) not found on PATH"; return
     fi
     local log="/tmp/rel_cpld_$(echo "$name" | tr -c 'A-Za-z0-9' _).log"
+    if [ -x "$REPO/$dir/get_cores.sh" ] && ! "$REPO/$dir/get_cores.sh" --check >"$log" 2>&1; then
+        fail "$name -- cores not at their pinned commits (see $log)"; return
+    fi
     echo "  building $name (Quartus)..."
     if ( make -C "$REPO/$dir" clean && make -C "$REPO/$dir" $margs ) >"$log" 2>&1; then
         stage "$REPO/$dir/output_files/$proj.pof" "$name"
@@ -124,6 +130,10 @@ build_mackf() {
     cp "$FW/bootloader.hex" "$REPO/pld/mackerel-f/rom.hex"
     if ( cd "$REPO/pld/mackerel-f" && make ) >/tmp/rel_mackf_synth.log 2>&1; then
         stage "$REPO/pld/mackerel-f/impl/pnr/mackerel_f.fs" "mackerel-f-$STAMP.fs"
+        # Gowin writes the build's wall-clock time into a header comment; use the commit's time
+        local fs="$STAGE/mackerel-f-$STAMP.fs" when
+        when="$(date -u -d "@$SOURCE_DATE_EPOCH" '+%a %b %e %T %Y')"
+        [ -f "$fs" ] && sed -i "s|^//Created Time: .*|//Created Time: $when|" "$fs"
     else
         fail "mackerel-f bitstream -- Gowin synth failed (see /tmp/rel_mackf_synth.log)"
     fi
@@ -268,6 +278,10 @@ The Mackerel-F bitstream also contains these third-party cores, fetched by
 fx68k is GPL-3.0, so the bitstream as a whole is distributed under the GPL-3.0. Its
 complete source is the mackerel-68k commit and the core commits above.
 
+The Mackerel-10 system controller (both `.pof` variants) contains tiny_spi as its W5500
+SPI master, fetched by `pld/mackerel-10/system-controller/get_cores.sh` at commit
+`@M10_TINY_SPI@` (LGPL-2.1 or later: `tiny_spi-NOTICE.txt`, `LGPL-2.1.txt`).
+
 Tools: @GCC@; galasm (@GALASM@); Quartus II @QUARTUS@; Gowin EDA @GOWIN@.
 
 ## Verify
@@ -275,10 +289,14 @@ Tools: @GCC@; galasm (@GALASM@); Quartus II @QUARTUS@; Gowin EDA @GOWIN@.
 ```sh
 sha256sum -c SHA256SUMS
 ```
+
+The build is reproducible: the bootloader banner's build date and the bitstream's
+`Created Time` header are the commit's time (UTC), not the build time, so running
+`tools/release.sh` on the same commit with the same tools gives the same files.
 EOF
 
-# A core's commit, or "unknown" if it isn't a git checkout
-core_rev() { git -C "$CORES/$1" describe --always --abbrev=12 --dirty 2>/dev/null || echo unknown; }
+# A core checkout's commit, or "unknown" if it isn't a git checkout
+core_rev() { git -C "$1" describe --always --abbrev=12 --dirty 2>/dev/null || echo unknown; }
 NEWLIB="$(grep -rhoE --include=_newlib_version.h '_NEWLIB_VERSION "[^"]+"' "$TC_DIR" 2>/dev/null | head -1 | cut -d'"' -f2)"
 GCC="$(m68k-mackerel-elf-gcc --version 2>/dev/null | head -1)"
 GALASM="$(galasm 2>&1 | head -1)"
@@ -286,8 +304,9 @@ QUARTUS="$(quartus_map --version 2>/dev/null | grep -m1 -oE 'Version [0-9.]+ Bui
 GOWIN="$(grep -m1 'Tool Version' "$REPO/pld/mackerel-f/impl/pnr/mackerel_f.rpt.txt" 2>/dev/null | sed 's/.*: *//')"
 # Values never contain "|", so it is safe as the sed delimiter
 sed -i -e "s|@STAMP@|$STAMP|g" -e "s|@COMMIT@|$COMMIT|g" -e "s|@NEWLIB@|${NEWLIB:-unknown}|g" \
-    -e "s|@FX68K@|$(core_rev fx68k)|g" -e "s|@UART16550@|$(core_rev uart16550)|g" \
-    -e "s|@TINY_SPI@|$(core_rev tiny_spi)|g" -e "s|@SDRAM@|$(core_rev sdram-tang-nano-20k)|g" \
+    -e "s|@FX68K@|$(core_rev "$CORES/fx68k")|g" -e "s|@UART16550@|$(core_rev "$CORES/uart16550")|g" \
+    -e "s|@TINY_SPI@|$(core_rev "$CORES/tiny_spi")|g" -e "s|@SDRAM@|$(core_rev "$CORES/sdram-tang-nano-20k")|g" \
+    -e "s|@M10_TINY_SPI@|$(core_rev "$REPO/pld/mackerel-10/system-controller/cores/tiny_spi")|g" \
     -e "s|@GCC@|${GCC:-unknown}|g" -e "s|@GALASM@|${GALASM:-unknown}|g" \
     -e "s|@QUARTUS@|${QUARTUS:-unknown}|g" -e "s|@GOWIN@|${GOWIN:-unknown}|g" "$STAGE/README.md"
 
