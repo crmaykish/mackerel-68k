@@ -32,6 +32,8 @@ In every command below, swap the board argument (`30`, `10`, `08`, or `f`) to ta
 
 1. **Toolchains.** Mackerel-30 uses the musl toolchain (`m68k-mackerel-linux-musl-`); Mackerel-08, Mackerel-10, and Mackerel-F share the uClibc NOMMU toolchain (`m68k-mackerel-uclinux-uclibc-`). The build scripts pick the right one from the board argument. See [Building the Mackerel Toolchains](building-the-mackerel-toolchains.md).
 
+   The build scripts use the toolchains on your `PATH`. A toolchain that isn't on `PATH` is looked for in `~/x-tools/<tuple>/bin`, crosstool-ng's default install location and where the prebuilt toolchains are extracted, so a default install needs no `PATH` setup.
+
 2. **The kernel source.**
 
    ```sh
@@ -39,6 +41,8 @@ In every command below, swap the board argument (`30`, `10`, `08`, or `f`) to ta
    cd mackerel-linux
    git checkout mackerel
    ```
+
+   Clone it next to `mackerel-68k`, in the same parent directory: the Mackerel-08 ROM image and the kernel release script build the bootloader from there.
 
 3. **Host tools.** `parted` + `mkfs.fat`/`mkfs.ext4` for preparing the storage media. Building the Mackerel-08 root filesystem also needs `genromfs` (on Arch it is in the AUR). `lrzsz` (the `lrzsz-sb` sender) is only needed for the YMODEM fallback described at the end. The `tools/install_reqs_*` scripts in the main repo install these.
 
