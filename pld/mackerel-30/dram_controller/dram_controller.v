@@ -218,8 +218,9 @@ always @(posedge CLK) begin
 			end
 
 			RW4: begin
-				if (ACTIVE_n) begin
-					// Cycle ended/aborted before DS asserted -- bail out
+				if (ACTIVE_n | dsack_block1) begin
+					// The cycle has ended. ACTIVE_n alone misses an /AS negation during RW1-RW3, which
+					// after a phantom start would let the next cycle's write in on the wrong row.
 					state <= PRECHARGE;
 				end
 				else if (~DS2_n) begin
@@ -302,20 +303,16 @@ always @(posedge CLK) begin
 			end
 
 			REFRESH3: begin
-				// Raise CAS
+				// Hold RAS low (tRAS)
+				state <= REFRESH4;
+			end
+
+			REFRESH4: begin
+				// Raise CAS. PRECHARGE raises RAS 3 clocks (60 ns) after it fell.
 				CAS0_q <= 1'b1;
 				CAS1_q <= 1'b1;
 				CAS2_q <= 1'b1;
 				CAS3_q <= 1'b1;
-				state <= REFRESH4;
-			end
-			
-			REFRESH4: begin
-				// Raise RAS
-				RAS0_q <= 1'b1;
-				RAS1_q <= 1'b1;
-				RAS2_q <= 1'b1;
-				RAS3_q <= 1'b1;
 				state <= PRECHARGE;
 			end
 			
@@ -334,7 +331,6 @@ always @(posedge CLK) begin
 				CAS1_q <= 1'b1;
 				CAS2_q <= 1'b1;
 				CAS3_q <= 1'b1;
-				ADDR_DRAM <= 12'b0;
 
 				trp_wait <= 1'b1;
 				state <= IDLE;
