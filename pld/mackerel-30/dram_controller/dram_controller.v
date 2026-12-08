@@ -49,20 +49,19 @@ reg trp_wait = 1'b0;
 
 // ==== Periodic refresh generator
 reg refresh_request = 1'b0;
-reg refresh_ack = 1'b0;
-reg [11:0] cycle_count = 12'b0;
+reg [9:0] cycle_count = 10'b0;
 
 always @(posedge CLK) begin
-	if (~RST_n) cycle_count <= 12'b0;
+	if (~RST_n) cycle_count <= 10'b0;
 	else begin
-		cycle_count <= cycle_count + 12'b1;
+		cycle_count <= cycle_count + 10'b1;
 
 		if (cycle_count == REFRESH_CYCLE_CNT) begin
 			refresh_request <= 1'b1;
-			cycle_count <= 12'b0;
+			cycle_count <= 10'b0;
 		end
 		
-		if (refresh_ack) refresh_request <= 1'b0;
+		if (state == REFRESH1) refresh_request <= 1'b0;
 	end
 end
 
@@ -253,37 +252,17 @@ always @(posedge CLK) begin
 
 			RW5: begin
 				// Hold DSACK until the cycle ends
-				if (DRAM_WR_n) begin
-					// READ: rd_release has already forced RAS/CAS high at /AS negation
-					if (ACTIVE_n | DS1_n | dsack_block1) begin
-						CAS0_q <= 1'b1;
-						CAS1_q <= 1'b1;
-						CAS2_q <= 1'b1;
-						CAS3_q <= 1'b1;
-						DSACK0_q <= 1'b1;
-						DSACK1_q <= 1'b1;
-						state <= PRECHARGE;
-					end else begin
-						DSACK0_q <= 1'b0;
-						DSACK1_q <= 1'b0;
-					end
+				if (dsack_block1 | (DS1_n & DRAM_WR_n)) begin
+					DSACK0_q <= 1'b1;
+					DSACK1_q <= 1'b1;
+					state <= PRECHARGE;
 				end else begin
-					// WRITE: CAS is not released until PRECHARGE
-					if (ACTIVE_n | DS2_n | dsack_block1) begin
-						DSACK0_q <= 1'b1;
-						DSACK1_q <= 1'b1;
-						state <= PRECHARGE;
-					end else begin
-						DSACK0_q <= 1'b0;
-						DSACK1_q <= 1'b0;
-					end
+					DSACK0_q <= 1'b0;
+					DSACK1_q <= 1'b0;
 				end
 			end
 
 			REFRESH1: begin
-				// Acknowledge the refresh request
-				refresh_ack <= 1'b1;
-
 				// Lower CAS
 				CAS0_q <= 1'b0;
 				CAS1_q <= 1'b0;
@@ -317,9 +296,6 @@ always @(posedge CLK) begin
 			end
 			
 			PRECHARGE: begin
-				// Reset the refresh acknowledge to allow the next refresh cycle
-				refresh_ack <= 1'b0;
-
 				// DRAM cycle finished, bring RAS and CAS HIGH
 				DSACK0_q <= 1'b1;
 				DSACK1_q <= 1'b1;
