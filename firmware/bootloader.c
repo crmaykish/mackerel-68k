@@ -27,7 +27,7 @@
 #include "netboot.h" // network boot over the W5500
 #endif
 
-#define VERSION "0.10.4"
+#define VERSION "0.10.5"
 
 #define INPUT_BUFFER_SIZE 32
 

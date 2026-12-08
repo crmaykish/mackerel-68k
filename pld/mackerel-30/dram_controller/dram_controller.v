@@ -1,7 +1,7 @@
 module dram_controller(
 	input RST_n,
 	input CLK,
-	input CLK_CPU,
+	input CLK_CPU,	// unused
 	
 	input CS_n,
 	
@@ -11,40 +11,40 @@ module dram_controller(
 	
 	input AS_n, DS_n,
 	
-	output reg DRAM_WR_n,
+	output reg DRAM_WR_n = 1'b1,
 	
 	input [27:0] ADDR,
 	
 	output reg [11:0] ADDR_DRAM = 12'b0,
 	
-	output reg RAS0_n, RAS1_n, RAS2_n, RAS3_n,
-	output reg CAS0_n, CAS1_n, CAS2_n, CAS3_n,
+	output RAS0_n, RAS1_n, RAS2_n, RAS3_n,
+	output CAS0_n, CAS1_n, CAS2_n, CAS3_n,
 
-	output reg DSACK0_DRAM_n,
-	output reg DSACK1_DRAM_n
+	output DSACK0_DRAM_n,
+	output DSACK1_DRAM_n
 );
 
-// Assuming 32ms total refresh time at 50 MHz clock
+// A CAS-before-RAS refresh every REFRESH_CYCLE_CNT + 1 clocks: 15.64 us at 50 MHz
 localparam REFRESH_CYCLE_CNT = 781;
 
 // DRAM controller states
-localparam IDLE 				= 4'd0;
-localparam RW1					= 4'd1;
-localparam RW2					= 4'd2;
-localparam RW3					= 4'd3;
-localparam RW4					= 4'd4;
-localparam RW5					= 4'd5;
-localparam REFRESH1 			= 4'd6;
-localparam REFRESH2				= 4'd7;
-localparam REFRESH3				= 4'd8;
-localparam REFRESH4				= 4'd9;
-localparam PRECHARGE			= 4'd10;
-localparam RW2A					= 4'd11;
-localparam RW4A					= 4'd12;
+localparam IDLE = 4'd0;
+localparam RW1 = 4'd1;
+localparam RW2 = 4'd2;
+localparam RW3 = 4'd3;
+localparam RW4 = 4'd4;
+localparam RW5 = 4'd5;
+localparam REFRESH1 = 4'd6;
+localparam REFRESH2 = 4'd7;
+localparam REFRESH3 = 4'd8;
+localparam REFRESH4 = 4'd9;
+localparam PRECHARGE = 4'd10;
+localparam RW2A = 4'd11;
+localparam RW4A = 4'd12;
 
 reg [3:0] state = IDLE;
 
-// tRP enforcement: set in PRECHARGE, consumed in IDLE to enforce one wait cycle before next RAS
+// Set in PRECHARGE, consumed in IDLE: one extra clock of RAS precharge
 reg trp_wait = 1'b0;
 
 // ==== Periodic refresh generator
@@ -75,6 +75,36 @@ reg CS1_n = 1;
 reg CS2_n = 1;
 wire ACTIVE_n = AS2_n | CS2_n;
 
+// DSACK may only answer the cycle that started it
+reg dsack_block = 1'b1;
+reg dsack_block1 = 1'b1;
+
+always @(posedge CLK or posedge AS_n) begin
+	if (AS_n) dsack_block <= 1'b1;
+	else if (state == RW1) dsack_block <= 1'b0;
+end
+
+always @(posedge CLK) dsack_block1 <= dsack_block;
+
+reg DSACK0_q = 1'b1;
+reg DSACK1_q = 1'b1;
+assign DSACK0_DRAM_n = DSACK0_q | dsack_block;
+assign DSACK1_DRAM_n = DSACK1_q | dsack_block;
+
+// Get the SIMM off the data bus the moment a read ends
+reg RAS0_q = 1'b1, RAS1_q = 1'b1, RAS2_q = 1'b1, RAS3_q = 1'b1;
+reg CAS0_q = 1'b1, CAS1_q = 1'b1, CAS2_q = 1'b1, CAS3_q = 1'b1;
+reg rd_active = 1'b0;
+wire rd_release = dsack_block & rd_active;
+assign RAS0_n = RAS0_q | rd_release;
+assign RAS1_n = RAS1_q | rd_release;
+assign RAS2_n = RAS2_q | rd_release;
+assign RAS3_n = RAS3_q | rd_release;
+assign CAS0_n = CAS0_q | rd_release;
+assign CAS1_n = CAS1_q | rd_release;
+assign CAS2_n = CAS2_q | rd_release;
+assign CAS3_n = CAS3_q | rd_release;
+
 always @(posedge CLK) begin
 	AS1_n <= AS_n;
 	AS2_n <= AS1_n;
@@ -84,15 +114,12 @@ always @(posedge CLK) begin
 	CS2_n <= CS1_n;
 end
 
-// ==== Translate cycle type to appropriate CAS signals
-// This comes directly from Table 7-4 in the MC68030 datasheet
+// ==== Byte lanes for writes, from Table 7-4 in the MC68030 user's manual
 wire [3:0] CYCLE_TYPE = {SIZ1, SIZ0, ADDR[1], ADDR[0]};
 reg [3:0] CAS;	// active high
 
 always @(posedge CLK) begin
 	case (CYCLE_TYPE)
-		// CYCLE TYPE <= CAS[3:0]
-
 		// byte
 		4'b0100: CAS <= 4'b1000;
 		4'b0101: CAS <= 4'b0100;
@@ -117,7 +144,6 @@ always @(posedge CLK) begin
 		4'b0010: CAS <= 4'b0011;
 		4'b0011: CAS <= 4'b0001;
 
-		default: CAS <= 4'b1111;
 	endcase
 end
 
@@ -126,29 +152,31 @@ always @(posedge CLK) begin
 	if (~RST_n) begin
 		state <= IDLE;
 		trp_wait <= 1'b0;
-		RAS0_n <= 1'b1;
-		RAS1_n <= 1'b1;
-		RAS2_n <= 1'b1;
-		RAS3_n <= 1'b1;
-		CAS0_n <= 1'b1;
-		CAS1_n <= 1'b1;
-		CAS2_n <= 1'b1;
-		CAS3_n <= 1'b1;
+		rd_active <= 1'b0;
+		RAS0_q <= 1'b1;
+		RAS1_q <= 1'b1;
+		RAS2_q <= 1'b1;
+		RAS3_q <= 1'b1;
+		CAS0_q <= 1'b1;
+		CAS1_q <= 1'b1;
+		CAS2_q <= 1'b1;
+		CAS3_q <= 1'b1;
 		DRAM_WR_n <= 1'b1;
-		DSACK0_DRAM_n <= 1'b1;
-		DSACK1_DRAM_n <= 1'b1;
+		DSACK0_q <= 1'b1;
+		DSACK1_q <= 1'b1;
 	end
 	else begin
 		case (state)
 			IDLE: begin
+				// Cleared a CLK after PRECHARGE raises RAS_q/CAS_q, so RAS/CAS can't glitch low
+				rd_active <= 1'b0;
 				if (trp_wait) begin
-					// Enforce tRP: consume the wait flag set by PRECHARGE before allowing a new cycle.
-					// This adds one 50 MHz cycle (20 ns) giving 40 ns total tRP (PRECHARGE + here).
+					// RAS stays high for at least 4 clocks (80 ns) between cycles
 					trp_wait <= 1'b0;
 				end else if (refresh_request) begin
 					// Start CAS-before-RAS refresh cycle
 					state <= REFRESH1;
-				end else if (~(ACTIVE_n)) begin
+				end else if (~ACTIVE_n) begin
 					// DRAM selected (AS & CS_DRAM), start normal R/W cycle
 					state <= RW1;
 				end
@@ -166,10 +194,10 @@ always @(posedge CLK) begin
 				// NOTE: This is set up for 64/128 MB SIMMs
 				// If A26 is 0, the first side of the SIMM is selected, else the other side is selected
 
-				RAS0_n <= ADDR[26];
-				RAS1_n <= ~ADDR[26];
-				RAS2_n <= ADDR[26];
-				RAS3_n <= ~ADDR[26];
+				RAS0_q <= ADDR[26];
+				RAS1_q <= ~ADDR[26];
+				RAS2_q <= ADDR[26];
+				RAS3_q <= ~ADDR[26];
 
 				state <= RW2A;
 			end
@@ -198,22 +226,23 @@ always @(posedge CLK) begin
 					// DS asserted (read, or write data now valid):
 					// column address is valid, lower CAS.
 					if (DRAM_WR_n) begin
+						rd_active <= 1'b1;
 						// On read, always strobe all CAS lines - cache expects all lanes driven on a read miss for cache fill
-						CAS0_n <= 1'b0;
-						CAS1_n <= 1'b0;
-						CAS2_n <= 1'b0;
-						CAS3_n <= 1'b0;
+						CAS0_q <= 1'b0;
+						CAS1_q <= 1'b0;
+						CAS2_q <= 1'b0;
+						CAS3_q <= 1'b0;
 					end else begin
 						// On write, gate the CAS signals based on cycle type
-						CAS0_n <= ~CAS[0];
-						CAS1_n <= ~CAS[1];
-						CAS2_n <= ~CAS[2];
-						CAS3_n <= ~CAS[3];
+						CAS0_q <= ~CAS[0];
+						CAS1_q <= ~CAS[1];
+						CAS2_q <= ~CAS[2];
+						CAS3_q <= ~CAS[3];
 					end
 
 					state <= RW4A;
 				end
-				// else: wait for DS (RMW write half / slow write)
+				// else: wait for DS, which a write asserts a clock after AS
 			end
 
 			RW4A: begin
@@ -222,31 +251,30 @@ always @(posedge CLK) begin
 			end
 
 			RW5: begin
-				// Hold DSACK until the cycle ends: AS/CS negated or DS negated
+				// Hold DSACK until the cycle ends
 				if (DRAM_WR_n) begin
-					// READ: release CAS (stop the SIMM driving the data bus)
-					// the moment the CPU ends the data phase
-					if (ACTIVE_n | DS1_n) begin
-						CAS0_n <= 1'b1;
-						CAS1_n <= 1'b1;
-						CAS2_n <= 1'b1;
-						CAS3_n <= 1'b1;
-						DSACK0_DRAM_n <= 1'b1;
-						DSACK1_DRAM_n <= 1'b1;
+					// READ: rd_release has already forced RAS/CAS high at /AS negation
+					if (ACTIVE_n | DS1_n | dsack_block1) begin
+						CAS0_q <= 1'b1;
+						CAS1_q <= 1'b1;
+						CAS2_q <= 1'b1;
+						CAS3_q <= 1'b1;
+						DSACK0_q <= 1'b1;
+						DSACK1_q <= 1'b1;
 						state <= PRECHARGE;
 					end else begin
-						DSACK0_DRAM_n <= 1'b0;
-						DSACK1_DRAM_n <= 1'b0;
+						DSACK0_q <= 1'b0;
+						DSACK1_q <= 1'b0;
 					end
 				end else begin
 					// WRITE: CAS is not released until PRECHARGE
-					if (ACTIVE_n | DS2_n) begin
-						DSACK0_DRAM_n <= 1'b1;
-						DSACK1_DRAM_n <= 1'b1;
+					if (ACTIVE_n | DS2_n | dsack_block1) begin
+						DSACK0_q <= 1'b1;
+						DSACK1_q <= 1'b1;
 						state <= PRECHARGE;
 					end else begin
-						DSACK0_DRAM_n <= 1'b0;
-						DSACK1_DRAM_n <= 1'b0;
+						DSACK0_q <= 1'b0;
+						DSACK1_q <= 1'b0;
 					end
 				end
 			end
@@ -256,38 +284,38 @@ always @(posedge CLK) begin
 				refresh_ack <= 1'b1;
 
 				// Lower CAS
-				CAS0_n <= 1'b0;
-				CAS1_n <= 1'b0;
-				CAS2_n <= 1'b0;
-				CAS3_n <= 1'b0;
+				CAS0_q <= 1'b0;
+				CAS1_q <= 1'b0;
+				CAS2_q <= 1'b0;
+				CAS3_q <= 1'b0;
 				DRAM_WR_n <= 1'b1;
 				state <= REFRESH2;
 			end
 			
 			REFRESH2: begin
 				// Lower RAS
-				RAS0_n <= 1'b0;
-				RAS1_n <= 1'b0;
-				RAS2_n <= 1'b0;
-				RAS3_n <= 1'b0;
+				RAS0_q <= 1'b0;
+				RAS1_q <= 1'b0;
+				RAS2_q <= 1'b0;
+				RAS3_q <= 1'b0;
 				state <= REFRESH3;
 			end
 
 			REFRESH3: begin
 				// Raise CAS
-				CAS0_n <= 1'b1;
-				CAS1_n <= 1'b1;
-				CAS2_n <= 1'b1;
-				CAS3_n <= 1'b1;
+				CAS0_q <= 1'b1;
+				CAS1_q <= 1'b1;
+				CAS2_q <= 1'b1;
+				CAS3_q <= 1'b1;
 				state <= REFRESH4;
 			end
 			
 			REFRESH4: begin
 				// Raise RAS
-				RAS0_n <= 1'b1;
-				RAS1_n <= 1'b1;
-				RAS2_n <= 1'b1;
-				RAS3_n <= 1'b1;
+				RAS0_q <= 1'b1;
+				RAS1_q <= 1'b1;
+				RAS2_q <= 1'b1;
+				RAS3_q <= 1'b1;
 				state <= PRECHARGE;
 			end
 			
@@ -296,16 +324,16 @@ always @(posedge CLK) begin
 				refresh_ack <= 1'b0;
 
 				// DRAM cycle finished, bring RAS and CAS HIGH
-				DSACK0_DRAM_n <= 1'b1;
-				DSACK1_DRAM_n <= 1'b1;
-				RAS0_n <= 1'b1;
-				RAS1_n <= 1'b1;
-				RAS2_n <= 1'b1;
-				RAS3_n <= 1'b1;
-				CAS0_n <= 1'b1;
-				CAS1_n <= 1'b1;
-				CAS2_n <= 1'b1;
-				CAS3_n <= 1'b1;
+				DSACK0_q <= 1'b1;
+				DSACK1_q <= 1'b1;
+				RAS0_q <= 1'b1;
+				RAS1_q <= 1'b1;
+				RAS2_q <= 1'b1;
+				RAS3_q <= 1'b1;
+				CAS0_q <= 1'b1;
+				CAS1_q <= 1'b1;
+				CAS2_q <= 1'b1;
+				CAS3_q <= 1'b1;
 				ADDR_DRAM <= 12'b0;
 
 				trp_wait <= 1'b1;
