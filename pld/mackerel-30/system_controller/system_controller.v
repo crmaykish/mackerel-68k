@@ -256,7 +256,7 @@ wire FPU_ACK = CPU_SPACE && ~AS_n && AM == 4'b0010;
 wire IO_ACK = BOOT && ~AS_n && IO_SPACE;
 
 assign DSACK0_n = ~(
-	~IACK_n ||
+	~IACK_DUART_n ||                                         // DUART vector; the other IACKs end on AVEC alone
 	(DRAM_ACK && ~DSACK0_DRAM_n) ||
 	(IO_ACK && ~DS_n && AM == 4'b0000 && ~duart_waiting) ||  // DUART
 	(IO_ACK && ~DS_n && AM == 4'b0011) ||                    // timer
@@ -267,6 +267,6 @@ assign DSACK0_n = ~(
 assign DSACK1_n = ~(
 	(DRAM_ACK && ~DSACK1_DRAM_n) ||
 	(IO_ACK && (AM == 4'b0001 || AM == 4'b0010) && ~ide_waiting) ||  // IDE, 16-bit
-	(FPU_ACK && ~DSACK1_FPU_n));
+	(FPU_ACK && ~DSACK1_FPU_n));                                     // FPU: alone for the 16-bit CIRs ($00-$0F)
 
 endmodule
