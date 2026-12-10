@@ -80,9 +80,6 @@ assign {P5, P6, P8, P9} = 4'b0;
 wire BOOT;
 boot_signal bs(RST_n, AS_n, BOOT);
 
-// DUART IACK is mapped to IRQ level 5
-assign IACK_DUART_n = ~(~IACK_n && AL[3:1] == 3'd5);
-
 // === ADDRESS DECODING === //
 
 // ROM at 0xE0000000 (mapped to 0x0000 for the first eight bus cycles)
@@ -94,8 +91,9 @@ assign CS_SRAM_n = ~(BOOT && ~CPU_SPACE && ~AS_n && ~DS_n && SRAM_SPACE);
 // DRAM at 0x00000000-0x0FFFFFFF, not gated by /AS: the DRAM controller synchronises /AS itself
 assign CS_DRAM_n = ~(BOOT && ~CPU_SPACE && DRAM_SPACE);
 
-// DUART at 0xF0000000
-assign CS_DUART_n = ~(BOOT && ~CPU_SPACE && ~AS_n && ~DS_n && IO_SPACE && AM == 4'b0000);
+// DUART at 0xF0000000, its IACK on IRQ level 5. CS and IACK come from the wait-state generator.
+wire DUART_SEL = BOOT && ~CPU_SPACE && ~AS_n && ~DS_n && IO_SPACE && AM == 4'b0000;
+wire DUART_IACK = ~IACK_n && AL[3:1] == 3'd5;
 
 // IDE CS0 at 0xF0010000
 assign IDE_CS0_n = ~(BOOT && ~CPU_SPACE && IO_SPACE && AM == 4'b0001);
@@ -106,11 +104,10 @@ assign IDE_CS1_n = ~(BOOT && ~CPU_SPACE && IO_SPACE && AM == 4'b0010);
 wire CS_TIMER_n = ~(BOOT && ~CPU_SPACE && ~AS_n && ~DS_n && IO_SPACE && AM == 4'b0011);
 
 // IDE is selected if either CS0 or CS1 is active
-wire CS_IDE_n = ~(~AS_n && (~IDE_CS0_n || ~IDE_CS1_n));
+wire IDE_SEL = ~IDE_CS0_n || ~IDE_CS1_n;
+wire CS_IDE_n = ~(~AS_n && IDE_SEL);
 
 assign IDE_BUF_n = CS_IDE_n;
-assign IDE_RD_n = ~(RW && ~AS_n && ~DS_n);
-assign IDE_WR_n = ~(~RW && ~AS_n && ~DS_n);
 
 // TODO: Expansion buffer currently not supported
 assign EXP_BUF_n = 1'b1;
@@ -120,49 +117,25 @@ assign CS_FPU_n = ~(CPU_SPACE && AM == 4'b0010);
 
 // === WAIT STATE GENERATION === //
 
-// CPU clock: the timer divider and the IDE wait states are derived from it
+// CPU clock: the timer divider and the wait states are derived from it
 parameter integer CPU_CLK_HZ = 33_000_000;
 
-// PIO mode 0 minimum cycle time is 600 ns. The ide_waiting pulse is held for
-// IDE_WAIT+1 cycles: 20 at 33 MHz (606 ns)
-parameter integer IDE_WAIT = (CPU_CLK_HZ / 1_000_000 * 600 + 999) / 1000 - 1;
-parameter integer DUART_WAIT = 0;  // DUART wait states (cycles)
-
-reg [$clog2(IDE_WAIT+1)-1:0] ide_wait_cnt = 0;
-reg [3:0] duart_wait_cnt = 0;
-reg ide_waiting = 0;
-reg duart_waiting = 0;
-
-// Clocked wait-state generator
-always @(posedge CLK or negedge RST_n) begin
-	if (!RST_n) begin
-		ide_wait_cnt <= 0;
-		ide_waiting <= 0;
-		duart_wait_cnt <= 0;
-		duart_waiting <= 0;
-	end
-	else begin
-		// IDE wait state logic
-		if (~CS_IDE_n && ~ide_waiting) begin
-			ide_wait_cnt <= 0;
-			ide_waiting <= 1;
-		end else if (ide_waiting && ide_wait_cnt < IDE_WAIT) begin
-			ide_wait_cnt <= ide_wait_cnt + 1'b1;
-		end else if (ide_waiting) begin
-			ide_waiting <= 0;
-		end
-
-		// DUART wait state logic
-		if (~CS_DUART_n && ~duart_waiting) begin
-			duart_wait_cnt <= 0;
-			duart_waiting <= 1;
-		end else if (duart_waiting && duart_wait_cnt < DUART_WAIT) begin
-			duart_wait_cnt <= duart_wait_cnt + 1'b1;
-		end else if (duart_waiting) begin
-			duart_waiting <= 0;
-		end
-	end
-end
+// The IDE strobes, the DUART's CS and IACK, and their DSACK enables
+wire duart_ack, ide_ack;
+wait_states #(.CPU_CLK_HZ(CPU_CLK_HZ)) ws(
+	.CLK(CLK),
+	.AS_n(AS_n),
+	.RW(RW),
+	.IDE_SEL(IDE_SEL),
+	.DUART_SEL(DUART_SEL),
+	.DUART_IACK(DUART_IACK),
+	.CS_DUART_n(CS_DUART_n),
+	.IACK_DUART_n(IACK_DUART_n),
+	.IDE_RD_n(IDE_RD_n),
+	.IDE_WR_n(IDE_WR_n),
+	.duart_ack(duart_ack),
+	.ide_ack(ide_ack)
+);
 
 // === TIMER INTERRUPT === //
 parameter integer TIMER_DIVIDER = CPU_CLK_HZ / 100;  // 100 Hz timer tick
@@ -245,7 +218,7 @@ irq_encoder ie1(
 );
 
 // Autovector the non-DUART interrupts
-assign AVEC_n = ~(~IACK_n && IACK_DUART_n && ~AS_n);
+assign AVEC_n = ~(~IACK_n && AL[3:1] != 3'd5);
 
 // === DSACK GENERATION === //
 
@@ -256,9 +229,9 @@ wire FPU_ACK = CPU_SPACE && ~AS_n && AM == 4'b0010;
 wire IO_ACK = BOOT && ~AS_n && IO_SPACE;
 
 assign DSACK0_n = ~(
-	~IACK_DUART_n ||                                         // DUART vector; the other IACKs end on AVEC alone
+	(DUART_IACK && duart_ack) ||                             // DUART vector; the other IACKs end on AVEC alone
 	(DRAM_ACK && ~DSACK0_DRAM_n) ||
-	(IO_ACK && ~DS_n && AM == 4'b0000 && ~duart_waiting) ||  // DUART
+	(IO_ACK && ~DS_n && AM == 4'b0000 && duart_ack) ||       // DUART
 	(IO_ACK && ~DS_n && AM == 4'b0011) ||                    // timer
 	(~AS_n && ROM_EN) ||                                     // ROM, and everything during the boot shadow
 	(BOOT && ~AS_n && ~DS_n && SRAM_SPACE) ||
@@ -266,7 +239,7 @@ assign DSACK0_n = ~(
 
 assign DSACK1_n = ~(
 	(DRAM_ACK && ~DSACK1_DRAM_n) ||
-	(IO_ACK && (AM == 4'b0001 || AM == 4'b0010) && ~ide_waiting) ||  // IDE, 16-bit
+	(IO_ACK && (AM == 4'b0001 || AM == 4'b0010) && ide_ack) ||       // IDE, 16-bit
 	(FPU_ACK && ~DSACK1_FPU_n));                                     // FPU: alone for the 16-bit CIRs ($00-$0F)
 
 endmodule
