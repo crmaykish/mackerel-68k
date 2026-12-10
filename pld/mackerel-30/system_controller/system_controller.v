@@ -44,6 +44,8 @@ module system_controller(
 	input IDE_INT,
 	
 	output EXP_BUF_n,
+	output CS_EXP_n, IACK_EXP_n,
+	input DTACK_EXP_n, IRQ_EXP_n,
 	output P5, P6, P8, P9,
 
 	input W5500_INT_n
@@ -111,6 +113,7 @@ assign IDE_BUF_n = CS_IDE_n;
 
 // TODO: Expansion buffer currently not supported
 assign EXP_BUF_n = 1'b1;
+assign {CS_EXP_n, IACK_EXP_n} = 2'b11;
 
 // CS_FPU_n is decoded from FC and the address only, so it is valid well before DS
 assign CS_FPU_n = ~(CPU_SPACE && AM == 4'b0010);
