@@ -327,7 +327,8 @@ sed -i -e "s|@STAMP@|$STAMP|g" -e "s|@COMMIT@|$COMMIT|g" -e "s|@NEWLIB@|${NEWLIB
     -e "s|@GCC@|${GCC:-unknown}|g" -e "s|@GALASM@|${GALASM:-unknown}|g" \
     -e "s|@QUARTUS@|${QUARTUS:-unknown}|g" -e "s|@GOWIN@|${GOWIN:-unknown}|g" "$STAGE/README.md"
 
-( cd "$STAGE" && sha256sum *.bin *.jed *.pof *.fs sources/*.tar.gz > SHA256SUMS )
+# GitHub release files have no folders, so list the sources by name only
+( cd "$STAGE" && sha256sum *.bin *.jed *.pof *.fs sources/*.tar.gz | sed 's#  sources/#  #' > SHA256SUMS )
 
 echo
 echo "==================================================================="
