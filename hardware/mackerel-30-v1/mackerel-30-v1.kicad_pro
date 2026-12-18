@@ -495,6 +495,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -596,8 +597,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "Clock",
@@ -623,6 +624,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
+      "step": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -763,7 +765,7 @@
         "uuid": "f87c48dc-c3d5-4996-ac86-ba552a719c2e"
       }
     ],
-    "used_designators": "#PWR122-136",
+    "used_designators": "#PWR66-68,#PWR83-86,#PWR92,#PWR122-136,C67,R23-37",
     "variants": []
   },
   "sheets": [
