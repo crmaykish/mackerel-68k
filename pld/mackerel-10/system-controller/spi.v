@@ -2,6 +2,8 @@
 module spi (
     input clk,
     input rst_n,
+    input bus_clk,         // CPU clock
+    input reg_wr,          // write point for the NIC CS and IRQ mask registers, from the wait states
 
     // 68k bus (low byte lane)
     input cs_n,
@@ -39,8 +41,6 @@ module spi (
     always @(posedge clk) begin
         if (!rst_n) begin
             state <= IDLE;
-            nic_cs <= 1'b0;
-            intc <= 8'b0;
         end else begin
             case (state)
                 IDLE: if (start) state <= REQ;
@@ -48,14 +48,23 @@ module spi (
                 DONE: if (cs_n) state <= IDLE;
                 default: state <= IDLE;
             endcase
-            if (cs_sel & ~ds_n & ~rwn) nic_cs <= data_in[0];
-            if (intc_sel & ~ds_n & ~rwn) intc <= data_in;
+        end
+    end
+
+    // The NIC CS and IRQ mask registers are written at a fixed count of CPU clocks into the cycle (reg_wr)
+    always @(posedge bus_clk) begin
+        if (!rst_n) begin
+            nic_cs <= 1'b0;
+            intc <= 8'b0;
+        end else if (reg_wr & ~rwn) begin
+            if (cs_sel) nic_cs <= data_in[0];
+            if (intc_sel) intc <= data_in;
         end
     end
 
     wire stb = (state == REQ);
 
-    assign dtack_n  = ~((state == DONE) | (cs_sel & ~ds_n) | (intc_sel & ~ds_n));
+    assign dtack_n  = ~(state == DONE);
     assign data_out = cs_sel ? {7'b0, nic_cs} : intc_sel  ? intc : wb_dat_o[7:0];
     assign nic_cs_n = ~nic_cs;
     assign nic_irq_en = intc[4];

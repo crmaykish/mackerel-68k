@@ -150,7 +150,7 @@ build_bootloader mack30 30 "" "" 0
 
 echo "-- glue logic --"
 build_gal
-# Mackerel-10 system controller: classic (68000/010, ÷2) vs SEC (68SEC000, 33 MHz)
+# Mackerel-10 system controller: classic (68000/010, 20 MHz oscillator ÷2) vs SEC (68SEC000, 33 MHz oscillator)
 build_cpld pld/mackerel-10/system-controller system-controller "mackerel-10-system-controller-classic-$STAMP.pof" "SEC=no"
 build_cpld pld/mackerel-10/system-controller system-controller "mackerel-10-system-controller-sec-$STAMP.pof" "SEC=yes"
 build_cpld pld/mackerel-10/dram_controller   dram_controller   "mackerel-10-dram-controller-$STAMP.pof"
@@ -235,8 +235,8 @@ Flash the `.pof` images over JTAG with a USB Blaster (`quartus_pgm`, or the per-
 
 | Board | Image | Notes |
 |-------|-------|-------|
-| Mackerel-10 | `mackerel-10-system-controller-classic-@STAMP@.pof` | **classic 68000/68010** (CPU ÷2) |
-| Mackerel-10 | `mackerel-10-system-controller-sec-@STAMP@.pof` | **68SEC000 adapter** (full 33 MHz) |
+| Mackerel-10 | `mackerel-10-system-controller-classic-@STAMP@.pof` | **classic 68000/68010**: 20 MHz oscillator, CPU at 10 MHz. Not for a faster oscillator: rebuild with `make OSC_HZ=...` |
+| Mackerel-10 | `mackerel-10-system-controller-sec-@STAMP@.pof` | **68SEC000 adapter**: 33 MHz oscillator, CPU at 33 MHz |
 | Mackerel-10 | `mackerel-10-dram-controller-@STAMP@.pof` | |
 | Mackerel-30 | `mackerel-30-system-controller-@STAMP@.pof` | |
 | Mackerel-30 | `mackerel-30-dram-controller-@STAMP@.pof` | |

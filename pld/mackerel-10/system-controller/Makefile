@@ -17,16 +17,21 @@ STA := quartus_sta
 PGM := quartus_pgm
 JTAGCONFIG := jtagconfig
 
-# 68000/68010 CPUs run at half the oscillator frequency
-# 68SEC000 on adapter can run at full speed (up to a 33 MHz oscillator)
-# Use make SEC=yes to build for 68SEC000, defaults to 68000/68010
+# Board settings:
+# SEC: no (default) - 68000/68010 CPU running at half the oscillator frequency
+#      yes - 68SEC000 CPU running at the full oscillator frequency
+# OSC_HZ: the CPU oscillator frequency in Hz
+
 SEC ?= no
 ifeq ($(SEC),yes)
+OSC_HZ ?= 33000000
 MAP_ARGS := --verilog_macro=SEC=1
-CLK_MODE := 68SEC000, CPU clock = full oscillator (no divide)
 else
-CLK_MODE := 68000/68010, CPU clock = oscillator / 2
+OSC_HZ ?= 20000000
 endif
+MAP_ARGS += --verilog_macro=OSC_HZ=$(OSC_HZ)
+# The timing constraints (system-controller.sdc) read it too
+export OSC_HZ
 
 # Default target: build everything
 all: $(TARGET_FILE)
@@ -34,7 +39,7 @@ all: $(TARGET_FILE)
 # Step 1: Synthesis
 $(PROJECT).map:
 	@test -d cores/tiny_spi || { echo "cores/tiny_spi is missing: run ./get_cores.sh first" >&2; exit 1; }
-	@echo ">> Clock mode [SEC=$(SEC)]: $(CLK_MODE)"
+	@echo ">> SEC=$(SEC), oscillator $(OSC_HZ) Hz"
 	$(MAP) $(MAP_ARGS) $(PROJECT)
 
 # Step 2: Fitting
