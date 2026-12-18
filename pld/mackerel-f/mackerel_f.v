@@ -106,7 +106,7 @@ module mackerel_f (
 
     // BOOT Signal (Map ROM to 0x0000 temporarily on reset)
     wire BOOT;
-    boot_signal bs(~rst_cpu, ASn, BOOT);
+    boot_signal bs(clk_soc, ~rst_cpu, ASn, BOOT);
 
     // Memory Map
     //  SDRAM        0x000000-0x7FFFFF  8 MB system RAM (sdram.v adapter + sdram_nano.v controller)

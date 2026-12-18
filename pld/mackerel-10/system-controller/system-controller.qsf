@@ -82,12 +82,14 @@ set_location_assignment PIN_33 -to IDE_INT
 set_location_assignment PIN_35 -to IDE_RDY
 set_global_assignment -name VERILOG_FILE clock_gen.v
 set_global_assignment -name VERILOG_FILE boot_signal.v
+set_global_assignment -name VERILOG_FILE wait_states.v
 set_global_assignment -name VERILOG_FILE "system-controller.v"
 set_global_assignment -name VERILOG_FILE irq_encoder.v
 set_global_assignment -name VERILOG_FILE spi.v
 set_global_assignment -name VERILOG_FILE cores/tiny_spi/rtl/verilog/tiny_spi.v
 
 set_global_assignment -name OPTIMIZATION_TECHNIQUE AREA
+set_global_assignment -name AUTO_PARALLEL_EXPANDERS OFF
 set_global_assignment -name AUTO_RESOURCE_SHARING ON
 set_location_assignment PIN_4 -to RST_n
 set_location_assignment PIN_63 -to AS_n
