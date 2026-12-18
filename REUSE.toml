@@ -1,0 +1,38 @@
+# Licensing for every file in the repo, by path (https://reuse.software)
+version = 1
+SPDX-PackageName = "mackerel-68k"
+SPDX-PackageDownloadLocation = "https://github.com/crmaykish/mackerel-68k"
+
+# Code: firmware, programmable logic, tools, and build files
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "2021-2026 Colin Maykish"
+SPDX-License-Identifier = "MIT"
+
+# Hardware design files: schematics, PCB layouts, symbol and footprint libraries
+[[annotations]]
+path = "hardware/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2021-2026 Colin Maykish"
+SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# Documentation, photos, and renders
+[[annotations]]
+path = ["README.md", "docs/**", "media/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2021-2026 Colin Maykish"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Patches to upstream projects carry the upstream project's licence
+[[annotations]]
+path = "tools/patches/gcc/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["Free Software Foundation, Inc.", "2026 Colin Maykish"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "tools/patches/uClibc-ng/**"
+precedence = "override"
+SPDX-FileCopyrightText = ["uClibc-ng contributors", "2026 Colin Maykish"]
+SPDX-License-Identifier = "LGPL-2.1-or-later"
