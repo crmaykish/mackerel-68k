@@ -12,7 +12,7 @@ What's in the box, top to bottom:
 - **A homegrown bootloader** - a small ROM monitor on every board with debug tools (peek, poke, memtest), YMODEM file transfer, and the ability to boot Linux from IDE or SD.
 - **Custom toolchains** - bare-metal and Linux (MMU + NOMMU) GCC cross-compilers built with crosstool-ng.
 - **Mainline Linux** - kernel port with drivers for the DUART, IDE storage, and Ethernet-over-SPI, booting to a BusyBox userspace.
-- **Fully open source** - every schematic, PCB layout, logic file, and line of code is open, and hobbyists around the world have built their own Mackerel boards.
+- **Fully open source** - every schematic, PCB layout, logic file, and line of code is open, and hobbyists around the world have built their own Mackerel boards (see [License](#license)).
 
 Three discrete boards are running today (68008, 68010, and 68030), with a 68040 system in the works - plus Mackerel-F, an FPGA build that runs a full Mackerel system on a soft 68000 core.
 
@@ -151,3 +151,20 @@ Every Mackerel board runs the latest mainline kernel (v7.3.x). Mackerel-08, Mack
 
 ### Compilers and Tools
 There are three different toolchains for Mackerel. The baremetal toolchain builds the bootloader and other low level programs in this repo. There are also two variants of the Linux toolchain - one for Mackerel-30 with MMU support and the other for NOMMU/ucLinux on Mackerel-08/10. Prebuilt toolchains are available on the [releases page](https://github.com/crmaykish/mackerel-68k/releases/tag/toolchains-2026-06-06); see [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md) for both the download steps and instructions on building them all with crosstools-ng.
+
+## License
+
+Mackerel 68k is open source hardware and software. You can use it, modify it, build boards, or even sell them.
+
+| What | Where | License |
+|------|-------|---------|
+| Code: firmware, programmable logic, tools | `firmware/`, `pld/`, `tools/` | [MIT](LICENSE) |
+| Hardware design files | `hardware/` | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
+| Docs, photos, and other media | `docs/`, `media/`, this README | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt) |
+| Patches to GCC and uClibc-ng | `tools/patches/` | The upstream project's: [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) (GCC), [LGPL-2.1-or-later](LICENSES/LGPL-2.1-or-later.txt) (uClibc-ng) |
+
+MIT, CERN-OHL-P, and CC-BY are all permissive. Keep the copyright and license notices, say what you changed if you share a modified design or doc, and you can do anything else. [REUSE.toml](REUSE.toml) has the per-file details.
+
+Release builds include third-party cores and libraries under their own licenses. Each release lists them and includes their license texts.
+
+Until December 2026 everything in this repo was under the MIT license. Copies from before then remain available under MIT.

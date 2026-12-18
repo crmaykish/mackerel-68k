@@ -10,6 +10,7 @@
 #   mackerel-{10,30}-{system,dram}-controller-*.pof
 #   mackerel-f-bootloader-*.bin + mackerel-f-*.fs
 #   licenses/
+#   sources/ (third-party cores at their pinned commits)
 
 set -uo pipefail
 
@@ -182,6 +183,21 @@ opencores_notice() {
 opencores_notice uart16550/rtl/verilog/uart_top.v "uart16550-NOTICE.txt"
 opencores_notice tiny_spi/rtl/verilog/tiny_spi.v  "tiny_spi-NOTICE.txt"
 
+# Source for the third-party cores at their pinned commits. The GPL/LGPL need it to stay
+# available alongside the bitstream and .pof, and the upstream repos aren't ours to keep online.
+echo "-- core sources --"
+mkdir -p "$STAGE/sources"
+core_src() {
+    local dir="$1" name="$2" rev out
+    rev="$(git -C "$dir" rev-parse --short=12 HEAD 2>/dev/null)" || { fail "sources/$name -- $dir is not a git checkout"; return; }
+    out="sources/$name-$rev.tar.gz"
+    # The Mackerel-10 tiny_spi is normally pinned to the same commit as Mackerel-F's
+    [ -f "$STAGE/$out" ] && return
+    if git -C "$dir" archive --format=tar.gz --prefix="$name-$rev/" -o "$STAGE/$out" HEAD; then have "$out"; else fail "$out -- git archive failed in $dir"; fi
+}
+for c in fx68k uart16550 tiny_spi sdram-tang-nano-20k; do core_src "$CORES/$c" "$c"; done
+core_src "$REPO/pld/mackerel-10/system-controller/cores/tiny_spi" tiny_spi
+
 if [ "$FAILED" -gt 0 ]; then
     echo
     echo "==================================================================="
@@ -258,7 +274,7 @@ openFPGALoader -b tangnano20k -f mackerel-f-@STAMP@.fs   # -f = persist to SPI f
 ## Source and licences
 
 Built from [mackerel-68k](https://github.com/crmaykish/mackerel-68k) commit `@COMMIT@`.
-The Mackerel code is under the MIT licence (`licenses/mackerel-68k-MIT.txt`).
+The Mackerel firmware and logic are under the MIT licence (`licenses/mackerel-68k-MIT.txt`).
 
 The bootloaders are linked with newlib @NEWLIB@ (BSD-style licences, listed in
 `licenses/newlib-COPYING.NEWLIB.txt`) and libgcc (GPL-3.0 with the GCC Runtime Library
@@ -276,11 +292,12 @@ The Mackerel-F bitstream also contains these third-party cores, fetched by
 | sdram-tang-nano-20k (SDRAM controller) | <https://github.com/nand2mario/sdram-tang-nano-20k> | `@SDRAM@` | Apache-2.0 | `sdram-tang-nano-20k-Apache-2.0.txt` |
 
 fx68k is GPL-3.0, so the bitstream as a whole is distributed under the GPL-3.0. Its
-complete source is the mackerel-68k commit and the core commits above.
+complete source is the mackerel-68k commit and the core commits above. The cores' source at
+those commits is also in `sources/`.
 
 The Mackerel-10 system controller (both `.pof` variants) contains tiny_spi as its W5500
 SPI master, fetched by `pld/mackerel-10/system-controller/get_cores.sh` at commit
-`@M10_TINY_SPI@` (LGPL-2.1 or later: `tiny_spi-NOTICE.txt`, `LGPL-2.1.txt`).
+`@M10_TINY_SPI@` (LGPL-2.1 or later: `tiny_spi-NOTICE.txt`, `LGPL-2.1.txt`; source in `sources/`).
 
 Tools: @GCC@; galasm (@GALASM@); Quartus II @QUARTUS@; Gowin EDA @GOWIN@.
 
@@ -310,7 +327,7 @@ sed -i -e "s|@STAMP@|$STAMP|g" -e "s|@COMMIT@|$COMMIT|g" -e "s|@NEWLIB@|${NEWLIB
     -e "s|@GCC@|${GCC:-unknown}|g" -e "s|@GALASM@|${GALASM:-unknown}|g" \
     -e "s|@QUARTUS@|${QUARTUS:-unknown}|g" -e "s|@GOWIN@|${GOWIN:-unknown}|g" "$STAGE/README.md"
 
-( cd "$STAGE" && sha256sum *.bin *.jed *.pof *.fs > SHA256SUMS )
+( cd "$STAGE" && sha256sum *.bin *.jed *.pof *.fs sources/*.tar.gz > SHA256SUMS )
 
 echo
 echo "==================================================================="
