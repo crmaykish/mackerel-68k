@@ -4084,6 +4084,17 @@
 		)
 		(uuid "198c2a13-8b02-46c2-8c74-97331a0c14fd")
 	)
+	(text "5 V budget: U9 gives 3 A. The prototype used\nunder 1 A, which leaves about 2 A for the card,\nJ8 and a drive together."
+		(exclude_from_sim no)
+		(at 134.62 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c7914c2-cbe7-474d-85ec-3910e2d44da8")
+	)
 	(text "Fused 5 V for the expansion card, J8 and J6"
 		(exclude_from_sim no)
 		(at 134.62 72.39 0)
@@ -4210,6 +4221,12 @@
 		(uuid "736abc3c-d3d3-4d6c-b044-7ab269ec8153")
 	)
 	(junction
+		(at 87.63 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "828200cf-b2eb-4f5f-ab5f-66512920d9d5")
+	)
+	(junction
 		(at 86.36 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4330,6 +4347,12 @@
 		(uuid "f16224f3-0a4e-406c-8731-6ed22e673e16")
 	)
 	(junction
+		(at 87.63 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f64649aa-7831-4d95-9716-e43219244b8a")
+	)
+	(junction
 		(at 121.92 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4354,6 +4377,26 @@
 			(type default)
 		)
 		(uuid "0022ebcc-b15d-461b-907a-992389e3bbfc")
+	)
+	(wire
+		(pts
+			(xy 87.63 91.44) (xy 104.14 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "040e6bff-b1c1-4ca8-bd80-7289c7aa7046")
+	)
+	(wire
+		(pts
+			(xy 78.74 83.82) (xy 87.63 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0695fa79-3ba6-49eb-b6ee-f45fdf9df310")
 	)
 	(wire
 		(pts
@@ -4417,16 +4460,6 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 83.82) (xy 83.82 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18dce0a2-6361-49a6-a8e7-deb33810b5b1")
-	)
-	(wire
-		(pts
 			(xy 213.36 106.68) (xy 213.36 109.22)
 		)
 		(stroke
@@ -4474,6 +4507,16 @@
 			(type default)
 		)
 		(uuid "27cc8dcf-563e-4896-b78e-efa22dade27d")
+	)
+	(wire
+		(pts
+			(xy 78.74 91.44) (xy 87.63 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ceb0393-4e1a-4380-88cb-81828d15df5f")
 	)
 	(wire
 		(pts
@@ -4777,6 +4820,16 @@
 	)
 	(wire
 		(pts
+			(xy 87.63 83.82) (xy 99.06 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0826258-180b-49eb-a0b1-504be2a14a75")
+	)
+	(wire
+		(pts
 			(xy 69.85 57.15) (xy 57.15 57.15)
 		)
 		(stroke
@@ -4827,7 +4880,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 83.82) (xy 99.06 83.82)
+			(xy 109.22 83.82) (xy 114.3 83.82)
 		)
 		(stroke
 			(width 0)
@@ -4934,16 +4987,6 @@
 			(type default)
 		)
 		(uuid "e01e6053-a4eb-4d6a-8020-dae7f85155b8")
-	)
-	(wire
-		(pts
-			(xy 78.74 91.44) (xy 88.9 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1fc5761-3762-48bd-a657-e7d06d18d819")
 	)
 	(wire
 		(pts
@@ -5660,7 +5703,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:IRF4905")
-		(at 88.9 86.36 270)
+		(at 104.14 86.36 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -5671,7 +5714,7 @@
 		(dnp no)
 		(uuid "219ab553-97f9-413b-96dc-3ca483ca19e2")
 		(property "Reference" "Q2"
-			(at 88.9 77.47 90)
+			(at 104.14 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5681,7 +5724,7 @@
 			)
 		)
 		(property "Value" "IRF4905"
-			(at 88.9 80.01 90)
+			(at 104.14 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5691,7 +5734,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 88.9 86.36 0)
+			(at 104.14 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5702,7 +5745,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c"
-			(at 88.9 86.36 0)
+			(at 104.14 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5713,7 +5756,7 @@
 			)
 		)
 		(property "Description" "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB"
-			(at 88.9 86.36 0)
+			(at 104.14 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8853,7 +8896,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5822"
+		(property "Value" "SB560"
 			(at 74.676 56.134 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8864,7 +8907,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-27_P15.24mm_Horizontal"
+		(property "Footprint" "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
 			(at 82.55 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8925,7 +8968,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 99.06 83.82 0)
+		(at 114.3 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8936,7 +8979,7 @@
 		(fields_autoplaced yes)
 		(uuid "bafbccfd-4ab8-4dfd-b58b-126044bfee3e")
 		(property "Reference" "#PWR0194"
-			(at 99.06 87.63 0)
+			(at 114.3 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8947,7 +8990,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 99.06 78.74 0)
+			(at 114.3 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8957,7 +9000,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 83.82 0)
+			(at 114.3 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8968,7 +9011,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 83.82 0)
+			(at 114.3 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8979,7 +9022,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 99.06 83.82 0)
+			(at 114.3 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9684,7 +9727,7 @@
 				)
 			)
 		)
-		(property "Value" "0.01uF"
+		(property "Value" "1nF"
 			(at 203.454 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10247,6 +10290,98 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 87.63 87.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e9f67cdf-a246-43ca-a11b-28cea396175e")
+		(property "Reference" "C90"
+			(at 90.17 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF 25V"
+			(at 90.17 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 88.595 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 87.63 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 87.63 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 87.63 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b72942e6-9b06-4dda-ab3a-6a14b40e7626")
+		)
+		(pin "1"
+			(uuid "debefb81-1527-409d-9928-f60c03f693ba")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
+					(reference "C90")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_02x03_Odd_Even")
 		(at 193.04 48.26 0)
 		(unit 1)
@@ -10372,7 +10507,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "DS1233"
+		(property "Value" "DS1233-10"
 			(at 191.77 88.646 0)
 			(show_name no)
 			(do_not_autoplace no)
