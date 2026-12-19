@@ -19750,6 +19750,52 @@
 		)
 	)
 	(sheet
+		(at 275.59 139.7)
+		(size 12.7 3.81)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5a42d726-d0b5-440f-96e7-a3b824ea4775")
+		(property "Sheetname" "IO Controller"
+			(at 275.59 138.9884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "io_controller.kicad_sch"
+			(at 275.59 144.0946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 250.19 157.48)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
