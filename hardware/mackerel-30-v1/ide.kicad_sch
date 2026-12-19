@@ -6,9 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Mackerel-30 v1")
-		(date "2026-06-22")
+		(date "2026-12-19")
 		(rev "1.0")
 		(company "Colin Maykish")
+		(comment 1 "github.com/crmaykish/mackerel-68k")
+		(comment 2 "Licensed under CERN-OHL-P-2.0")
 	)
 	(lib_symbols
 		(symbol "74xx:74HC245"
@@ -2628,6 +2630,17 @@
 				)
 			)
 			(property "Description" "Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5572,7 +5585,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_bornier-4_P5.08mm"
+		(property "Footprint" "mackerel:TerminalBlock_bornier-4_P5.08mm"
 			(at 162.56 133.35 0)
 			(hide yes)
 			(show_name no)

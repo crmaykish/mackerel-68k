@@ -6,9 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Mackerel-30 v1")
-		(date "2026-06-22")
+		(date "2026-12-19")
 		(rev "1.0")
 		(company "Colin Maykish")
+		(comment 1 "github.com/crmaykish/mackerel-68k")
+		(comment 2 "Licensed under CERN-OHL-P-2.0")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -1009,7 +1011,7 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "X"
+			(property "Reference" "Y"
 				(at -5.08 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6055,6 +6057,10 @@
 		(uuid "ffffc1c2-f433-4cf3-8bde-17870a060bd3")
 	)
 	(no_connect
+		(at 232.41 130.81)
+		(uuid "09e1ba54-dfb7-4ee6-8fbd-78d021739606")
+	)
+	(no_connect
 		(at 332.74 143.51)
 		(uuid "123060ef-f6cc-4a2b-94bc-6e504a12b62b")
 	)
@@ -6069,6 +6075,10 @@
 	(no_connect
 		(at 43.18 165.1)
 		(uuid "2985e7f4-27c8-4691-9065-fe4c4a77d173")
+	)
+	(no_connect
+		(at 232.41 135.89)
+		(uuid "2ce1c349-eaa1-4770-b317-9ff968e2a3bb")
 	)
 	(no_connect
 		(at 43.18 167.64)
@@ -6091,6 +6101,10 @@
 		(uuid "64b30c20-6825-4969-8d17-7dc4a6ef0823")
 	)
 	(no_connect
+		(at 43.18 113.03)
+		(uuid "9bb1963f-6cb3-4632-9943-80c57e13aeec")
+	)
+	(no_connect
 		(at 332.74 146.05)
 		(uuid "9e9249c1-016f-4ded-a40a-10d0ffae369e")
 	)
@@ -6101,6 +6115,10 @@
 	(no_connect
 		(at 95.25 152.4)
 		(uuid "a6d279a1-b4c8-4671-8286-5c7b8a66efe0")
+	)
+	(no_connect
+		(at 232.41 133.35)
+		(uuid "c5d5861f-ddee-4066-9db6-3287ffd7c9e4")
 	)
 	(no_connect
 		(at 43.18 180.34)
@@ -7039,16 +7057,6 @@
 			(type default)
 		)
 		(uuid "736c822a-609e-4ebb-9d99-9583a058925d")
-	)
-	(wire
-		(pts
-			(xy 40.64 113.03) (xy 43.18 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "748352e1-2fae-4e28-b10c-bc62e9d3f57f")
 	)
 	(wire
 		(pts
@@ -8613,30 +8621,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "A27"
-		(shape output)
-		(at 40.64 113.03 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1c2454ef-d722-4ee9-86ce-60b7ac1edd61")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.3567 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
