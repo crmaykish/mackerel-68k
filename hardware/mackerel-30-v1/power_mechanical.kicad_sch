@@ -4084,7 +4084,7 @@
 		)
 		(uuid "198c2a13-8b02-46c2-8c74-97331a0c14fd")
 	)
-	(text "5 V budget: U9 gives 3 A. The prototype used\nunder 1 A, which leaves about 2 A for the card,\nJ8 and a drive together."
+	(text "5 V budget: L1 limits it to about 2.4 A. The\nboard needs about 1 A and a drive about 0.6 A,\nwhich leaves about 0.8 A for the card and J8."
 		(exclude_from_sim no)
 		(at 134.62 101.6 0)
 		(effects
@@ -5462,7 +5462,7 @@
 				)
 			)
 		)
-		(property "Value" "100uH 3A"
+		(property "Value" "100uH 2.7A"
 			(at 86.36 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5472,7 +5472,7 @@
 				)
 			)
 		)
-		(property "Footprint" "mackerel:L_Radial_D18.0mm_P10.00mm_AIUR-15"
+		(property "Footprint" "mackerel:L_Radial_D16.5mm_P7.50mm_Sumida_RCR1616"
 			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5483,7 +5483,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://static.chipdip.ru/lib/373/DOC031373582.pdf"
 			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5494,7 +5494,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Shielded power inductor, Sumida RCR1616NP-101K"
 			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)

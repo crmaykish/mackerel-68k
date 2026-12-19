@@ -3756,14 +3756,14 @@
 			)
 		)
 	)
-	(footprint "mackerel:L_Radial_D18.0mm_P10.00mm_AIUR-15"
+	(footprint "mackerel:L_Radial_D16.5mm_P7.50mm_Sumida_RCR1616"
 		(layer "F.Cu")
 		(uuid "35e3af1d-000e-4451-bd08-261034f0adc0")
-		(at 50.8 48.26)
-		(descr "Inductor, Radial series, Radial, pin pitch=10.00mm, diameter=18mm, height=27.0mm, http://www.abracon.com/Magnetics/radial/AIUR-15.pdf, 1.3 mm holes for its 1.0 mm leads")
-		(tags "Inductor Radial series Radial pin pitch 10.00mm  diameter 18mm height 27.0mm")
+		(at 49.53 46.99)
+		(descr "Inductor, Radial series, Radial, pin pitch=7.50mm, diameter=16.5mm, height=16.5mm, Sumida RCR1616, https://static.chipdip.ru/lib/373/DOC031373582.pdf, 1.2 mm holes for its 0.8 mm leads")
+		(tags "Inductor Radial series Radial pin pitch 7.50mm diameter 16.5mm height 16.5mm shielded")
 		(property "Reference" "L1"
-			(at 5 -10.25 0)
+			(at 3.75 9.5 0)
 			(layer "F.SilkS")
 			(uuid "6c79671a-7632-4ceb-b5ba-37002c60c66b")
 			(effects
@@ -3773,8 +3773,8 @@
 				)
 			)
 		)
-		(property "Value" "100uH 3A"
-			(at 5 10.25 0)
+		(property "Value" "100uH 2.7A"
+			(at 3.75 9.5 0)
 			(layer "F.Fab")
 			(uuid "86bc3459-d9d7-4214-9d04-6a8503cd3d61")
 			(effects
@@ -3784,7 +3784,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://static.chipdip.ru/lib/373/DOC031373582.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3795,7 +3795,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Shielded power inductor, Sumida RCR1616NP-101K"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3832,8 +3832,8 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
-			(center 5 0)
-			(end 14.12 0)
+			(center 3.75 0)
+			(end 12.12 0)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3843,8 +3843,8 @@
 			(uuid "c9d32e0f-73e9-4e00-a8b1-ddda972d9fab")
 		)
 		(fp_circle
-			(center 5 0)
-			(end 14.25 0)
+			(center 3.75 0)
+			(end 12.25 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3854,8 +3854,8 @@
 			(uuid "32584696-e9c0-4ccb-8d15-12cb542c7b9d")
 		)
 		(fp_circle
-			(center 5 0)
-			(end 14 0)
+			(center 3.75 0)
+			(end 12 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3865,7 +3865,7 @@
 			(uuid "62bfdf3f-e09f-41d1-9311-969ebb48c3a3")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 5 0 0)
+			(at 3.75 0 0)
 			(layer "F.Fab")
 			(uuid "f1d1779e-fcf0-46d4-a853-8f840dc96145")
 			(effects
@@ -3877,8 +3877,8 @@
 		)
 		(pad "1" thru_hole circle
 			(at 0 0)
-			(size 2.6 2.6)
-			(drill 1.3)
+			(size 2.4 2.4)
+			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "Net-(D1-K)")
@@ -3887,9 +3887,9 @@
 			(uuid "fed492e7-7574-43e9-8962-6cb2c7c84015")
 		)
 		(pad "2" thru_hole circle
-			(at 10 0)
-			(size 2.6 2.6)
-			(drill 1.3)
+			(at 7.5 0)
+			(size 2.4 2.4)
+			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "+5V")
@@ -3900,10 +3900,10 @@
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Inductor_THT.3dshapes/L_Radial_D18.0mm_P10.00mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -0.83 0 0)
 			)
 			(scale
-				(xyz 1 1 1)
+				(xyz 0.9167 0.9167 0.6111)
 			)
 			(rotate
 				(xyz 0 0 0)
