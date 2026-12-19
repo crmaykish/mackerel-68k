@@ -2021,163 +2021,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:MCP1700x-330xxTO"
-			(pin_names
-				(offset 0.254)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -3.81 -3.175 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "MCP1700x-330xxTO"
-				(at 0 -3.175 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-				)
-			)
-			(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "250mA Low Quiscent Current LDO, 3.3V output, TO-92"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "regulator linear ldo"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TO?92*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "MCP1700x-330xxTO_0_1"
-				(rectangle
-					(start -5.08 5.08)
-					(end 5.08 -1.905)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "MCP1700x-330xxTO_1_1"
-				(pin power_in line
-					(at 0 7.62 270)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "VI"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "VO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "mackerel-68k-symbols:EPM7128SLC"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -4158,6 +4001,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Place C89 beside J15"
+		(exclude_from_sim no)
+		(at 213.36 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "43022006-5cca-4cc4-a166-e25f7af253ed")
+	)
 	(junction
 		(at 266.7 83.82)
 		(diameter 0)
@@ -4213,28 +4067,10 @@
 		(uuid "267c9a1a-0f5a-4583-abe2-e6be7bd8ee1e")
 	)
 	(junction
-		(at 158.75 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2a05972f-94f8-49c3-87e1-b9d61dd3d2ea")
-	)
-	(junction
 		(at 270.51 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "30502808-a947-4a2c-8d7d-61abec8c8942")
-	)
-	(junction
-		(at 146.05 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "30a8ec31-6bcd-4980-9a1d-0714508b4448")
-	)
-	(junction
-		(at 189.23 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "30f080fe-09d1-4916-8534-deb9eb5ef870")
 	)
 	(junction
 		(at 203.2 123.19)
@@ -4309,12 +4145,6 @@
 		(uuid "6005e904-3bfe-47ea-a5dd-3b8163d7f6a6")
 	)
 	(junction
-		(at 181.61 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6307d00c-09ca-41e4-872e-04f9f2581058")
-	)
-	(junction
 		(at 100.33 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4331,18 +4161,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "714d2e00-5280-400d-bb55-6753b3e62293")
-	)
-	(junction
-		(at 171.45 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "744ecb71-ec66-4a26-8f6f-91ad8a527fed")
-	)
-	(junction
-		(at 171.45 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "74b3765e-c86f-4646-8c22-b664a33697a9")
 	)
 	(junction
 		(at 179.07 33.02)
@@ -4433,12 +4251,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a8a5ff0f-dc8a-4b77-bd9d-aad37559e204")
-	)
-	(junction
-		(at 181.61 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b22bbe47-1a2c-446d-8422-2c9032b344c3")
 	)
 	(junction
 		(at 87.63 43.18)
@@ -4668,16 +4480,6 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 60.96) (xy 181.61 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06588bb2-31e1-44c9-b299-f5b725f1c5fc")
-	)
-	(wire
-		(pts
 			(xy 269.24 36.83) (xy 270.51 36.83)
 		)
 		(stroke
@@ -4765,16 +4567,6 @@
 			(type default)
 		)
 		(uuid "185804e9-6ff8-42b5-aa75-cd1970260f94")
-	)
-	(wire
-		(pts
-			(xy 146.05 60.96) (xy 151.13 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b624099-a968-4695-9205-4cda0f39a8a9")
 	)
 	(wire
 		(pts
@@ -4978,16 +4770,6 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 60.96) (xy 196.85 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4530b78d-ee44-4bfe-9509-70e2052243ad")
-	)
-	(wire
-		(pts
 			(xy 248.92 73.66) (xy 246.38 73.66)
 		)
 		(stroke
@@ -5098,16 +4880,6 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 60.96) (xy 171.45 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "522d4424-c69d-4c4e-9dcc-53b1dee4ab80")
-	)
-	(wire
-		(pts
 			(xy 245.11 36.83) (xy 255.27 36.83)
 		)
 		(stroke
@@ -5135,16 +4907,6 @@
 			(type default)
 		)
 		(uuid "5ab6b09f-7fd3-45dd-95fa-a776b98ae563")
-	)
-	(wire
-		(pts
-			(xy 181.61 68.58) (xy 196.85 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5bb36f32-b839-4a3c-982e-e45ca771092d")
 	)
 	(wire
 		(pts
@@ -5288,16 +5050,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 68.58) (xy 158.75 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "72b2de86-9084-4413-a485-37f24f0be1b9")
-	)
-	(wire
-		(pts
 			(xy 148.59 33.02) (xy 156.21 33.02)
 		)
 		(stroke
@@ -5305,16 +5057,6 @@
 			(type default)
 		)
 		(uuid "7322c61c-e836-4529-8a97-1a5901955f47")
-	)
-	(wire
-		(pts
-			(xy 158.75 68.58) (xy 171.45 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "736f3c4b-8022-405b-b4a8-9cc7f562d647")
 	)
 	(wire
 		(pts
@@ -5498,16 +5240,6 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 60.96) (xy 189.23 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "964a6a63-52ef-456d-96fb-94284adfb0ed")
-	)
-	(wire
-		(pts
 			(xy 91.44 153.67) (xy 93.98 153.67)
 		)
 		(stroke
@@ -5525,26 +5257,6 @@
 			(type default)
 		)
 		(uuid "981bbdc5-e255-4326-986b-abbdcfd7c797")
-	)
-	(wire
-		(pts
-			(xy 171.45 68.58) (xy 181.61 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "982ca633-3264-49b2-af9f-2207fccc5124")
-	)
-	(wire
-		(pts
-			(xy 140.97 60.96) (xy 146.05 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99952b68-47ec-49df-8c29-6986eccc7810")
 	)
 	(wire
 		(pts
@@ -8006,98 +7718,6 @@
 	)
 	(symbol
 		(lib_id "Device:C_US")
-		(at 171.45 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0a3a85a5-131e-4243-9866-b04566b2bc07")
-		(property "Reference" "C78"
-			(at 167.13 67.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1uF"
-			(at 165.86 62.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 171.45 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 171.45 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "capacitor, US symbol"
-			(at 171.45 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 171.45 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8ea961aa-93d5-4bd1-b96c-b3aa787c9bfb")
-		)
-		(pin "2"
-			(uuid "2f6f06f6-b526-44b9-be05-6b66a50de723")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "C78")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_US")
 		(at 148.59 29.21 0)
 		(unit 1)
 		(body_style 1)
@@ -8467,8 +8087,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_US")
-		(at 146.05 64.77 0)
+		(lib_id "power:+3.3V")
+		(at 226.06 85.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8476,31 +8096,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1eee9798-82c0-4df6-b5d9-f6c618ce78e4")
-		(property "Reference" "C77"
-			(at 141.73 67.56 0)
+		(fields_autoplaced yes)
+		(uuid "1e241702-2e83-4b87-9d16-8af7a3e41d33")
+		(property "Reference" "#PWR0198"
+			(at 226.06 88.9 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "1uF"
-			(at 140.46 62.74 0)
+		(property "Value" "+3.3V"
+			(at 226.06 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 146.05 64.77 0)
+		(property "Footprint" ""
+			(at 226.06 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8511,7 +8131,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 146.05 64.77 0)
+			(at 226.06 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8521,19 +8141,8 @@
 				)
 			)
 		)
-		(property "Description" "capacitor, US symbol"
-			(at 146.05 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 146.05 64.77 0)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 226.06 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8544,15 +8153,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "65c8d6cf-40f4-449c-922d-a2ef7a36355f")
-		)
-		(pin "2"
-			(uuid "651d51d9-e1b4-4f78-9238-85fcc0cb1db3")
+			(uuid "be40dbc1-9d60-4ecd-a4fe-1b96d71a6803")
 		)
 		(instances
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "C77")
+					(reference "#PWR0198")
 					(unit 1)
 				)
 			)
@@ -9070,6 +8676,99 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Polarized_US")
+		(at 226.06 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "421700d6-ab4f-4de6-8cd4-af38b4a5a3f7")
+		(property "Reference" "C89"
+			(at 229.87 86.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 229.87 89.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+			(at 226.06 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor, US symbol"
+			(at 226.06 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 226.06 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dcdd0085-d101-4f4a-bdef-4a21a354ef8a")
+		)
+		(pin "2"
+			(uuid "d908a48e-874d-4e30-8d81-83561e134b70")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
+					(reference "C89")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 255.27 135.89 90)
 		(unit 1)
@@ -9346,99 +9045,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized_US")
-		(at 181.61 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6493833d-e684-49f7-96f1-237ab068c536")
-		(property "Reference" "C79"
-			(at 185.42 62.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF"
-			(at 185.42 65.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
-			(at 181.61 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 181.61 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Polarized capacitor, US symbol"
-			(at 181.61 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 181.61 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d965ca96-872c-487d-aee3-a74ee878d816")
-		)
-		(pin "2"
-			(uuid "9c4a9a08-c678-4fbe-80ae-d747d91ca222")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "C79")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 153.67 123.19 90)
 		(unit 1)
@@ -9617,243 +9223,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
 					(reference "R85")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 189.23 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7338b7b8-73eb-4201-a98a-3b5c7112daf4")
-		(property "Reference" "#PWR0145"
-			(at 189.23 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 189.23 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 189.23 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 189.23 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 189.23 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "39bd362f-7205-41f7-8835-c0172ce9f79e")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "#PWR0145")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 158.75 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7ad87eda-4f46-4da0-9701-ca0ee0c65052")
-		(property "Reference" "#PWR0146"
-			(at 158.75 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 158.75 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 158.75 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 158.75 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 158.75 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fe90956f-4714-4283-acd7-ed3bcbc50b70")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "#PWR0146")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 196.85 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "82ffd8e5-bfe0-4628-a4e7-7be946b8f051")
-		(property "Reference" "R109"
-			(at 199.39 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 199.39 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 196.85 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 196.85 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 196.85 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1acb04e9-9d4e-4c69-9740-8d14c259926d")
-		)
-		(pin "2"
-			(uuid "ed1b23a4-3b22-4720-8687-44c428da9c6f")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "R109")
 					(unit 1)
 				)
 			)
@@ -11106,8 +10475,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 140.97 60.96 0)
+		(lib_id "power:GND")
+		(at 226.06 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11116,9 +10485,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "af17ec40-5773-4f70-9efc-fccea23d048a")
-		(property "Reference" "#PWR0144"
-			(at 140.97 64.77 0)
+		(uuid "b95aa14c-26fc-4c89-8c9b-b7622779a890")
+		(property "Reference" "#PWR0199"
+			(at 226.06 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11128,8 +10497,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 140.97 55.88 0)
+		(property "Value" "GND"
+			(at 226.06 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11139,7 +10508,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 140.97 60.96 0)
+			(at 226.06 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11150,7 +10519,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 140.97 60.96 0)
+			(at 226.06 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11160,8 +10529,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 140.97 60.96 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 226.06 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11172,12 +10541,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1fdd635-2b1c-410e-b300-fddd6eccd3e8")
+			(uuid "4ba7455a-ea2e-45d5-8c9b-f27e0cf70ff9")
 		)
 		(instances
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "#PWR0144")
+					(reference "#PWR0199")
 					(unit 1)
 				)
 			)
@@ -11517,91 +10886,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
 					(reference "#PWR0151")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Regulator_Linear:MCP1700x-330xxTO")
-		(at 158.75 60.96 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c0ec45f2-9a6d-4245-bbb0-25f7ae1482ec")
-		(property "Reference" "U6"
-			(at 153.67 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MCP1700-3302E/TO"
-			(at 153.67 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 158.75 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
-			(at 158.75 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "250mA Low Quiscent Current LDO, 3.3V output, TO-92"
-			(at 158.75 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d327b1a3-2a07-4b30-a0ea-bcebc8ec1894")
-		)
-		(pin "2"
-			(uuid "553814d4-5e19-4683-8714-44ad34c73fac")
-		)
-		(pin "3"
-			(uuid "35662eef-f59b-435e-90a4-16253bb802ce")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/5a42d726-d0b5-440f-96e7-a3b824ea4775"
-					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -12443,7 +11727,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+5V_EXT"
 			(at 266.7 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12799,7 +12083,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+5V_EXT"
 			(at 246.38 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)

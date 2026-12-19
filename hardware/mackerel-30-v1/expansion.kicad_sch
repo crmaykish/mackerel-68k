@@ -4368,6 +4368,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "J12 pin 51: 3.3 V for small cards, 300 mA max shared with J16.\nLeave it open if the card has its own 3.3 V regulator."
+		(exclude_from_sim no)
+		(at 149.86 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba213667-2b1c-4046-aa2d-6234c0371a54")
+	)
 	(junction
 		(at 218.44 71.12)
 		(diameter 0)
@@ -4583,12 +4594,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d3a5e2b5-5385-4602-959b-a8f8a38c581e")
-	)
-	(junction
-		(at 218.44 86.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dd9ef8c0-d4f6-435a-b26b-b687db2d8fd2")
 	)
 	(junction
 		(at 218.44 111.76)
@@ -4976,16 +4981,6 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 86.36) (xy 218.44 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2abb5348-5550-4552-a575-5529d9d96df2")
-	)
-	(wire
-		(pts
 			(xy 55.88 38.1) (xy 58.42 38.1)
 		)
 		(stroke
@@ -5196,16 +5191,6 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 76.2) (xy 218.44 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "409966a4-9258-4809-b8d1-b17983ae6a9c")
-	)
-	(wire
-		(pts
 			(xy 251.46 114.3) (xy 271.78 114.3)
 		)
 		(stroke
@@ -5243,6 +5228,16 @@
 			(type default)
 		)
 		(uuid "44f9b3d6-07cf-4699-b3b4-fb9d696e3bb2")
+	)
+	(wire
+		(pts
+			(xy 218.44 76.2) (xy 218.44 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "474e07f5-9eb8-41ce-8f56-686e648091ab")
 	)
 	(wire
 		(pts
@@ -5803,6 +5798,16 @@
 			(type default)
 		)
 		(uuid "9fdcfba8-cd37-41dc-81cf-609ee9d2962d")
+	)
+	(wire
+		(pts
+			(xy 238.76 86.36) (xy 236.22 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1564c27-72ac-4bc8-bfb1-04bc73b783b9")
 	)
 	(wire
 		(pts
@@ -6523,16 +6528,6 @@
 			(type default)
 		)
 		(uuid "f895f6f5-ff34-4f7e-a2a4-f62435d1932b")
-	)
-	(wire
-		(pts
-			(xy 218.44 86.36) (xy 218.44 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8e8ebc9-2bee-47aa-bd4d-e31b3abddf8a")
 	)
 	(wire
 		(pts
@@ -10605,7 +10600,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+5V_EXT"
 			(at 257.81 119.38 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11876,7 +11871,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+5V_EXT"
 			(at 251.46 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12032,7 +12027,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "+5V_EXT"
 			(at 232.41 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13299,6 +13294,85 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/341c627f-7c73-4117-a60f-9e3982484503"
 					(reference "#PWR0162")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 236.22 86.36 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "85cb6d89-f56a-4b59-9e45-2c2793c76b83")
+		(property "Reference" "#PWR0200"
+			(at 236.22 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 232.41 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 236.22 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c5ebf71b-5ef3-4933-b413-6206d2229030")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/341c627f-7c73-4117-a60f-9e3982484503"
+					(reference "#PWR0200")
 					(unit 1)
 				)
 			)
