@@ -29,7 +29,8 @@ Three discrete boards are running today (68008, 68010, and 68030), with a 68040 
 3. [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md)
 4. [Building and Booting Linux on Mackerel](docs/building-linux-for-mackerel.md)
 5. [Building and Running Mackerel-F (FPGA)](docs/building-and-running-mackerel-f.md)
-6. [Tested Tool Versions](docs/tested-tool-versions.md)
+6. [Mackerel-10 W5500 Ethernet](docs/mackerel-10-w5500-ethernet.md)
+7. [Tested Tool Versions](docs/tested-tool-versions.md)
 
 ## Hardware
 
@@ -67,6 +68,7 @@ Status: Complete
 - Up to 16 MB of 30-pin DRAM (15 usable)
 - Two serial ports
 - IDE interface
+- Optional W5500 Ethernet
 - Linux 7.3.x NOMMU
 
 ![Mackerel-10 v1](media/images/mackerel-10-v1.2.jpg)
@@ -79,6 +81,8 @@ The memory map looks like this:
 - SRAM:     0xE00000 - 0xEFFFFF (1 MB)
 - ROM:      0xF00000 - 0xFF4000 (not quite 1MB)
 - I/O:      0xF40000 - 0xFFFFFF
+
+There's no Ethernet on the PCB, but the system controller CPLD includes an SPI master for a W5500 module. The module has to be manually wired to Mackerel-10. The bootloader's `netboot` and Linux both support it; see [Mackerel-10 W5500 Ethernet](docs/mackerel-10-w5500-ethernet.md).
 
 It's also possible to install a MC68SEC000 CPU on [an adapter](https://github.com/crmaykish/adapters-and-breakout-boards/tree/main/MC68SEC000-to-DIP-64) for a major speed boost. This CPU can run at 33 MHz with the correct CPU oscillator installed and an updated system controller CPLD.
 
@@ -143,7 +147,7 @@ The bootloader supports the YMODEM protocol for loading programs and data into R
 
 The `boot` command is used to load the Linux kernel from disk (SD or IDE). It expects a `IMAGE.BIN` file on the first FAT16 partition of the drive. See the `prepare_disk.sh` script in the [mackerel-linux repository](https://github.com/crmaykish/mackerel-linux).
 
-On Mackerel-F the bootloader also supports `netboot` (pulling the kernel over Ethernet) and a five-second SD autoboot on power-up.
+On Mackerel-F, and on a Mackerel-10 with a W5500 module wired up, the bootloader also supports `netboot` (pulling the kernel over Ethernet). Mackerel-F also has a five-second SD autoboot on power-up.
 
 ### Linux on Mackerel
 

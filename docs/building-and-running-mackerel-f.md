@@ -120,7 +120,8 @@ There are three ways to boot it:
 1. **From the SD card.** Copy `image.bin` to the FAT16 boot partition (`install_disk.sh f`)
    and use the bootloader's `boot` command - or just power on and let the **five-second
    autoboot** start it. To update the card without removing it, run the netboot server
-   (below) and use the bootloader's `sdflash` command: it fetches `image.bin` over
+   (below) and use the bootloader's `sdflash` command, which takes the same addresses as
+   `netboot`: it fetches `image.bin` over
    Ethernet, writes it to the boot partition as `IMAGE.BIN` (replacing whatever else is
    there) and reads it back to verify.
 2. **Over Ethernet (`netboot`).** Run the netboot server from the kernel build tree and
@@ -131,9 +132,12 @@ There are three ways to boot it:
    cd mackerel-linux
    /path/to/mackerel-68k/tools/netboot_server.py
    ```
+   
+   Give `netboot` your PC's IP address and optionally the board's as well. With no parameters,
+   it defaults to `192.168.1.200` for your PC and `192.168.1.199` for Mackerel. The server port is fixed at 5000 and the PC and Mackerel must be on the same subnet (no router in between).
 
-   The bootloader assumes the board will use `192.168.1.199` and the server (PC) will be `192.168.1.200`.
-   Change these in the [netboot.c](../firmware/netboot.c) file to use different values.
+   Note: Each Mackerel model gets a unique MAC address, but multiples of the same board on the same network will conflict (e.g. two or more Mackerel-Fs).
+
 3. **Over serial (`ymodem`).** The slow fallback when there is no SD or network.
 
 A good boot ends at an interactive BusyBox shell on `ttyS0`, with the microSD as

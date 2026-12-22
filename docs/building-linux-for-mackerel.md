@@ -24,7 +24,9 @@ Every Mackerel board runs the **same mainline Linux kernel** (currently 7.1). Th
 | Mackerel-08 | `08` | 68008 | no | ROMfs flashed to the ROM chip | (none) |
 | Mackerel-F | `f` | 68000 (fx68k softcore) | no | ROMfs run in place from SDRAM | microSD (SPI) |
 
-Every board boots the same way: the bootloader's `boot` command reads `IMAGE.BIN` from the boot partition of the storage device into RAM and jumps to it. (Mackerel-F can also pull the image over Ethernet with `netboot`; see [Building and Running Mackerel-F (FPGA)](building-and-running-mackerel-f.md).)
+Every board boots the same way: the bootloader's `boot` command reads `IMAGE.BIN` from the boot partition of the storage device into RAM and jumps to it. 
+
+Netbooting Linux is also possible on Mackerel-F (see [Building and Running Mackerel-F](building-and-running-mackerel-f.md)) and Mackerel-10 (see [Mackerel-10 W5500 Ethernet](mackerel-10-w5500-ethernet.md)).
 
 In every command below, swap the board argument (`30`, `10`, `08`, or `f`) to target a different board. The argument defaults to `30` if omitted.
 

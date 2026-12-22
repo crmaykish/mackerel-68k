@@ -27,9 +27,9 @@
 #include "netboot.h" // network boot over the W5500
 #endif
 
-#define VERSION "0.10.5"
+#define VERSION "0.10.6"
 
-#define INPUT_BUFFER_SIZE 32
+#define INPUT_BUFFER_SIZE 64
 
 void handler_run(uint32_t addr);
 void handler_ymodem(uint32_t addr);
@@ -37,7 +37,7 @@ void handler_zero(uint32_t addr, uint32_t size);
 void handler_boot();
 #ifdef MACKEREL_F
 static void autoboot(void);
-static void handler_sdflash(void);
+static void handler_sdflash(const char *server, const char *board);
 void handler_rgb(char *r_str, char *g_str, char *b_str);
 #endif
 #if defined(HAS_DUART_GPIO) || defined(HAS_GPIO_LED)
@@ -75,10 +75,10 @@ void handler_help()
     printf(" ymodem <addr>         - Receive a file via YMODEM into RAM at <addr> (default 0x%X)\r\n", PROGRAM_START);
     printf(" boot                  - Load Linux (IMAGE.BIN) from disk and run\r\n");
 #ifdef HAS_NETBOOT
-    printf(" netboot               - Fetch an image over Ethernet (W5500) and run\r\n");
+    printf(" netboot [srv] [board] - Fetch an image over Ethernet (W5500) from server <srv> and run\r\n");
 #endif
 #ifdef MACKEREL_F
-    printf(" sdflash               - Fetch an image over Ethernet and write it to SD as IMAGE.BIN\r\n");
+    printf(" sdflash [srv] [board] - Fetch an image over Ethernet and write it to SD as IMAGE.BIN\r\n");
 #endif
     printf(" run                   - Jump to RAM at 0x%X\r\n", PROGRAM_START);
     printf(" dump <addr>           - Dump 256 bytes of memory starting at <addr>\r\n");
@@ -149,7 +149,10 @@ int main()
 #ifdef HAS_NETBOOT
         else if (strncmp(buffer, "netboot", 7) == 0)
         {
-            if (netboot_load())
+            strtok(buffer, " ");
+            char *server = strtok(NULL, " ");
+            char *board = strtok(NULL, " ");
+            if (netboot_load(server, board))
                 handler_run(PROGRAM_START);
         }
 #endif
@@ -247,7 +250,10 @@ int main()
 #ifdef MACKEREL_F
         else if (strncmp(buffer, "sdflash", 7) == 0)
         {
-            handler_sdflash();
+            strtok(buffer, " ");
+            char *server = strtok(NULL, " ");
+            char *board = strtok(NULL, " ");
+            handler_sdflash(server, board);
         }
         else if (strncmp(buffer, "rgb", 3) == 0)
         {
@@ -615,7 +621,7 @@ static void autoboot(void)
 }
 
 // Fetch an image from the netboot server and make it the SD card's IMAGE.BIN
-static void handler_sdflash(void)
+static void handler_sdflash(const char *server, const char *board)
 {
     if (!sd_spi_init())
     {
@@ -625,7 +631,7 @@ static void handler_sdflash(void)
     if (fat16_init(block_read) != 0 || !sdflash_prepare())
         return;
 
-    uint32_t len = netboot_load();
+    uint32_t len = netboot_load(server, board);
     if (len == 0)
         return;
 
@@ -732,8 +738,8 @@ uint8_t readline(char *buffer)
 
     while (in != '\n' && in != '\r')
     {
-        // Character is printable ASCII
-        if (in >= 0x20 && in < 0x7F)
+        // Character is printable ASCII, and there's room for it and the terminator
+        if (in >= 0x20 && in < 0x7F && count < INPUT_BUFFER_SIZE - 1)
         {
             console_putc(in);
 
