@@ -62,7 +62,7 @@ Run them in that order - `build_rootfs.sh` needs the BusyBox binary, and on Mack
 
 What each board's scripts produce:
 
-- **Mackerel-30** - BusyBox `busybox` (dynamic musl), a full root tree in `rootfs_mackerel30/` (written to disk separately), and a ~5 MB `image.bin` that loads and runs at `0x1000`.
+- **Mackerel-30** - BusyBox `busybox` (dynamic musl), a full root tree in `rootfs_mackerel30/` (written to disk separately), and a ~3.6 MB `image.bin` that loads and runs at `0x1000`.
 - **Mackerel-10** - BusyBox `busybox_nommu` (bFLT), an XIP ROMfs root appended into `image.bin` (via `MTD_UCLINUX`; bare ROMfs intermediate is `rom.bin`), which loads and runs at `0x400`.
 - **Mackerel-08** - BusyBox `busybox_mackerel08` (bFLT), also assembles `rom08.bin`.
 - **Mackerel-F** - BusyBox `busybox_mackerelf` (bFLT), an XIP ROMfs root appended into `image.bin` (via `MTD_UCLINUX`; bare ROMfs intermediate is `rom.bin`), which loads and runs at `0x400`.
