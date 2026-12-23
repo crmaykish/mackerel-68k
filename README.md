@@ -29,7 +29,8 @@ Three discrete boards are running today (68008, 68010, and 68030), with a 68040 
 3. [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md)
 4. [Building and Booting Linux on Mackerel](docs/building-linux-for-mackerel.md)
 5. [Building and Running Mackerel-F (FPGA)](docs/building-and-running-mackerel-f.md)
-6. [Tested Tool Versions](docs/tested-tool-versions.md)
+6. [Mackerel-10 W5500 Ethernet](docs/mackerel-10-w5500-ethernet.md)
+7. [Tested Tool Versions](docs/tested-tool-versions.md)
 
 ## Hardware
 
@@ -64,21 +65,24 @@ Status: Complete
 
 - MC68000 or MC68010 CPU
 - 1 MB of ROM, 1 MB of SRAM
-- Up to 16 MB of 30-pin DRAM (15 usable)
+- Up to 16 MB of 30-pin DRAM (14 usable)
 - Two serial ports
 - IDE interface
+- Optional W5500 Ethernet
 - Linux 7.3.x NOMMU
 
 ![Mackerel-10 v1](media/images/mackerel-10-v1.2.jpg)
 
-Mackerel-10 is the second SBC in the project. It expands on the design of Mackerel-08 with a MC68010 CPU (or equivalent), the same XR68C681 DUART, 1MB of Flash ROM, 1MB of SRAM, up to 16 MB of DRAM, and an IDE drive interface. Two CPLDs act as the glue logic and DRAM controller for the board. The SRAM is optional and the address space can be filled almost entirely with DRAM.
+Mackerel-10 is the second SBC in the project. It expands on the design of Mackerel-08 with a MC68010 CPU (or equivalent), the same XR68C681 DUART, 1MB of Flash ROM, 1MB of SRAM, up to 16 MB of DRAM, and an IDE drive interface. Two CPLDs act as the glue logic and DRAM controller for the board. The SRAM is required: the bootloader keeps its data and stack there.
 
 The memory map looks like this:
 
 - DRAM:     0x000000 - 0xDFFFFF (14MB)
 - SRAM:     0xE00000 - 0xEFFFFF (1 MB)
-- ROM:      0xF00000 - 0xFF4000 (not quite 1MB)
-- I/O:      0xF40000 - 0xFFFFFF
+- ROM:      0xF00000 - 0xFEFFFF (not quite 1MB)
+- I/O:      0xFF0000 - 0xFFFFFF (64 KB)
+
+There's no Ethernet on the PCB, but the system controller CPLD includes an SPI master for a W5500 module. The module has to be manually wired to Mackerel-10. The bootloader's `netboot` and Linux both support it; see [Mackerel-10 W5500 Ethernet](docs/mackerel-10-w5500-ethernet.md).
 
 It's also possible to install a MC68SEC000 CPU on [an adapter](https://github.com/crmaykish/adapters-and-breakout-boards/tree/main/MC68SEC000-to-DIP-64) for a major speed boost. This CPU can run at 33 MHz with the correct CPU oscillator installed and an updated system controller CPLD.
 
@@ -86,7 +90,7 @@ It's also possible to install a MC68SEC000 CPU on [an adapter](https://github.co
 
 Status: Prototype
 
-- MC68030 CPU at 20 MHz
+- MC68030 CPU at 33 MHz
 - MC68882 FPU
 - 512 KB ROM, 512 KB SRAM
 - 128 MB of 72-pin DRAM
@@ -114,7 +118,7 @@ Status: Prototype (FPGA)
 
 - fx68k soft 68000 core at 32.4 MHz, in a Tang Nano 20k
 - 8 MB SDRAM
-- 30 KB ROM (bootloader) and 32 KB BSRAM
+- 48 KB ROM (bootloader) and 14 KB BSRAM
 - UART console, programmable timer, and interrupt controller
 - microSD (SPI) and W5500 Ethernet
 - Linux 7.3.x NOMMU
@@ -127,9 +131,9 @@ Unlike the other boards there is no separate ROM chip: the bootloader is baked i
 
 The memory map:
 
-- RAM:    0x000000 - 0x7FFFFF (8 MB SDRAM, the top 384 KB holds the execute-in-place root filesystem)
-- BSRAM:  0xFF0000 - 0xFF7FFF (32 KB, bootloader RAM)
-- ROM:    0xFF8000 - 0xFFF7FF (30 KB, bootloader ROM)
+- RAM:    0x000000 - 0x7FFFFF (8 MB SDRAM, the execute-in-place root filesystem sits right after the kernel)
+- ROM:    0xFF0000 - 0xFFBFFF (48 KB, bootloader ROM)
+- BSRAM:  0xFFC000 - 0xFFF7FF (14 KB, bootloader RAM)
 - I/O:    0xFFF800 - 0xFFFFFF (GPIO, UART, timer, two SPI masters, interrupt controller)
 
 It boots mainline NOMMU uClinux to a BusyBox shell from a ROMfs root run in place from SDRAM, with the microSD for storage and the W5500 for networking. See [Building and Running Mackerel-F (FPGA)](docs/building-and-running-mackerel-f.md).
@@ -141,16 +145,16 @@ Every version of Mackerel runs a small bootloader program installed on the Flash
 
 The bootloader supports the YMODEM protocol for loading programs and data into RAM (see the `ymodem` command), using `lrzsz-sb` on the PC for example. Other terminal programs like TeraTerm should also work.
 
-The `boot` command is used to load the Linux kernel from disk (SD or IDE). It expects a `IMAGE.BIN` file on the first FAT16 partition of the drive. See the `prepare_disk.sh` script in the [mackerel-linux repository](https://github.com/crmaykish/mackerel-linux).
+The `boot` command is used to load the Linux kernel from disk (SD or IDE). It expects an `IMAGE.BIN` file on the first FAT16 partition of the drive. See the `prepare_disk.sh` script in the [mackerel-linux repository](https://github.com/crmaykish/mackerel-linux).
 
-On Mackerel-F the bootloader also supports `netboot` (pulling the kernel over Ethernet) and a five-second SD autoboot on power-up.
+On Mackerel-F, and on a Mackerel-10 with a W5500 module wired up, the bootloader also supports `netboot` (pulling the kernel over Ethernet). Mackerel-F also has a five-second SD autoboot on power-up.
 
 ### Linux on Mackerel
 
 Every Mackerel board runs the latest mainline kernel (v7.3.x). Mackerel-08, Mackerel-10, and the FPGA-based Mackerel-F run NOMMU and are more limited in their capabilities. Mackerel-30 supports the MMU and the external FPU in Linux and functions more like a traditional headless Linux install. Userspace is made up of busybox (init and shell) with driver support for the DUART, IDE storage, and networking over SPI.
 
 ### Compilers and Tools
-There are three different toolchains for Mackerel. The baremetal toolchain builds the bootloader and other low level programs in this repo. There are also two variants of the Linux toolchain - one for Mackerel-30 with MMU support and the other for NOMMU/ucLinux on Mackerel-08/10. Prebuilt toolchains are available on the [releases page](https://github.com/crmaykish/mackerel-68k/releases/tag/toolchains-2026-06-06); see [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md) for both the download steps and instructions on building them all with crosstools-ng.
+There are three different toolchains for Mackerel. The baremetal toolchain builds the bootloader and other low level programs in this repo. There are also two variants of the Linux toolchain - one for Mackerel-30 with MMU support and the other for NOMMU/uClinux on Mackerel-08, Mackerel-10, and Mackerel-F. Prebuilt toolchains are available on the [releases page](https://github.com/crmaykish/mackerel-68k/releases/tag/toolchains-2026-06-06); see [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md) for both the download steps and instructions on building them all with crosstool-ng.
 
 ## License
 

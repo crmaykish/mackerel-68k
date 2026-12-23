@@ -1,6 +1,6 @@
 # Tested Tool Versions
 
-Mackerel is built and tested on Arch Linux (x86-64). These are the tool versions behind the current releases (firmware v0.10.4 and kernel 7.3.8, December 2026). Other versions often work, but these are the ones known to. Each release's README also records the versions it was built with.
+Mackerel is built and tested on Arch Linux (x86-64). These are the tool versions behind the current releases. Other versions often work, but these are the ones known to. Each release's README also records the versions it was built with.
 
 For where each tool needs to be installed, see [Tool locations](how-to-compile-everything.md#tool-locations).
 

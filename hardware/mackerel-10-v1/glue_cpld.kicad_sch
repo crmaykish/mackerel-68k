@@ -3823,6 +3823,28 @@
 		)
 		(uuid "fa54460a-13e2-499f-a93b-98e52b041bfa")
 	)
+	(text "X1: 2x the CPU's rated speed\n8 MHz CPU: 16 MHz\n10 MHz CPU: 20 MHz (typical)\n12 MHz CPU: 24 MHz\n68SEC000: 33 MHz (not doubled)"
+		(exclude_from_sim no)
+		(at 15.24 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1c8035b2-9e89-54a1-b8c6-e4cef3714ba5")
+	)
+	(text "X2: DRAM clock, always 50 MHz"
+		(exclude_from_sim no)
+		(at 15.24 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9c5f8092-823b-58f8-924f-c30ad67c4246")
+	)
 	(global_label "CLK_ALT"
 		(shape input)
 		(at 67.31 71.12 0)
@@ -5644,7 +5666,7 @@
 				)
 			)
 		)
-		(property "Value" "50MHz"
+		(property "Value" "20MHz"
 			(at 62.23 28.956 0)
 			(effects
 				(font
@@ -5671,6 +5693,15 @@
 			)
 		)
 		(property "Description" "Crystal Clock Oscillator, DIP14-style metal package"
+			(at 58.42 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "CPU oscillator: 2x the CPU's rated speed. 16MHz for an 8MHz CPU, 20MHz for 10MHz (typical), 24MHz for 12MHz (rebuild the system controller with OSC_HZ=24000000). With a 68SEC000 on the adapter: 33MHz, not doubled, and the SEC system controller."
 			(at 58.42 35.56 0)
 			(effects
 				(font
@@ -6084,7 +6115,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "EPM7128SLC84-15"
 			(at 141.8941 39.37 0)
 			(effects
 				(font
@@ -6113,6 +6144,15 @@
 		)
 		(property "Description" ""
 			(at 130.81 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "U2 is the system controller, U11 the DRAM controller. Each needs a PLCC-84 through-hole socket."
+			(at 130.81 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6693,6 +6733,15 @@
 			)
 		)
 		(property "Description" "Crystal Clock Oscillator, DIP14-style metal package"
+			(at 59.69 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "DRAM controller oscillator: always 50MHz."
 			(at 59.69 71.12 0)
 			(effects
 				(font

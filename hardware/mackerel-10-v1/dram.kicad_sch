@@ -8362,7 +8362,7 @@
 		(fields_autoplaced yes)
 		(uuid "1fcd5e1d-90b4-41ad-a967-71eb401f79e4")
 		(property "Reference" "U11"
-			(at 190.1541 31.75 0)
+			(at 190.1541 29.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8370,8 +8370,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
-			(at 190.1541 34.29 0)
+		(property "Value" "EPM7128SLC84-15"
+			(at 190.1541 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8399,6 +8399,15 @@
 		)
 		(property "Description" ""
 			(at 179.07 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "U2 is the system controller, U11 the DRAM controller. Each needs a PLCC-84 through-hole socket."
+			(at 179.07 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8818,7 +8827,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "SIMM30 4MB 60ns"
 			(at 49.1841 26.67 0)
 			(effects
 				(font
@@ -8847,6 +8856,15 @@
 		)
 		(property "Description" ""
 			(at 52.324 26.416 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "30-pin DRAM SIMM, 4MB, 60ns (-60). Each needs a 30-pin SIMM socket."
+			(at 46.99 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9609,7 +9627,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "SIMM30 4MB 60ns"
 			(at 111.4141 86.36 0)
 			(effects
 				(font
@@ -9638,6 +9656,15 @@
 		)
 		(property "Description" ""
 			(at 114.554 86.106 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "30-pin DRAM SIMM, 4MB, 60ns (-60). Each needs a 30-pin SIMM socket."
+			(at 109.22 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10428,7 +10455,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "SIMM30 4MB 60ns"
 			(at 49.1841 92.71 0)
 			(effects
 				(font
@@ -10457,6 +10484,15 @@
 		)
 		(property "Description" ""
 			(at 52.324 92.456 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "30-pin DRAM SIMM, 4MB, 60ns (-60). Each needs a 30-pin SIMM socket."
+			(at 46.99 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11192,7 +11228,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "SIMM30 4MB 60ns"
 			(at 111.4141 20.32 0)
 			(effects
 				(font
@@ -11221,6 +11257,15 @@
 		)
 		(property "Description" ""
 			(at 114.554 20.066 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "30-pin DRAM SIMM, 4MB, 60ns (-60). Each needs a 30-pin SIMM socket."
+			(at 109.22 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)

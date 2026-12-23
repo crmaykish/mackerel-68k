@@ -16,10 +16,10 @@ then the server closes the connection. The bootloader loads IMAGE to PROGRAM_STA
 The file is re-read on every connection, so you can rebuild between netboots
 without restarting the server. It loops until Ctrl-C.
 
-Network setup: the bootloader's `netboot` command (firmware/netboot.c) uses a
-*static* configuration -- by default the board is 192.168.1.199 and it connects to
-a server at 192.168.1.200:5000. Run this server on that machine/port (or change the
-addresses in both places), with the board on the same subnet and a link up.
+Network setup: give the bootloader this machine's address, `netboot <server>
+[board]`. The board takes .199 on the server's /24 unless it is given an address, and
+`netboot` alone means server 192.168.1.200. The board connects to port 5000 (fixed in
+firmware/netboot.c) and must be on the same subnet as this machine.
 
 Usage:
     ./netboot_server.py [IMAGE] [-p PORT] [--host ADDR]
