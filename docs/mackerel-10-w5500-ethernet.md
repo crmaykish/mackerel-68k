@@ -103,7 +103,8 @@ Then run `netboot` at the bootloader prompt with your PC's address:
 The board gives itself host number 199 on the server's network (`192.168.0.199` here). To
 choose its address yourself, add it after the server's: `netboot 192.168.0.20 192.168.0.50`.
 With no addresses, `netboot` uses server `192.168.1.200` and board `192.168.1.199`. The
-bootloader prints the addresses it uses before it connects.
+bootloader prints the addresses it uses before it connects. Bootloaders older than v0.10.6
+ignore the addresses and always use those defaults.
 
 The bootloader doesn't use DHCP, so the board's address must be free, and it must be on
 the same network as the PC: the board talks to the server directly, never through a

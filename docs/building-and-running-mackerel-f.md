@@ -71,10 +71,11 @@ transferred with the bootloader's `ymodem` command and started with `run`.
 
 ## Console and reset
 
-The Tang Nano 20k's onboard Sipeed USB bridge presents two serial ports:
+The Tang Nano 20k's onboard Sipeed USB bridge presents two serial ports. The numbers here
+are with no other USB serial adapters plugged in:
 
-- **`/dev/ttyUSB2`** - the Mackerel-F console, **115200 8N1**.
-- **`/dev/ttyUSB1`** - JTAG, used by `openFPGALoader` (`make prog` / `make flash`).
+- **`/dev/ttyUSB1`** (the second port) - the Mackerel-F console, **115200 8N1**.
+- **`/dev/ttyUSB0`** (the first port) - JTAG, used by `openFPGALoader` (`make prog` / `make flash`).
 
 There is no reset button (the board's buttons are tied to FPGA configuration straps).
 From Linux, `reboot` resets the whole SoC back to the bootloader. At the bootloader
@@ -132,9 +133,10 @@ There are three ways to boot it:
    cd mackerel-linux
    /path/to/mackerel-68k/tools/netboot_server.py
    ```
-   
+
    Give `netboot` your PC's IP address and optionally the board's as well. With no parameters,
-   it defaults to `192.168.1.200` for your PC and `192.168.1.199` for Mackerel. The server port is fixed at 5000 and the PC and Mackerel must be on the same subnet (no router in between).
+   it defaults to `192.168.1.200` for your PC and `192.168.1.199` for Mackerel. Bootloaders older than v0.10.6 ignore
+   the addresses and always use those defaults. The server port is fixed at 5000 and the PC and Mackerel must be on the same subnet (no router in between).
 
    Note: Each Mackerel model gets a unique MAC address, but multiples of the same board on the same network will conflict (e.g. two or more Mackerel-Fs).
 
