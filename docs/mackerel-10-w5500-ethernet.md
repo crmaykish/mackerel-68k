@@ -7,7 +7,7 @@ network connection: the bootloader can `netboot` a kernel in seconds and Linux b
 `eth0` with DHCP, a telnet server and a small web page, plus some basic tools - ping, wget,
 etc.
 
-This is more of a fun bonus rather than an deliberate design, but it works pretty well
+This is more of a fun bonus rather than a deliberate design, but it works pretty well
 and Ethernet opens up a lot of options. The bootloader and the Linux kernel both support it
 out of the box (current releases). Nothing changes if you don't have a W5500, you'll just
 get Linux without a network connection.

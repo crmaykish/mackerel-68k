@@ -79,8 +79,8 @@ The memory map looks like this:
 
 - DRAM:     0x000000 - 0xDFFFFF (14MB)
 - SRAM:     0xE00000 - 0xEFFFFF (1 MB)
-- ROM:      0xF00000 - 0xFF4000 (not quite 1MB)
-- I/O:      0xF40000 - 0xFFFFFF
+- ROM:      0xF00000 - 0xFEFFFF (not quite 1MB)
+- I/O:      0xFF0000 - 0xFFFFFF (64 KB)
 
 There's no Ethernet on the PCB, but the system controller CPLD includes an SPI master for a W5500 module. The module has to be manually wired to Mackerel-10. The bootloader's `netboot` and Linux both support it; see [Mackerel-10 W5500 Ethernet](docs/mackerel-10-w5500-ethernet.md).
 
