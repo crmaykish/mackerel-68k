@@ -4,7 +4,8 @@ Mackerel-10 has no Ethernet on the PCB, but its system controller CPLD contains 
 master, and the pins it uses are broken out to headers. Wire a W5500 Ethernet module to
 those headers with jumper wires (directly, or through a breadboard) and the board gets a
 network connection: the bootloader can `netboot` a kernel in seconds and Linux brings up
-`eth0` with DHCP and a telnet server plus some basic tools - ping, wget, etc.
+`eth0` with DHCP, a telnet server and a small web page, plus some basic tools - ping, wget,
+etc.
 
 This is more of a fun bonus rather than an deliberate design, but it works pretty well
 and Ethernet opens up a lot of options. The bootloader and the Linux kernel both support it
@@ -121,6 +122,11 @@ At startup, init brings `eth0` up with MAC address `02:4d:4b:52:10:01`, asks for
 address over DHCP and starts `telnetd`, so once the board has an address you can log in
 with `telnet` (a root shell, no password). `ping`, `wget` and the other BusyBox network
 tools work too.
+
+It also starts a small web server. Open `http://<board address>/` in a browser (Lynx works
+too) for a page with live numbers from the board: load, memory, uptime and so on. The
+page is a shell script, `www/cgi-bin/index.cgi` in the `mackerel-linux` repo. Anything else
+you put in `www/` is served as well after you rebuild the root filesystem and kernel image.
 
 Without a module, the driver doesn't find the chip, there is no `eth0`, and init reports
 that DHCP failed. The rest of the system boots as usual.

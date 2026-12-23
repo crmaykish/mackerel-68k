@@ -141,4 +141,6 @@ There are three ways to boot it:
 3. **Over serial (`ymodem`).** The slow fallback when there is no SD or network.
 
 A good boot ends at an interactive BusyBox shell on `ttyS0`, with the microSD as
-`mmcblk0` and the W5500 bringing up `eth0` (DHCP at boot).
+`mmcblk0` and the W5500 bringing up `eth0` (DHCP at boot). `ifconfig eth0` shows the
+board's address: open `http://<board address>/` in a browser for a small status page served
+by the board, or `telnet` to it for a shell.
