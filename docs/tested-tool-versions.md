@@ -32,7 +32,7 @@ All three toolchains (bare-metal, NOMMU Linux and Mackerel-30 Linux) are built f
 
 | Tool | Version | Used for |
 |---|---|---|
-| Linux | 7.3.8 | The `mackerel` branch of [mackerel-linux](https://github.com/crmaykish/mackerel-linux) |
+| Linux | 7.4.0 | The `mackerel` branch of [mackerel-linux](https://github.com/crmaykish/mackerel-linux) |
 | BusyBox | 1.36.1 | Downloaded by `build_busybox.sh` |
 | genromfs | 0.5.2 | The ROMfs root filesystems (Mackerel-08, -10 and -F) |
 | dosfstools | 4.2 | The FAT16 boot partition on cards |

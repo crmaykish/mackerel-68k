@@ -19,7 +19,7 @@ Three discrete boards are running today (68008, 68010, and 68030), with a 68040 
 ## Links
 
 1. [Hackaday Project Page](https://hackaday.io/project/183861-mackerel-68k-computer)
-2. [Mackerel Linux v7.3.x](https://github.com/crmaykish/mackerel-linux/tree/mackerel)
+2. [Mackerel Linux v7.4.x](https://github.com/crmaykish/mackerel-linux/tree/mackerel)
 3. [Mackerel uClinux (deprecated)](https://github.com/crmaykish/mackerel-uclinux-20160919)
 
 ## Docs
@@ -42,7 +42,7 @@ Status: Complete
 - 512 KB of Flash ROM, 3.5MB SRAM
 - Two serial ports
 - SD card support (bitbang SPI)
-- Linux 7.3.x NOMMU
+- Linux 7.4.x NOMMU
 
 ![Mackerel-08 SBC v1](media/images/mackerel-08-v1.1_cropped.jpg)
 
@@ -69,7 +69,7 @@ Status: Complete
 - Two serial ports
 - IDE interface
 - Optional W5500 Ethernet
-- Linux 7.3.x NOMMU
+- Linux 7.4.x NOMMU
 
 ![Mackerel-10 v1](media/images/mackerel-10-v1.2.jpg)
 
@@ -97,7 +97,7 @@ Status: Prototype
 - Two serial ports
 - IDE interface
 - Ethernet over SPI
-- Linux 7.3.x
+- Linux 7.4.x
 
 ![Mackerel-30 v0.1](media/images/mackerel-30-v0.1-assembled.jpg)
 
@@ -121,7 +121,7 @@ Status: Prototype (FPGA)
 - 48 KB ROM (bootloader) and 14 KB BSRAM
 - UART console, programmable timer, and interrupt controller
 - microSD (SPI) and W5500 Ethernet
-- Linux 7.3.x NOMMU
+- Linux 7.4.x NOMMU
 
 ![Mackerel-F on a Tang Nano 20k](media/images/mackerel-f-proto.png)
 
@@ -151,7 +151,7 @@ On Mackerel-F, and on a Mackerel-10 with a W5500 module wired up, the bootloader
 
 ### Linux on Mackerel
 
-Every Mackerel board runs the latest mainline kernel (v7.3.x). Mackerel-08, Mackerel-10, and the FPGA-based Mackerel-F run NOMMU and are more limited in their capabilities. Mackerel-30 supports the MMU and the external FPU in Linux and functions more like a traditional headless Linux install. Userspace is made up of busybox (init and shell) with driver support for the DUART, IDE storage, and networking over SPI.
+Every Mackerel board runs the latest mainline kernel (v7.4.x). Mackerel-08, Mackerel-10, and the FPGA-based Mackerel-F run NOMMU and are more limited in their capabilities. Mackerel-30 supports the MMU and the external FPU in Linux and functions more like a traditional headless Linux install. Userspace is made up of busybox (init and shell) with driver support for the DUART, IDE storage, and networking over SPI.
 
 ### Compilers and Tools
 There are three different toolchains for Mackerel. The baremetal toolchain builds the bootloader and other low level programs in this repo. There are also two variants of the Linux toolchain - one for Mackerel-30 with MMU support and the other for NOMMU/uClinux on Mackerel-08, Mackerel-10, and Mackerel-F. Prebuilt toolchains are available on the [releases page](https://github.com/crmaykish/mackerel-68k/releases/tag/toolchains-2026-06-06); see [Building the Mackerel Toolchains](docs/building-the-mackerel-toolchains.md) for both the download steps and instructions on building them all with crosstool-ng.
