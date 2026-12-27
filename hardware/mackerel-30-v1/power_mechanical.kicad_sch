@@ -4073,7 +4073,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "12 V input: fuse, reverse polarity protection, power switch"
+	(text "12 V input: fuse, power switch"
 		(exclude_from_sim no)
 		(at 25.4 72.39 0)
 		(effects
@@ -4215,18 +4215,6 @@
 		(uuid "72b9b43e-a2a5-4879-a64b-b672f4e912a4")
 	)
 	(junction
-		(at 78.74 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "736abc3c-d3d3-4d6c-b044-7ab269ec8153")
-	)
-	(junction
-		(at 87.63 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "828200cf-b2eb-4f5f-ab5f-66512920d9d5")
-	)
-	(junction
 		(at 86.36 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4279,12 +4267,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b1c741ec-b954-4dab-b251-1d2b849c3bbd")
-	)
-	(junction
-		(at 78.74 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b6b4df34-4f2d-4250-a0ba-2c87f04f8dee")
 	)
 	(junction
 		(at 57.15 57.15)
@@ -4347,12 +4329,6 @@
 		(uuid "f16224f3-0a4e-406c-8731-6ed22e673e16")
 	)
 	(junction
-		(at 87.63 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f64649aa-7831-4d95-9716-e43219244b8a")
-	)
-	(junction
 		(at 121.92 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4365,7 +4341,7 @@
 		(uuid "fb0b9ddb-d982-4d48-970d-248de515d664")
 	)
 	(no_connect
-		(at 76.2 109.22)
+		(at 73.66 86.36)
 		(uuid "3d83f8e7-8d17-4887-b97c-d31a1c449a48")
 	)
 	(wire
@@ -4377,26 +4353,6 @@
 			(type default)
 		)
 		(uuid "0022ebcc-b15d-461b-907a-992389e3bbfc")
-	)
-	(wire
-		(pts
-			(xy 87.63 91.44) (xy 104.14 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "040e6bff-b1c1-4ca8-bd80-7289c7aa7046")
-	)
-	(wire
-		(pts
-			(xy 78.74 83.82) (xy 87.63 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0695fa79-3ba6-49eb-b6ee-f45fdf9df310")
 	)
 	(wire
 		(pts
@@ -4510,16 +4466,6 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 91.44) (xy 87.63 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ceb0393-4e1a-4380-88cb-81828d15df5f")
-	)
-	(wire
-		(pts
 			(xy 30.48 154.94) (xy 39.37 154.94)
 		)
 		(stroke
@@ -4537,16 +4483,6 @@
 			(type default)
 		)
 		(uuid "3035ef65-e7ea-4cfe-95c7-9fb78f6734fc")
-	)
-	(wire
-		(pts
-			(xy 73.66 83.82) (xy 78.74 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3939cb9d-8f89-49d8-88a9-dac59a527abb")
 	)
 	(wire
 		(pts
@@ -4820,16 +4756,6 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 83.82) (xy 99.06 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0826258-180b-49eb-a0b1-504be2a14a75")
-	)
-	(wire
-		(pts
 			(xy 69.85 57.15) (xy 57.15 57.15)
 		)
 		(stroke
@@ -4880,7 +4806,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 83.82) (xy 114.3 83.82)
+			(xy 73.66 81.28) (xy 78.74 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4977,16 +4903,6 @@
 			(type default)
 		)
 		(uuid "d3c0e4f3-de4c-41ac-bc22-749d2121e06e")
-	)
-	(wire
-		(pts
-			(xy 68.58 91.44) (xy 78.74 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e01e6053-a4eb-4d6a-8020-dae7f85155b8")
 	)
 	(wire
 		(pts
@@ -5614,171 +5530,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
 					(reference "H1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Transistor_FET:IRF4905")
-		(at 68.58 86.36 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f259bc2-81d6-4efa-97e4-83b84964775d")
-		(property "Reference" "Q1"
-			(at 68.58 77.47 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "IRF4905"
-			(at 68.58 80.01 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 68.58 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c"
-			(at 68.58 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB"
-			(at 68.58 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "126b4c5d-b7f9-433c-89d0-efd878b9fd29")
-		)
-		(pin "2"
-			(uuid "0b1a367f-dc95-4cac-a144-647bb9f36404")
-		)
-		(pin "3"
-			(uuid "7ac01e71-1775-4839-b15a-a60a0a6a4fdf")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Transistor_FET:IRF4905")
-		(at 104.14 86.36 270)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "219ab553-97f9-413b-96dc-3ca483ca19e2")
-		(property "Reference" "Q2"
-			(at 104.14 77.47 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "IRF4905"
-			(at 104.14 80.01 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 104.14 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c"
-			(at 104.14 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB"
-			(at 104.14 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4515bab0-284e-4468-8862-7c85e4108ca3")
-		)
-		(pin "2"
-			(uuid "c9a52e7e-0013-4b69-a4dd-db44a699e33c")
-		)
-		(pin "3"
-			(uuid "91165890-bb06-4413-9f1c-20b6e8b39809")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
-					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -7050,84 +6801,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 81.28 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "53e0a941-8d22-4bab-9339-f44f4bd61471")
-		(property "Reference" "#PWR0195"
-			(at 81.28 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 81.28 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 81.28 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0bddfc75-a29f-4506-9f9f-b1cb0af070ef")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
-					(reference "#PWR0195")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 118.11 109.22 0)
 		(unit 1)
 		(body_style 1)
@@ -7952,7 +7625,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_SPDT")
-		(at 78.74 104.14 270)
+		(at 68.58 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7962,29 +7635,27 @@
 		(dnp no)
 		(uuid "89c4c5d4-c455-4ee5-b334-2a2b4016e317")
 		(property "Reference" "SW2"
-			(at 83.82 102.87 90)
+			(at 68.58 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "EG1224"
-			(at 83.82 105.41 90)
+		(property "Value" "MTS-102"
+			(at 68.58 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_E-Switch_EG1224_SPDT_Angled"
-			(at 78.74 104.14 0)
+		(property "Footprint" "mackerel:SW_Toggle_SPDT_MTS-102_P4.70mm"
+			(at 68.58 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7994,8 +7665,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://spec_sheets.e-switch.com/specs/P040042.pdf"
-			(at 78.74 104.14 0)
+		(property "Datasheet" "~"
+			(at 68.58 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8005,8 +7676,8 @@
 				)
 			)
 		)
-		(property "Description" "Switch, single pole double throw"
-			(at 78.74 104.14 0)
+		(property "Description" "Mini toggle switch, SPDT on-on, Tayda A-4567 (MTS-102 style)"
+			(at 68.58 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8434,87 +8105,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
 					(reference "#PWR061")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 78.74 87.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a5b9efe4-a135-4bbe-a576-dde5b58717f6")
-		(property "Reference" "R110"
-			(at 80.01 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 80.01 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 78.74 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 78.74 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b963ed98-9dd8-47c6-a43c-02c8a94677d4")
-		)
-		(pin "2"
-			(uuid "c38b4493-3af3-49d0-afec-a5338cd2aad9")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
-					(reference "R110")
 					(unit 1)
 				)
 			)
@@ -8968,7 +8558,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 114.3 83.82 0)
+		(at 78.74 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8979,7 +8569,7 @@
 		(fields_autoplaced yes)
 		(uuid "bafbccfd-4ab8-4dfd-b58b-126044bfee3e")
 		(property "Reference" "#PWR0194"
-			(at 114.3 87.63 0)
+			(at 78.74 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8990,7 +8580,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 114.3 78.74 0)
+			(at 78.74 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9000,7 +8590,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 83.82 0)
+			(at 78.74 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9011,7 +8601,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 83.82 0)
+			(at 78.74 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9022,7 +8612,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 114.3 83.82 0)
+			(at 78.74 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9449,87 +9039,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
 					(reference "#PWR052")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 78.74 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cec6867c-b9e5-4990-b380-66ea334a902b")
-		(property "Reference" "R111"
-			(at 80.01 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22k"
-			(at 80.01 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 78.74 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 78.74 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a2bed5f1-1a64-4e61-9e4e-ee0902fe2eaa")
-		)
-		(pin "2"
-			(uuid "3b14fa53-a7d7-4c79-8b1b-006afdabd975")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
-					(reference "R111")
 					(unit 1)
 				)
 			)
@@ -10284,98 +9793,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
 					(reference "#PWR0146")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 87.63 87.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e9f67cdf-a246-43ca-a11b-28cea396175e")
-		(property "Reference" "C90"
-			(at 90.17 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1uF 25V"
-			(at 90.17 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 88.595 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 87.63 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 87.63 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "b72942e6-9b06-4dda-ab3a-6a14b40e7626")
-		)
-		(pin "1"
-			(uuid "debefb81-1527-409d-9928-f60c03f693ba")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/f1f17144-2f81-4a59-83b2-91b33fea8419"
-					(reference "C90")
 					(unit 1)
 				)
 			)
