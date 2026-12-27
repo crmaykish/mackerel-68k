@@ -15,7 +15,7 @@ minipro -p SST39SF040 -s -w rom08.bin # Mackerel-08 only
 ```
 ---
 
-Every Mackerel board runs the **same mainline Linux kernel** (currently 7.3.x). There is a single in-tree platform, `arch/m68k/mackerel/`, shared by every board; the per-board differences (CPU, MMU vs. NOMMU, memory map, root filesystem) are selected by a defconfig. Everything is built from the [mackerel-linux](https://github.com/crmaykish/mackerel-linux) repo through the **same handful of scripts**, each of which takes a single board argument:
+Every Mackerel board runs the **same mainline Linux kernel** (currently 7.4.x). There is a single in-tree platform, `arch/m68k/mackerel/`, shared by every board; the per-board differences (CPU, MMU vs. NOMMU, memory map, root filesystem) are selected by a defconfig. Everything is built from the [mackerel-linux](https://github.com/crmaykish/mackerel-linux) repo through the **same handful of scripts**, each of which takes a single board argument:
 
 | Board | Argument | CPU | MMU | Root filesystem | Storage |
 |-------|----------|-----|-----|-----------------|---------|
