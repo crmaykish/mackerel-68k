@@ -34,7 +34,7 @@ The bootloader runs from ROM. When compiled, `minipro` can be used with a TL866I
 
 On Mackerel-10, the bootloader is split into `-upper.bin` and `-lower.bin` files for the two ROM chips. They should both be flashed each time the bootloader code changes.
 
-All other bare-metal programs are loaded into RAM over serial. The bootloader has a `load` command that is used in combination with [ctt](https://github.com/crmaykish/ctt). Once loaded `run` will start execution.
+All other bare-metal programs are loaded into RAM over serial. Run the bootloader's `ymodem` command, send the program's `.bin` file with a YMODEM sender (e.g. `lrzsz-sb --ymodem -k -b program.bin`), then `run` will start execution.
 
 See the firmware [Makefile](../firmware/Makefile) for all the specifics.
 
@@ -47,6 +47,8 @@ They are also flashed using `minipro` and a compatible programmer.
 ## Building and Flashing the CPLDs
 
 Mackerel-10 and Mackerel-30 both implement glue logic and a DRAM controller on two separate CPLDs. Building and flashing these projects requires Altera Quartus 13.0sp1 and an Altera USB blaster (or clone). The Linux version of this old Quartus application still installs and runs for the most part on modern Linux, but it's a buggy mess and the UI is terrible. I have created Makefiles for each of the CPLD projects. It's much more tolerable to edit the Verilog and pin mappings in a nice editor and then use the Makefiles to compile and flash (`make` and `make flash` respectively) with the command line tools.
+
+For a Mackerel-10 with a 68SEC000, build the system controller with `make SEC=yes`. Plain `make` is for a classic 68000 or 68010.
 
 The Makefiles run the Quartus command-line tools (`quartus_map`, `quartus_pgm`, ...) from your `PATH`, so add Quartus's `quartus/bin` directory to it (see [Tool locations](#tool-locations)).
 

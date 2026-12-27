@@ -6,7 +6,7 @@ Mackerel code and the Linux image are compiled with custom toolchains built usin
 |-----------|-------|-----|
 | Baremetal | `m68k-mackerel-elf` | Bootloader, bare-metal test apps |
 | Linux (musl) | `m68k-mackerel-linux-musl` | Linux userspace for MMU targets (Mackerel-30+) |
-| uClinux (uClibc-ng) | `m68k-mackerel-uclinux-uclibc` | Linux userspace for NOMMU targets (Mackerel-10, 68000/68010) |
+| uClinux (uClibc-ng) | `m68k-mackerel-uclinux-uclibc` | Linux userspace for NOMMU targets (Mackerel-08, Mackerel-10, Mackerel-F) |
 
 The uClinux toolchain targets processors without an MMU. It uses uClibc-ng with NOMMU mode and produces bFLT binaries via elf2flt.
 
@@ -111,8 +111,9 @@ If you ever see `-linux-` instead of `-uclinux-`, the `.config` was regenerated 
 
 **Baremetal:**
 ```
-~/x-tools/m68k-mackerel-uclinux-uclibc/bin/m68k-mackerel-uclinux-uclibc-gcc --version
-m68k-mackerel-uclinux-uclibc-gcc (crosstool-NG 1.28.0.43_1193ab8) 16.1.0
+~/x-tools/m68k-mackerel-elf/bin/m68k-mackerel-elf-gcc --version
+
+m68k-mackerel-elf-gcc (crosstool-NG 1.28.0.43_1193ab8) 16.1.0
 Copyright (C) 2026 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

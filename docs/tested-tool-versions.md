@@ -1,6 +1,6 @@
 # Tested Tool Versions
 
-Mackerel is built and tested on Arch Linux (x86-64). These are the tool versions behind the current releases (firmware v0.10.4 and kernel 7.3.8, December 2026). Other versions often work, but these are the ones known to. Each release's README also records the versions it was built with.
+Mackerel is built and tested on Arch Linux (x86-64). These are the tool versions behind the current releases. Other versions often work, but these are the ones known to. Each release's README also records the versions it was built with.
 
 For where each tool needs to be installed, see [Tool locations](how-to-compile-everything.md#tool-locations).
 
@@ -32,7 +32,7 @@ All three toolchains (bare-metal, NOMMU Linux and Mackerel-30 Linux) are built f
 
 | Tool | Version | Used for |
 |---|---|---|
-| Linux | 7.3.8 | The `mackerel` branch of [mackerel-linux](https://github.com/crmaykish/mackerel-linux) |
+| Linux | 7.4.0 | The `mackerel` branch of [mackerel-linux](https://github.com/crmaykish/mackerel-linux) |
 | BusyBox | 1.36.1 | Downloaded by `build_busybox.sh` |
 | genromfs | 0.5.2 | The ROMfs root filesystems (Mackerel-08, -10 and -F) |
 | dosfstools | 4.2 | The FAT16 boot partition on cards |

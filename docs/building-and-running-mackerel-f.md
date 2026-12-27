@@ -71,10 +71,11 @@ transferred with the bootloader's `ymodem` command and started with `run`.
 
 ## Console and reset
 
-The Tang Nano 20k's onboard Sipeed USB bridge presents two serial ports:
+The Tang Nano 20k's onboard Sipeed USB bridge presents two serial ports. The numbers here
+are with no other USB serial adapters plugged in:
 
-- **`/dev/ttyUSB2`** - the Mackerel-F console, **115200 8N1**.
-- **`/dev/ttyUSB1`** - JTAG, used by `openFPGALoader` (`make prog` / `make flash`).
+- **`/dev/ttyUSB1`** (the second port) - the Mackerel-F console, **115200 8N1**.
+- **`/dev/ttyUSB0`** (the first port) - JTAG, used by `openFPGALoader` (`make prog` / `make flash`).
 
 There is no reset button (the board's buttons are tied to FPGA configuration straps).
 From Linux, `reboot` resets the whole SoC back to the bootloader. At the bootloader
@@ -120,7 +121,8 @@ There are three ways to boot it:
 1. **From the SD card.** Copy `image.bin` to the FAT16 boot partition (`install_disk.sh f`)
    and use the bootloader's `boot` command - or just power on and let the **five-second
    autoboot** start it. To update the card without removing it, run the netboot server
-   (below) and use the bootloader's `sdflash` command: it fetches `image.bin` over
+   (below) and use the bootloader's `sdflash` command, which takes the same addresses as
+   `netboot`: it fetches `image.bin` over
    Ethernet, writes it to the boot partition as `IMAGE.BIN` (replacing whatever else is
    there) and reads it back to verify.
 2. **Over Ethernet (`netboot`).** Run the netboot server from the kernel build tree and
@@ -132,9 +134,15 @@ There are three ways to boot it:
    /path/to/mackerel-68k/tools/netboot_server.py
    ```
 
-   The bootloader assumes the board will use `192.168.1.199` and the server (PC) will be `192.168.1.200`.
-   Change these in the [netboot.c](../firmware/netboot.c) file to use different values.
+   Give `netboot` your PC's IP address and optionally the board's as well. With no parameters,
+   it defaults to `192.168.1.200` for your PC and `192.168.1.199` for Mackerel. Bootloaders older than v0.10.6 ignore
+   the addresses and always use those defaults. The server port is fixed at 5000 and the PC and Mackerel must be on the same subnet (no router in between).
+
+   Note: Each Mackerel model gets a unique MAC address, but multiples of the same board on the same network will conflict (e.g. two or more Mackerel-Fs).
+
 3. **Over serial (`ymodem`).** The slow fallback when there is no SD or network.
 
 A good boot ends at an interactive BusyBox shell on `ttyS0`, with the microSD as
-`mmcblk0` and the W5500 bringing up `eth0` (DHCP at boot).
+`mmcblk0` and the W5500 bringing up `eth0` (DHCP at boot). `ifconfig eth0` shows the
+board's address: open `http://<board address>/` in a browser for a small status page served
+by the board, or `telnet` to it for a shell.
