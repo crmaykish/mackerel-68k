@@ -1002,6 +1002,615 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R_Network08"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RN"
+				(at -12.7 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R_Network08"
+				(at 10.16 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Resistor_THT:R_Array_SIP9"
+				(at 12.065 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R network star-topology"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R?Array?SIP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Network08_0_1"
+				(rectangle
+					(start -11.43 -3.175)
+					(end 8.89 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -10.922 1.524)
+					(end -9.398 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -10.16 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -10.16 1.524) (xy -10.16 2.286) (xy -7.62 2.286) (xy -7.62 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -10.16 -2.54) (xy -10.16 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -8.382 1.524)
+					(end -6.858 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -7.62 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -7.62 1.524) (xy -7.62 2.286) (xy -5.08 2.286) (xy -5.08 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -7.62 -2.54) (xy -7.62 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -5.842 1.524)
+					(end -4.318 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -5.08 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 1.524) (xy -5.08 2.286) (xy -2.54 2.286) (xy -2.54 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -2.54) (xy -5.08 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -3.302 1.524)
+					(end -1.778 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 1.524) (xy -2.54 2.286) (xy 0 2.286) (xy 0 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -2.54 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 1.524)
+					(end 0.762 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 0 2.286) (xy 2.54 2.286) (xy 2.54 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.778 1.524)
+					(end 3.302 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.524) (xy 2.54 2.286) (xy 5.08 2.286) (xy 5.08 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 4.318 1.524)
+					(end 5.842 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 5.08 2.286)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 1.524) (xy 5.08 2.286) (xy 7.62 2.286) (xy 7.62 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 -2.54) (xy 5.08 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 6.858 1.524)
+					(end 8.382 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.62 -2.54) (xy 7.62 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Network08_1_1"
+				(pin passive line
+					(at -10.16 5.08 270)
+					(length 2.54)
+					(name "common"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -5.08 90)
+					(length 1.27)
+					(name "R1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -5.08 90)
+					(length 1.27)
+					(name "R2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 90)
+					(length 1.27)
+					(name "R3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -5.08 90)
+					(length 1.27)
+					(name "R4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 1.27)
+					(name "R5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 1.27)
+					(name "R6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -5.08 90)
+					(length 1.27)
+					(name "R7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 90)
+					(length 1.27)
+					(name "R8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Oscillator:CXO_DIP14"
 			(pin_names
 				(offset 0.254)
@@ -5499,18 +6108,6 @@
 		(uuid "196ffa92-3b64-43f3-95af-f734f57e4878")
 	)
 	(junction
-		(at 172.72 119.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1ffa1404-bdae-4437-9f34-a960cf6c1c6c")
-	)
-	(junction
-		(at 142.24 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "237d511a-499b-4a4c-ab78-de876481711f")
-	)
-	(junction
 		(at 67.31 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5539,12 +6136,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "309e7deb-64bf-44a7-9c6a-480066ee3ed3")
-	)
-	(junction
-		(at 172.72 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "310afe42-20be-4304-8039-458432e867b1")
 	)
 	(junction
 		(at 86.36 20.32)
@@ -5607,28 +6198,10 @@
 		(uuid "4393dd99-f7b3-46d3-98c8-2dbf3c50a08c")
 	)
 	(junction
-		(at 172.72 114.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "48e69da7-f5d5-4c8a-b845-ca2eb0a99f15")
-	)
-	(junction
 		(at 57.15 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "498e80eb-e168-4a9a-948f-dc9c7c289555")
-	)
-	(junction
-		(at 172.72 129.54)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4ef19e5e-0c21-4783-ae7c-223c7e6e134b")
-	)
-	(junction
-		(at 142.24 124.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4f4c070c-03e4-47eb-a581-f93fc2897d69")
 	)
 	(junction
 		(at 72.39 36.83)
@@ -5643,12 +6216,6 @@
 		(uuid "4ff63e3a-3479-4c6e-81ee-e1ea29260380")
 	)
 	(junction
-		(at 172.72 124.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5089b08c-8103-4002-b642-b4863a755bdd")
-	)
-	(junction
 		(at 62.23 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5661,12 +6228,6 @@
 		(uuid "5183cb19-4063-4605-8346-5fbf811e1968")
 	)
 	(junction
-		(at 172.72 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "519a31a9-0bef-4e45-af11-754645a332c9")
-	)
-	(junction
 		(at 93.98 20.32)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5677,12 +6238,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "54e77396-a5dc-4903-8c47-46c3964170fa")
-	)
-	(junction
-		(at 172.72 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "54ed7781-fc36-4eb0-b6a5-2f617b003415")
 	)
 	(junction
 		(at 210.82 27.94)
@@ -5703,12 +6258,6 @@
 		(uuid "5821ae65-d02e-4752-b022-74bada79819d")
 	)
 	(junction
-		(at 172.72 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5f605932-da38-408a-aebd-6eccf0f2eac7")
-	)
-	(junction
 		(at 86.36 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5725,18 +6274,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "67818d10-426e-46b5-8318-87f6da2eeaba")
-	)
-	(junction
-		(at 142.24 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6b4105b3-ea2a-4c53-ae27-1a041c52b5a0")
-	)
-	(junction
-		(at 142.24 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6c1596c5-28ea-4acb-91ec-05c0e29066b2")
 	)
 	(junction
 		(at 78.74 27.94)
@@ -5757,22 +6294,10 @@
 		(uuid "6ff5d6b7-ea44-4e57-a2d1-7b4f665afa1f")
 	)
 	(junction
-		(at 142.24 119.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "71b2c28d-b124-4262-93d0-5b12719fd638")
-	)
-	(junction
 		(at 59.69 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "72770cb5-6490-446d-8507-eb45dc612cb5")
-	)
-	(junction
-		(at 30.48 138.43)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "751ee179-06a5-4485-9397-bfdd5e90665a")
 	)
 	(junction
 		(at 196.85 20.32)
@@ -5797,18 +6322,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7e0b6a31-54f8-4baa-87d8-7e8d9f3656d7")
-	)
-	(junction
-		(at 142.24 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7e25c8d1-86cc-4ce8-88da-35f7fe9fa02b")
-	)
-	(junction
-		(at 172.72 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7ed5c08b-1f0b-4a02-923b-02ae84e41cd1")
 	)
 	(junction
 		(at 187.96 59.69)
@@ -5847,12 +6360,6 @@
 		(uuid "95bdf51b-100b-4a30-b875-12bbcf3e5d40")
 	)
 	(junction
-		(at 27.94 140.97)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "978bf4c0-529d-43be-bd50-7c99db05e85a")
-	)
-	(junction
 		(at 74.93 36.83)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5863,18 +6370,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9e790598-b11f-4e8b-868f-c02cf716caa6")
-	)
-	(junction
-		(at 172.72 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9ec732a1-8229-462b-9aee-c4c15e4d78e3")
-	)
-	(junction
-		(at 142.24 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a7c0950d-0bc4-470c-9aeb-0c46d1df7f21")
 	)
 	(junction
 		(at 223.52 157.48)
@@ -5895,22 +6390,10 @@
 		(uuid "b4e0c53e-b0b9-4471-b800-69cf176e6596")
 	)
 	(junction
-		(at 142.24 114.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b6462a16-0519-45a5-8ec3-baad78fc424f")
-	)
-	(junction
 		(at 59.69 36.83)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b6d12c51-81f9-4a0f-a65c-7b67ba5b56fe")
-	)
-	(junction
-		(at 142.24 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b7dcd77a-5bc6-48a9-a2a5-f84c0d623365")
 	)
 	(junction
 		(at 35.56 20.32)
@@ -5935,12 +6418,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c323096b-e540-4334-a4c6-4f5451e8c6ab")
-	)
-	(junction
-		(at 27.94 128.27)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c723c1ca-aed2-4cfc-ad96-5cbec1a5c467")
 	)
 	(junction
 		(at 55.88 20.32)
@@ -6045,12 +6522,6 @@
 		(uuid "f26e8373-2035-4852-a19b-3c7b18afb21c")
 	)
 	(junction
-		(at 16.51 173.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f3eaebd7-7fb0-40e9-96f7-5add9ae287fa")
-	)
-	(junction
 		(at 16.51 170.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6081,8 +6552,16 @@
 		(uuid "ffffc1c2-f433-4cf3-8bde-17870a060bd3")
 	)
 	(no_connect
+		(at 132.08 124.46)
+		(uuid "01950085-8c04-4846-97bf-40f483a8227b")
+	)
+	(no_connect
 		(at 162.56 166.37)
 		(uuid "123060ef-f6cc-4a2b-94bc-6e504a12b62b")
+	)
+	(no_connect
+		(at 132.08 129.54)
+		(uuid "131462ce-576d-4483-8f9f-b0fb969e542a")
 	)
 	(no_connect
 		(at 95.25 166.37)
@@ -6133,22 +6612,20 @@
 		(uuid "a6d279a1-b4c8-4671-8286-5c7b8a66efe0")
 	)
 	(no_connect
+		(at 132.08 101.6)
+		(uuid "a953722f-7bba-47bd-885e-b7ee69b6252e")
+	)
+	(no_connect
+		(at 132.08 127)
+		(uuid "aa38ffc0-3ab9-4979-baf0-a3eab338b7ba")
+	)
+	(no_connect
 		(at 43.18 180.34)
 		(uuid "e1754fc4-bdd1-4991-968d-67b195f37866")
 	)
 	(no_connect
 		(at 95.25 137.16)
 		(uuid "efee2ff1-edd6-4531-a037-ad23deaad1e6")
-	)
-	(wire
-		(pts
-			(xy 30.48 158.75) (xy 43.18 158.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "00818719-0330-46e3-a56f-4644e7f2b0fd")
 	)
 	(wire
 		(pts
@@ -6162,7 +6639,7 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 140.97) (xy 27.94 140.97)
+			(xy 25.4 140.97) (xy 43.18 140.97)
 		)
 		(stroke
 			(width 0)
@@ -6292,7 +6769,7 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 138.43) (xy 30.48 138.43)
+			(xy 25.4 138.43) (xy 43.18 138.43)
 		)
 		(stroke
 			(width 0)
@@ -6362,16 +6839,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 114.3) (xy 142.24 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1afb2215-d13e-418f-a937-66c438947d4e")
-	)
-	(wire
-		(pts
 			(xy 138.43 161.29) (xy 148.59 161.29)
 		)
 		(stroke
@@ -6399,16 +6866,6 @@
 			(type default)
 		)
 		(uuid "1ed3a602-a5ac-4f7e-b4db-b4aae67a7854")
-	)
-	(wire
-		(pts
-			(xy 172.72 81.28) (xy 172.72 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f67ff90-eda6-4bb1-bad4-2c376725112e")
 	)
 	(wire
 		(pts
@@ -6482,16 +6939,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 119.38) (xy 142.24 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ad9a14b-8702-4286-a6d9-adc41df8a3dc")
-	)
-	(wire
-		(pts
 			(xy 85.09 190.5) (xy 87.63 190.5)
 		)
 		(stroke
@@ -6509,26 +6956,6 @@
 			(type default)
 		)
 		(uuid "2ef1d48a-749e-4229-99e1-cc1a12e9c3e0")
-	)
-	(wire
-		(pts
-			(xy 27.94 135.89) (xy 27.94 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "363e65a0-a9e7-4e59-a96e-b9bf31356b49")
-	)
-	(wire
-		(pts
-			(xy 142.24 104.14) (xy 142.24 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38f51264-6896-4dfb-9b0b-1b51c82bca93")
 	)
 	(wire
 		(pts
@@ -6569,16 +6996,6 @@
 			(type default)
 		)
 		(uuid "3dd92ab9-9a75-4f07-99c2-4e709a86d2a9")
-	)
-	(wire
-		(pts
-			(xy 142.24 124.46) (xy 142.24 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f1fed15-6b30-4e38-bde0-f4538457f35e")
 	)
 	(wire
 		(pts
@@ -6639,16 +7056,6 @@
 			(type default)
 		)
 		(uuid "449ab787-a92a-4c9e-aef3-b7e9cf4fb5c0")
-	)
-	(wire
-		(pts
-			(xy 142.24 93.98) (xy 142.24 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "45448100-be2d-47f4-b365-1e29240b0997")
 	)
 	(wire
 		(pts
@@ -6902,16 +7309,6 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 140.97) (xy 43.18 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5f7c012f-9ca4-4f86-9810-31655a344539")
-	)
-	(wire
-		(pts
 			(xy 205.74 157.48) (xy 208.28 157.48)
 		)
 		(stroke
@@ -6939,16 +7336,6 @@
 			(type default)
 		)
 		(uuid "61bab4f7-5e99-4ec8-8699-0f2467ab6321")
-	)
-	(wire
-		(pts
-			(xy 172.72 124.46) (xy 172.72 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6246eed3-d33b-42ac-a134-ba69f537bab8")
 	)
 	(wire
 		(pts
@@ -7032,26 +7419,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 88.9) (xy 142.24 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69fc895d-7866-4c78-9ccc-d8dd63429acc")
-	)
-	(wire
-		(pts
-			(xy 142.24 81.28) (xy 142.24 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6b4d2846-0bd0-475b-bebd-a3fede6780f7")
-	)
-	(wire
-		(pts
 			(xy 114.3 154.94) (xy 114.3 149.86)
 		)
 		(stroke
@@ -7119,16 +7486,6 @@
 			(type default)
 		)
 		(uuid "789d3d5f-c8fe-4f2f-91e8-4d2bddd6f898")
-	)
-	(wire
-		(pts
-			(xy 142.24 83.82) (xy 142.24 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79dd0e73-37b6-4788-9200-ca515a71b2ae")
 	)
 	(wire
 		(pts
@@ -7212,16 +7569,6 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 135.89) (xy 30.48 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "808448dc-184e-4c5c-afa9-6dadd8a4d7b3")
-	)
-	(wire
-		(pts
 			(xy 210.82 27.94) (xy 218.44 27.94)
 		)
 		(stroke
@@ -7292,16 +7639,6 @@
 	)
 	(wire
 		(pts
-			(xy 16.51 173.99) (xy 16.51 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86a2b43a-a894-4141-bc00-e4173ea5a355")
-	)
-	(wire
-		(pts
 			(xy 40.64 95.25) (xy 43.18 95.25)
 		)
 		(stroke
@@ -7342,6 +7679,16 @@
 	)
 	(wire
 		(pts
+			(xy 132.08 111.76) (xy 129.54 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a8886cb-ace9-41bb-81cd-f88c2c5fca9e")
+	)
+	(wire
+		(pts
 			(xy 97.79 80.01) (xy 95.25 80.01)
 		)
 		(stroke
@@ -7359,16 +7706,6 @@
 			(type default)
 		)
 		(uuid "8c341e00-6de7-4185-948b-dca4b88ae8bc")
-	)
-	(wire
-		(pts
-			(xy 142.24 109.22) (xy 142.24 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e4a94ca-7f13-474f-bb77-1de322852f36")
 	)
 	(wire
 		(pts
@@ -7472,16 +7809,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 104.14) (xy 172.72 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a5fe6e9-dbab-4ae6-ab67-05f59a27010e")
-	)
-	(wire
-		(pts
 			(xy 218.44 27.94) (xy 226.06 27.94)
 		)
 		(stroke
@@ -7499,6 +7826,16 @@
 			(type default)
 		)
 		(uuid "a034ab64-157c-476d-acbf-ec28e83d8157")
+	)
+	(wire
+		(pts
+			(xy 132.08 114.3) (xy 129.54 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a041a67f-350a-41c7-95ee-6af8202a9ef0")
 	)
 	(wire
 		(pts
@@ -7522,16 +7859,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 93.98) (xy 172.72 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a3f4cd4a-f9d1-4012-9ede-b7da727a1274")
-	)
-	(wire
-		(pts
 			(xy 195.58 64.77) (xy 195.58 62.23)
 		)
 		(stroke
@@ -7539,26 +7866,6 @@
 			(type default)
 		)
 		(uuid "a4524d62-5a57-435c-b133-c1107514fe6a")
-	)
-	(wire
-		(pts
-			(xy 172.72 119.38) (xy 172.72 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4678e5c-1d0a-4469-b456-5d2e76e6cadf")
-	)
-	(wire
-		(pts
-			(xy 27.94 128.27) (xy 30.48 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a468b18b-2a59-48fe-bb4a-04602d6cc659")
 	)
 	(wire
 		(pts
@@ -7592,16 +7899,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 129.54) (xy 172.72 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aa3e0120-8000-4c72-a296-0b9bc4cdc9b7")
-	)
-	(wire
-		(pts
 			(xy 143.51 148.59) (xy 146.05 148.59)
 		)
 		(stroke
@@ -7619,16 +7916,6 @@
 			(type default)
 		)
 		(uuid "aaf5ee06-46d0-4632-84c6-4200b89dea28")
-	)
-	(wire
-		(pts
-			(xy 172.72 88.9) (xy 172.72 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acbbf040-f815-4ce8-bee3-6e885a583650")
 	)
 	(wire
 		(pts
@@ -7662,13 +7949,13 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 83.82) (xy 172.72 88.9)
+			(xy 43.18 182.88) (xy 40.64 182.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b13abac4-9e37-4752-98cd-4ecfab62b84b")
+		(uuid "b0916989-4d02-4d87-8e52-a0a1347bc4e8")
 	)
 	(wire
 		(pts
@@ -7689,16 +7976,6 @@
 			(type default)
 		)
 		(uuid "b461979d-69d3-4672-bcb1-e55d09210a40")
-	)
-	(wire
-		(pts
-			(xy 30.48 138.43) (xy 43.18 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5f760d8-0c59-440d-a282-586cc0c0ab61")
 	)
 	(wire
 		(pts
@@ -7862,6 +8139,16 @@
 	)
 	(wire
 		(pts
+			(xy 43.18 158.75) (xy 40.64 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc02485f-ba91-41e6-b508-ad66b6e450fa")
+	)
+	(wire
+		(pts
 			(xy 40.64 105.41) (xy 43.18 105.41)
 		)
 		(stroke
@@ -7869,16 +8156,6 @@
 			(type default)
 		)
 		(uuid "d212375b-fb7e-4d11-94c1-cc54b3cfcba5")
-	)
-	(wire
-		(pts
-			(xy 142.24 99.06) (xy 142.24 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2da1988-bad0-4457-b473-bd10dc3b86ff")
 	)
 	(wire
 		(pts
@@ -7899,16 +8176,6 @@
 			(type default)
 		)
 		(uuid "d45a57f3-4a16-4031-bb21-63d84428ddb6")
-	)
-	(wire
-		(pts
-			(xy 172.72 109.22) (xy 172.72 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d6502e8c-d6bc-4673-9bd4-4018bf9f895d")
 	)
 	(wire
 		(pts
@@ -8032,16 +8299,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 114.3) (xy 172.72 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4ae45a8-a878-4cb6-beee-8b065df3d4b9")
-	)
-	(wire
-		(pts
 			(xy 97.79 64.77) (xy 95.25 64.77)
 		)
 		(stroke
@@ -8132,16 +8389,6 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 99.06) (xy 172.72 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3abee7d-3760-4c95-afaf-2bb118466bb9")
-	)
-	(wire
-		(pts
 			(xy 97.79 85.09) (xy 95.25 85.09)
 		)
 		(stroke
@@ -8169,16 +8416,6 @@
 			(type default)
 		)
 		(uuid "f80849d4-c7f8-4360-a574-f406055efd8d")
-	)
-	(wire
-		(pts
-			(xy 16.51 182.88) (xy 43.18 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f98f6978-9db1-4483-9783-5279090d0602")
 	)
 	(wire
 		(pts
@@ -8219,6 +8456,46 @@
 			(type default)
 		)
 		(uuid "ff6779c8-3b7b-4936-aefa-2131832c61d9")
+	)
+	(label "{slash}MMUDIS"
+		(at 129.54 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3fc13182-84fd-4d9c-a2c3-6d94d57ba6f5")
+	)
+	(label "{slash}CDIS"
+		(at 129.54 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "577c9c2c-0d3c-43d8-9019-f153d4eee2fb")
+	)
+	(label "{slash}CDIS"
+		(at 40.64 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d9bcea2a-aeb6-4a75-9e8a-8da7328fa4a3")
+	)
+	(label "{slash}MMUDIS"
+		(at 40.64 158.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed2700a7-458e-4857-8dcf-9ce336114f07")
 	)
 	(global_label "D8"
 		(shape bidirectional)
@@ -8364,6 +8641,30 @@
 			)
 		)
 	)
+	(global_label "{slash}IPL1"
+		(shape output)
+		(at 132.08 116.84 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0c4617b9-2078-43b2-bb66-c2e1ea7c5a43")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "A2"
 		(shape output)
 		(at 40.64 49.53 180)
@@ -8473,6 +8774,30 @@
 		(uuid "10dd42f1-39f7-468f-b28f-fe2c2d799a2f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 35.3567 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "{slash}CIIN"
+		(shape input)
+		(at 132.08 96.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "10df0136-28c4-4900-b51e-487e863ef609")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8773,30 +9098,6 @@
 		)
 	)
 	(global_label "{slash}IDE_CS0"
-		(shape input)
-		(at 165.1 119.38 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1df08503-b743-4a29-af25-6558a3207eca")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.104 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}IDE_CS0"
 		(shape output)
 		(at 198.12 119.38 180)
 		(fields_autoplaced yes)
@@ -8809,30 +9110,6 @@
 		(uuid "1e7b19b0-c534-42db-8126-d03ea397edad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}DSACK1_EXP"
-		(shape input)
-		(at 165.1 109.22 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1f2d4ab1-47cd-4f6e-b946-6c00226e0c45")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.71 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9108,7 +9385,7 @@
 			)
 		)
 	)
-	(global_label "{slash}DSACK0_DRAM"
+	(global_label "{slash}DSACK1_EXP"
 		(shape input)
 		(at 165.1 88.9 180)
 		(fields_autoplaced yes)
@@ -9118,9 +9395,9 @@
 			)
 			(justify right)
 		)
-		(uuid "2d083856-83f4-4efe-ad55-2810632dc54c")
+		(uuid "2da8788e-66ca-414b-a72f-642c9bd534b8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.71 88.9 0)
+			(at 165.1 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9201,6 +9478,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "{slash}DSACK0"
+		(shape output)
+		(at 132.08 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "35c74875-1f83-4846-8f6f-00c9ab4b04cd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -9324,30 +9625,6 @@
 			)
 		)
 	)
-	(global_label "{slash}DSACK_IO"
-		(shape input)
-		(at 165.1 99.06 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3cf9e829-f6c4-4486-ad03-32e1b7034efb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.71 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "TMS"
 		(shape input)
 		(at 198.12 78.74 180)
@@ -9396,78 +9673,6 @@
 			)
 		)
 	)
-	(global_label "{slash}CS_DRAM"
-		(shape input)
-		(at 165.1 83.82 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "44992277-ff33-469e-94e6-8ad751487397")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.71 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}IPL2"
-		(shape input)
-		(at 134.62 124.46 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4851d976-f4c0-453b-8688-595b6e48609b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}DS"
-		(shape input)
-		(at 134.62 88.9 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "49c6ad75-a7c9-4ab4-a87f-360d676384fd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "D4"
 		(shape bidirectional)
 		(at 97.79 54.61 0)
@@ -9492,6 +9697,30 @@
 			)
 		)
 	)
+	(global_label "{slash}DSACK1_DRAM"
+		(shape input)
+		(at 165.1 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4a1ce19d-c026-47a3-aae6-e1d86df2cdb7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "FC0"
 		(shape output)
 		(at 95.25 140.97 0)
@@ -9513,6 +9742,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "{slash}CS_DRAM"
+		(shape input)
+		(at 165.1 96.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4ab383ee-4686-45c6-a87f-d9dcbe67119c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -9686,30 +9939,6 @@
 	)
 	(global_label "{slash}CIIN"
 		(shape input)
-		(at 134.62 129.54 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5245ce4a-7a76-4b4d-9387-cbdef15bf749")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}CIIN"
-		(shape input)
 		(at 43.18 162.56 180)
 		(fields_autoplaced yes)
 		(effects
@@ -9780,30 +10009,6 @@
 			)
 		)
 	)
-	(global_label "{slash}IPL0"
-		(shape input)
-		(at 134.62 114.3 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "54bb5eb6-8369-4798-b3c0-20f5d1461308")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "IDE_RDY"
 		(shape input)
 		(at 198.12 124.46 180)
@@ -9817,30 +10022,6 @@
 		(uuid "5ccf0d71-5f4a-47ac-9094-204ee74b4400")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}BERR"
-		(shape input)
-		(at 134.62 99.06 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "63f54c24-4cb3-4e30-973d-ce59ca2d1a19")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9972,6 +10153,30 @@
 			)
 		)
 	)
+	(global_label "{slash}AS"
+		(shape output)
+		(at 165.1 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "694d3d8a-88aa-4dc7-8d0c-ab14d39de344")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "{slash}IRQ1_IO"
 		(shape input)
 		(at 198.12 96.52 180)
@@ -10068,30 +10273,6 @@
 			)
 		)
 	)
-	(global_label "{slash}DSACK1_DRAM"
-		(shape input)
-		(at 165.1 93.98 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6e62aae0-4b78-4899-81be-117055b07e81")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.71 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "D26"
 		(shape bidirectional)
 		(at 97.79 110.49 0)
@@ -10113,6 +10294,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "{slash}IPL2"
+		(shape output)
+		(at 132.08 119.38 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7313618b-8316-4c38-8039-23a6b83d3d02")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -10380,6 +10585,30 @@
 			)
 		)
 	)
+	(global_label "{slash}DSACK1"
+		(shape output)
+		(at 132.08 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "80c1f1b0-c4c5-4562-a70a-04064dc805e4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "{slash}AVEC"
 		(shape input)
 		(at 95.25 134.62 0)
@@ -10572,6 +10801,30 @@
 			)
 		)
 	)
+	(global_label "{slash}DSACK0_DRAM"
+		(shape input)
+		(at 165.1 93.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8adb0a7b-0591-49e7-bfdc-9dd8f8e0420d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "D27"
 		(shape bidirectional)
 		(at 97.79 113.03 0)
@@ -10694,7 +10947,7 @@
 	)
 	(global_label "{slash}AVEC"
 		(shape input)
-		(at 134.62 109.22 180)
+		(at 132.08 83.82 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10702,9 +10955,9 @@
 			)
 			(justify right)
 		)
-		(uuid "949f5975-1edc-43f9-9ea9-c6e1d803f777")
+		(uuid "94b989ee-bb0d-4811-93a4-f3f84c7acb8b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 109.22 0)
+			(at 132.08 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10737,30 +10990,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "R{slash}W"
-		(shape input)
-		(at 134.62 93.98 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "97411c36-af03-452a-b641-7caecf0ab98c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -10980,30 +11209,6 @@
 			)
 		)
 	)
-	(global_label "{slash}DSACK0_EXP"
-		(shape input)
-		(at 165.1 104.14 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a159e8b3-fbcc-4b17-95d8-9851df016ed1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.71 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "A28"
 		(shape input)
 		(at 232.41 85.09 0)
@@ -11065,6 +11270,30 @@
 		(uuid "a514398a-b95a-430b-acc3-589998bc577c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "{slash}IPL0"
+		(shape output)
+		(at 132.08 121.92 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a9b4ff1f-5e53-4e13-a404-6b2464684847")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11172,6 +11401,30 @@
 			)
 		)
 	)
+	(global_label "{slash}HALT"
+		(shape bidirectional)
+		(at 132.08 93.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b131db55-b2e0-42dd-adf9-9eff8827be48")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "{slash}WE_ROM"
 		(shape output)
 		(at 198.12 111.76 180)
@@ -11265,30 +11518,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "{slash}IDE_RD"
-		(shape input)
-		(at 165.1 129.54 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b78347f5-7aa4-4c48-aead-e89035bffea2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.104 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -11412,6 +11641,30 @@
 			)
 		)
 	)
+	(global_label "{slash}DS"
+		(shape input)
+		(at 165.1 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cc2b073e-1289-4668-9a37-e498025060c9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "{slash}CS_DUART"
 		(shape output)
 		(at 198.12 106.68 180)
@@ -11436,9 +11689,9 @@
 			)
 		)
 	)
-	(global_label "{slash}IDE_WR"
-		(shape input)
-		(at 165.1 134.62 180)
+	(global_label "{slash}CS_EXP"
+		(shape output)
+		(at 165.1 86.36 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11446,9 +11699,9 @@
 			)
 			(justify right)
 		)
-		(uuid "cecad6a7-5b89-422c-83bc-77124156cc51")
+		(uuid "ceff78b4-4630-4a67-bd1f-f1a9b61f525c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.104 134.62 0)
+			(at 165.1 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11724,30 +11977,6 @@
 			)
 		)
 	)
-	(global_label "{slash}AS"
-		(shape input)
-		(at 134.62 83.82 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "dd7a2c76-375e-4a8c-8e0c-c326f05bc4a8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "D18"
 		(shape bidirectional)
 		(at 97.79 90.17 0)
@@ -11833,30 +12062,6 @@
 		(uuid "e127e286-ab49-4dbc-9533-024fa26f6281")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 35.3567 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "{slash}HALT"
-		(shape input)
-		(at 134.62 104.14 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e1e98912-a7e4-4e32-a2b5-39c541233d48")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11988,9 +12193,9 @@
 			)
 		)
 	)
-	(global_label "{slash}IPL1"
+	(global_label "{slash}DSACK0_EXP"
 		(shape input)
-		(at 134.62 119.38 180)
+		(at 165.1 91.44 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11998,9 +12203,9 @@
 			)
 			(justify right)
 		)
-		(uuid "e9799259-a80e-4fcf-b2fb-79968dd1b766")
+		(uuid "e958f27d-8f51-4c54-b508-a6a1f4dd6785")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.23 119.38 0)
+			(at 165.1 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12033,30 +12238,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "{slash}IDE_BUF"
-		(shape input)
-		(at 165.1 114.3 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ea7669e7-7f1d-4b36-b01c-aeb251f2797e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.1038 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -12105,6 +12286,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "R{slash}W"
+		(shape input)
+		(at 132.08 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f119008a-95c4-404e-8430-2fd7ad71ae17")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -12204,30 +12409,6 @@
 			)
 		)
 	)
-	(global_label "{slash}IDE_CS1"
-		(shape input)
-		(at 165.1 124.46 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f81b4e94-103c-485c-bcc7-1641d88fc50f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.104 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "FC2"
 		(shape input)
 		(at 232.41 67.31 0)
@@ -12289,6 +12470,30 @@
 		(uuid "f93aeea4-0beb-42ef-9cd6-bda9c02cb512")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "{slash}BERR"
+		(shape input)
+		(at 132.08 91.44 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fa6533a8-923a-4be6-8c11-8d82240c3253")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 132.08 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12483,6 +12688,108 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Network08")
+		(at 137.16 121.92 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0c3f2d53-f75d-4458-a42e-f3def7a98da9")
+		(property "Reference" "RN10"
+			(at 143.51 120.65 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4k7"
+			(at 143.51 123.19 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Array_SIP9"
+			(at 137.16 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 137.16 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
+			(at 137.16 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "98410265-b064-47fc-920b-da16d23b5cbd")
+		)
+		(pin "2"
+			(uuid "50bbc658-32e5-43fd-b138-a681d131d649")
+		)
+		(pin "3"
+			(uuid "fb2e40de-3fad-458d-b20c-73b680ca8e38")
+		)
+		(pin "4"
+			(uuid "bcc2cc35-b5f6-4c13-be56-d35d656030f5")
+		)
+		(pin "5"
+			(uuid "6cc35130-f328-4516-aca2-1325310a0bb2")
+		)
+		(pin "6"
+			(uuid "964a5e84-85a4-47b0-9ede-35dd2a1025a4")
+		)
+		(pin "7"
+			(uuid "690a7384-7b55-4368-b400-79486eeccb4b")
+		)
+		(pin "8"
+			(uuid "3234bd3a-c6db-4f6b-97d7-8abec3f52d70")
+		)
+		(pin "9"
+			(uuid "f9cd6786-39b4-42d4-a667-7804a32ec949")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
+					(reference "RN10")
 					(unit 1)
 				)
 			)
@@ -13052,84 +13359,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 30.48 151.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "142f03b8-3c3b-4bd3-a32a-7527c8652040")
-		(property "Reference" "#PWR03"
-			(at 30.48 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 30.48 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 30.48 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 30.48 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cf865169-7b33-4c74-aae2-6c98801bbeb6")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "#PWR03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 176.53 48.26 0)
 		(unit 1)
@@ -13484,192 +13713,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 168.91 124.46 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1ea0496c-5a33-403e-98b4-ed2eec451892")
-		(property "Reference" "R113"
-			(at 167.13 121.92 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 124.46 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 126.24 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 124.46 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4c694824-b92e-4f33-aa92-2a0624d9d204")
-		)
-		(pin "2"
-			(uuid "48f232a3-6c1a-4e40-b8c6-de00ecec69de")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R113")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 168.91 134.62 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "20d53861-9549-4b23-827c-9a6201d909c7")
-		(property "Reference" "R115"
-			(at 167.13 132.08 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 134.62 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 136.4 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 134.62 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e8ac8a44-30ce-4eaf-8f90-b9dc2ee70000")
-		)
-		(pin "2"
-			(uuid "951a15df-8650-4d5b-858c-5ff4d46587ed")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R115")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
-		(at 142.24 81.28 0)
+		(at 175.26 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13678,9 +13723,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "2bcf6b66-7f89-4453-9852-5a591b2370a4")
-		(property "Reference" "#PWR0137"
-			(at 142.24 85.09 0)
+		(uuid "29206234-3fd0-4add-84aa-f65556664f7b")
+		(property "Reference" "#PWR0206"
+			(at 175.26 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13691,7 +13736,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 142.24 76.2 0)
+			(at 175.26 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13701,7 +13746,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 81.28 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13712,7 +13757,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 81.28 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13723,7 +13768,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 142.24 81.28 0)
+			(at 175.26 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13734,12 +13779,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "10ea065d-7b53-4b58-9938-054f1db4d5e9")
+			(uuid "886cba1a-f04a-45fa-9ccb-3c7e37569c88")
 		)
 		(instances
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "#PWR0137")
+					(reference "#PWR0206")
 					(unit 1)
 				)
 			)
@@ -14118,7 +14163,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 146.812 176.53 90)
 			(hide yes)
 			(show_name no)
@@ -14412,98 +14457,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 168.91 104.14 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "403f8b80-94e7-49dc-9a19-ad80fb3cfa86")
-		(property "Reference" "R68"
-			(at 167.13 101.6 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 105.92 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 104.14 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5f687083-854c-4aae-86bc-c19b377dd291")
-		)
-		(pin "2"
-			(uuid "e5dce7e6-f495-45d6-8097-026eeb2f6a29")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R68")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 128.27 29.21 0)
 		(unit 1)
@@ -14661,98 +14614,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 168.91 129.54 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4ba84cf9-5248-45cd-8fc7-a212f541c45c")
-		(property "Reference" "R114"
-			(at 167.13 127 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 129.54 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 131.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 129.54 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7f922990-977f-4656-83b4-52f32ff0f82b")
-		)
-		(pin "2"
-			(uuid "f7664897-9ee2-43dd-979e-30af112ffca4")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R114")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 165.1 144.78 0)
 		(unit 1)
@@ -14825,98 +14686,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "#PWR021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 104.14 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4f9dceab-d1ab-452e-937f-7dc4ee81ae25")
-		(property "Reference" "R58"
-			(at 136.65 101.6 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 105.92 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 104.14 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e0840812-687c-47b9-b633-f52c69be4a5c")
-		)
-		(pin "2"
-			(uuid "f7221ba6-97a5-46f8-8c67-172be5f76856")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R58")
 					(unit 1)
 				)
 			)
@@ -15047,7 +14816,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 144.272 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -15184,6 +14953,108 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Network08")
+		(at 170.18 93.98 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f2e591b-7f2e-4e6b-9c29-ed2bd7b13da9")
+		(property "Reference" "RN7"
+			(at 176.53 92.71 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4k7"
+			(at 176.53 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Array_SIP9"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bee3cb3a-63de-4313-8eb3-6f5a6f7f1f98")
+		)
+		(pin "2"
+			(uuid "269de869-50d2-42b5-a3f8-43af308f999b")
+		)
+		(pin "3"
+			(uuid "b3d0b96e-912d-4fb3-b9fa-fa0480d02a5c")
+		)
+		(pin "4"
+			(uuid "f66f2db4-29aa-4147-b2e4-a6e441781ac9")
+		)
+		(pin "5"
+			(uuid "beca291f-7a3d-4c69-bbe9-35fdffb5dc19")
+		)
+		(pin "6"
+			(uuid "a8631ba7-1ba4-4dff-a08e-4397c214d870")
+		)
+		(pin "7"
+			(uuid "3a877e97-6895-4401-9432-aed48933b35c")
+		)
+		(pin "8"
+			(uuid "9cf1c46a-1a42-45e0-b7ee-e096d8c3e9a7")
+		)
+		(pin "9"
+			(uuid "f970de95-9154-4bb6-92be-03d54e6fdfac")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
+					(reference "RN7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_US")
 		(at 48.26 24.13 0)
 		(unit 1)
@@ -15270,98 +15141,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 30.48 154.94 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6063e21f-98f9-4555-804b-607b412245e4")
-		(property "Reference" "R4"
-			(at 28.956 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4k7"
-			(at 30.48 156.718 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 28.702 154.94 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 30.48 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 30.48 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "3cc71438-3734-4b90-b767-3c0b6856785d")
-		)
-		(pin "1"
-			(uuid "73424f55-9b72-4c35-a7c4-6beb8103580e")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -15706,98 +15485,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 138.43 114.3 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6e7845d8-aa7f-49c9-b9c5-21275c2a4547")
-		(property "Reference" "R60"
-			(at 136.65 111.76 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 114.3 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 116.08 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e6dcbfd-fd03-4276-b974-b8dadf8bb362")
-		)
-		(pin "2"
-			(uuid "7a0f41a8-009e-41a5-9bc4-6310cc9a0837")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R60")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_US")
 		(at 63.5 24.13 0)
 		(unit 1)
@@ -15884,190 +15571,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 168.91 83.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "723da3e2-2563-49cf-8438-31966b41badd")
-		(property "Reference" "R64"
-			(at 167.13 81.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 83.82 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 85.6 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 83.82 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "15576269-df2a-4652-bdd6-b2b369485225")
-		)
-		(pin "2"
-			(uuid "b0c10022-d90b-4c0b-8a71-a62163128a77")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R64")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 168.91 109.22 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7345397a-cb4a-44e2-b1af-de8e6b2ff549")
-		(property "Reference" "R69"
-			(at 167.13 106.68 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 109.22 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 111 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 109.22 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f33c2fc0-d8e4-4703-8255-a535a81a6b61")
-		)
-		(pin "2"
-			(uuid "c4995f19-facc-4e4b-8fb4-7c463bfb9bfb")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R69")
 					(unit 1)
 				)
 			)
@@ -16545,7 +16048,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 172.72 81.28 0)
+		(at 142.24 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16554,9 +16057,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "87e60729-a51c-445d-89f0-7a0c7083ba1c")
-		(property "Reference" "#PWR0138"
-			(at 172.72 85.09 0)
+		(uuid "892bd3fa-4672-4339-bcb7-e745d2c9768b")
+		(property "Reference" "#PWR0208"
+			(at 142.24 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16567,7 +16070,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 172.72 76.2 0)
+			(at 142.24 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16577,7 +16080,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 172.72 81.28 0)
+			(at 142.24 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16588,7 +16091,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 81.28 0)
+			(at 142.24 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16599,7 +16102,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 172.72 81.28 0)
+			(at 142.24 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16610,104 +16113,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5993fcd6-5da3-4b63-bf4e-afc92e7a2b50")
+			(uuid "9cb4fee1-d15a-4a86-9c44-8f1f78f82fd5")
 		)
 		(instances
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "#PWR0138")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 27.94 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "898025bf-382e-4b5a-8bf7-f5bed019e769")
-		(property "Reference" "R2"
-			(at 22.606 133.858 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 27.94 133.858 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 26.162 132.08 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 27.94 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 27.94 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "30c097cc-930f-4965-8bf3-909a278a1939")
-		)
-		(pin "1"
-			(uuid "622ca0cf-f4be-4c2e-ad20-94087e1911bb")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R2")
+					(reference "#PWR0208")
 					(unit 1)
 				)
 			)
@@ -16963,98 +16374,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 168.91 119.38 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "90e6e1a0-48b1-4cc7-b0db-32cdb00a739f")
-		(property "Reference" "R112"
-			(at 167.13 116.84 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 119.38 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 121.16 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 119.38 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "489097fe-3975-498f-ad3a-3b331fdb30ac")
-		)
-		(pin "2"
-			(uuid "ecbb7b7a-6abb-4ebf-abb7-39c6b328cddf")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R112")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 143.51 156.21 0)
 		(unit 1)
 		(body_style 1)
@@ -17086,7 +16405,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 141.732 156.21 90)
 			(hide yes)
 			(show_name no)
@@ -17140,98 +16459,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 83.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "96bcd943-8f6c-40fc-b599-f29265f64d64")
-		(property "Reference" "R54"
-			(at 136.65 81.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 83.82 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 85.6 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 83.82 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "88dd732c-f8cb-4b25-a156-09cc6038d191")
-		)
-		(pin "2"
-			(uuid "4aa41fc2-e940-4c37-9264-46bfcb32b8bb")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R54")
 					(unit 1)
 				)
 			)
@@ -17324,98 +16551,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "R53")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 99.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9dcb7540-2cf1-41c7-8df1-cc3d7fa5c2eb")
-		(property "Reference" "R57"
-			(at 136.65 96.52 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 99.06 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 100.84 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 99.06 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e502e594-69e7-49c5-8e7d-feb575988973")
-		)
-		(pin "2"
-			(uuid "e7497664-3793-418c-8845-55de9e1d0f7c")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R57")
 					(unit 1)
 				)
 			)
@@ -17624,7 +16759,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 134.62 163.068 90)
 			(hide yes)
 			(show_name no)
@@ -17678,6 +16813,84 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "R118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 142.24 111.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a765ced0-e056-4c5b-a9ca-43c8014cd7fb")
+		(property "Reference" "#PWR0209"
+			(at 142.24 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 142.24 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 142.24 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "32038e26-507e-49da-b381-eb186c22182a")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
+					(reference "#PWR0209")
 					(unit 1)
 				)
 			)
@@ -17756,190 +16969,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 30.48 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b5f1e4c3-8d47-4840-a91e-69e2758fb869")
-		(property "Reference" "R3"
-			(at 32.004 133.858 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 30.48 133.858 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 28.702 132.08 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 30.48 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 30.48 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "0de8de58-150a-44a5-8e07-a0e941b2ac68")
-		)
-		(pin "1"
-			(uuid "4a68f888-c89e-4e0a-9daf-fd799127dcf0")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 124.46 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b6d86cc6-f92e-4e72-a665-494496cc29b7")
-		(property "Reference" "R62"
-			(at 136.65 121.92 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 124.46 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 126.24 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 124.46 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a355e281-4708-4b7d-b8a3-659934956c32")
-		)
-		(pin "2"
-			(uuid "ca9731ba-4e97-4df1-83cb-ac9b29963f18")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R62")
 					(unit 1)
 				)
 			)
@@ -18208,190 +17237,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 138.43 93.98 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bc71a396-4ace-4106-8708-ddeaccd2e996")
-		(property "Reference" "R56"
-			(at 136.65 91.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 95.76 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 93.98 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c5f9a4b1-8ae7-4a8b-a8b5-40bce2e132ae")
-		)
-		(pin "2"
-			(uuid "3a4fb195-359f-44bd-9a55-25642ab57b51")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R56")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 129.54 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "be496b65-abf0-4c92-a8b3-4158c860574a")
-		(property "Reference" "R63"
-			(at 136.65 127 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 129.54 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 131.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 129.54 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f199ad7a-f519-4fdc-a9a2-31409495ae0b")
-		)
-		(pin "2"
-			(uuid "451c26d1-d041-476a-a042-1fd37be54576")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R63")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 87.63 190.5 0)
 		(unit 1)
@@ -18542,374 +17387,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 168.91 99.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c21c1fec-942d-41df-95c8-67ca91fe5d12")
-		(property "Reference" "R67"
-			(at 167.13 96.52 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 99.06 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 100.84 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 99.06 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5f2a1414-2446-41e2-ab1c-a8c2ca6819d1")
-		)
-		(pin "2"
-			(uuid "8d9ce560-7fc6-4c80-9ccb-829a20c76c1f")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R67")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 168.91 88.9 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c48323fe-e2aa-41c9-9a97-c51f80690146")
-		(property "Reference" "R65"
-			(at 167.13 86.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 88.9 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 90.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 88.9 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f88daf4e-5505-474d-a883-84f6a7729bd0")
-		)
-		(pin "2"
-			(uuid "dfd30a9c-0f73-42a6-a17c-4415ae55eb67")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R65")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 16.51 179.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c4a64830-54d8-4378-bd7b-80d4908697f3")
-		(property "Reference" "R1"
-			(at 18.034 180.594 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4k7"
-			(at 16.51 180.848 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 14.732 179.07 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 16.51 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 16.51 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 16.51 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "30d38022-f186-4e25-9124-b997bda0d14c")
-		)
-		(pin "1"
-			(uuid "990f1759-1957-4598-8296-a8b6a13f821a")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 88.9 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c5ff3a14-b817-445e-8b0b-04d6cbf715f3")
-		(property "Reference" "R55"
-			(at 136.65 86.36 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 88.9 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 90.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 88.9 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e7418a13-d3de-4ec9-9a20-814289f6908a")
-		)
-		(pin "2"
-			(uuid "440d9a73-4ad2-4ecc-a479-a8009705a3a4")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -19080,190 +17557,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 119.38 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ce92261e-b36e-4aab-baa7-c5cf141e8364")
-		(property "Reference" "R61"
-			(at 136.65 116.84 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 119.38 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 121.16 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 119.38 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c1497c7b-540f-4583-afc2-c36c1f2c77e8")
-		)
-		(pin "2"
-			(uuid "0ec8cb2f-b508-404c-b992-82ea1c1c7618")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R61")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 138.43 109.22 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d4b18f40-97c6-4e59-a8f7-974bf2e90c9c")
-		(property "Reference" "R59"
-			(at 136.65 106.68 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 136.65 109.22 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 138.43 111 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 138.43 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 138.43 109.22 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "531c3a58-16f8-4ea2-8bab-b4b66669634a")
-		)
-		(pin "2"
-			(uuid "b231d17b-38a4-4495-8060-9e988c1f6d8a")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -19720,8 +18013,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 168.91 114.3 90)
+		(lib_id "Device:R_Network08")
+		(at 137.16 93.98 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19729,31 +18022,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea4816a8-28cf-45fa-88e9-462946de6a28")
-		(property "Reference" "R70"
-			(at 167.13 111.76 90)
+		(uuid "e45b40bd-00f6-4650-9f2f-5654cd48cb38")
+		(property "Reference" "RN9"
+			(at 143.51 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "4k7"
-			(at 167.13 114.3 90)
+			(at 143.51 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 116.08 90)
+		(property "Footprint" "Resistor_THT:R_Array_SIP9"
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19763,8 +18056,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 168.91 114.3 0)
+		(property "Datasheet" "http://www.vishay.com/docs/31509/csc.pdf"
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19774,19 +18067,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 168.91 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 114.3 90)
+		(property "Description" "8 resistor network, star topology, bussed resistors, small symbol"
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19797,15 +18079,36 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc3294d9-5c33-42a4-a6b6-8decd5545cde")
+			(uuid "2f0ed4a4-a589-49bc-bc72-be88a0680507")
 		)
 		(pin "2"
-			(uuid "d23b0084-fd08-4441-98ea-95634fc979b6")
+			(uuid "79d89724-068a-4f1b-bcb2-8b749796e826")
+		)
+		(pin "3"
+			(uuid "5734113e-8195-4377-9f94-ea749ab191f3")
+		)
+		(pin "4"
+			(uuid "768c933c-8cd3-4b7e-94e7-1852df5b7821")
+		)
+		(pin "5"
+			(uuid "8628f364-1b59-40bb-acf1-101e2a86c079")
+		)
+		(pin "6"
+			(uuid "1ea5b2a5-017c-4be9-ab6d-3abf35a18622")
+		)
+		(pin "7"
+			(uuid "becbe4c9-a3a0-4633-9f0b-915f4ba8c090")
+		)
+		(pin "8"
+			(uuid "ea4c74a7-d2a1-4d29-96db-8dbae4f5d10c")
+		)
+		(pin "9"
+			(uuid "f2132f43-08f0-43e0-9d1e-3cfd8f7d08e4")
 		)
 		(instances
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R70")
+					(reference "RN9")
 					(unit 1)
 				)
 			)
@@ -19884,84 +18187,6 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
 					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 27.94 128.27 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "efbe282c-b2d0-495f-9632-396998522730")
-		(property "Reference" "#PWR02"
-			(at 27.94 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 27.94 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 27.94 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 27.94 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "472c2a28-fddf-46ba-a334-3606580fc84b")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -20047,98 +18272,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 168.91 93.98 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f5cd2fef-b258-424e-939c-68a0ed2c8f57")
-		(property "Reference" "R66"
-			(at 167.13 91.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "4k7"
-			(at 167.13 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 168.91 95.76 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 168.91 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 168.91 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" ""
-			(at 168.91 93.98 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c849dda3-6014-4008-8f7d-d92887d907ca")
-		)
-		(pin "2"
-			(uuid "4baa4e4a-367e-42b3-be6b-9d75d65de67c")
-		)
-		(instances
-			(project "mackerel-30-v1"
-				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e"
-					(reference "R66")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 140.97 156.21 0)
 		(unit 1)
 		(body_style 1)
@@ -20170,7 +18303,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 139.192 156.21 90)
 			(hide yes)
 			(show_name no)
