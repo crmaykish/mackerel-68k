@@ -6202,7 +6202,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 163.83) (xy 138.43 163.83)
+			(xy 130.81 163.83) (xy 140.97 163.83)
 		)
 		(stroke
 			(width 0)
@@ -6409,16 +6409,6 @@
 			(type default)
 		)
 		(uuid "1f67ff90-eda6-4bb1-bad4-2c376725112e")
-	)
-	(wire
-		(pts
-			(xy 138.43 166.37) (xy 143.51 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f8063b3-3fea-41d3-a472-6eb79107187b")
 	)
 	(wire
 		(pts
@@ -7282,7 +7272,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 166.37) (xy 138.43 166.37)
+			(xy 130.81 166.37) (xy 143.51 166.37)
 		)
 		(stroke
 			(width 0)
@@ -7439,16 +7429,6 @@
 			(type default)
 		)
 		(uuid "93f47c06-63b3-48c4-b2ee-f97e93c3d43a")
-	)
-	(wire
-		(pts
-			(xy 138.43 171.45) (xy 146.05 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9494adb3-5fe8-4a4d-b85d-1f89b7919f81")
 	)
 	(wire
 		(pts
@@ -8132,16 +8112,6 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 163.83) (xy 140.97 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "efc8c4f9-c7b0-485a-b3aa-5fec44642e9b")
-	)
-	(wire
-		(pts
 			(xy 226.06 20.32) (xy 233.68 20.32)
 		)
 		(stroke
@@ -8182,7 +8152,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 171.45) (xy 138.43 171.45)
+			(xy 130.81 171.45) (xy 146.05 171.45)
 		)
 		(stroke
 			(width 0)
@@ -20260,7 +20230,7 @@
 		)
 	)
 	(sheet
-		(at 250.19 116.84)
+		(at 251.46 59.69)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20276,7 +20246,7 @@
 		)
 		(uuid "0602d134-acac-431e-a4c6-41be014f314d")
 		(property "Sheetname" "8-bit Peripherals"
-			(at 250.19 116.1284 0)
+			(at 251.46 58.9784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20287,7 +20257,7 @@
 			)
 		)
 		(property "Sheetfile" "rom_sram.kicad_sch"
-			(at 250.19 121.2346 0)
+			(at 251.46 64.0846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20306,7 +20276,7 @@
 		)
 	)
 	(sheet
-		(at 250.19 137.16)
+		(at 251.46 69.85)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20322,7 +20292,7 @@
 		)
 		(uuid "09f6b7fa-a237-4d61-bdbb-c9bc596019a2")
 		(property "Sheetname" "FPU"
-			(at 250.19 136.4484 0)
+			(at 251.46 69.1384 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20333,7 +20303,7 @@
 			)
 		)
 		(property "Sheetfile" "fpu.kicad_sch"
-			(at 250.19 141.5546 0)
+			(at 251.46 74.2446 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20352,7 +20322,7 @@
 		)
 	)
 	(sheet
-		(at 255.27 95.25)
+		(at 251.46 39.37)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20368,7 +20338,7 @@
 		)
 		(uuid "341c627f-7c73-4117-a60f-9e3982484503")
 		(property "Sheetname" "Expansion"
-			(at 255.27 94.5384 0)
+			(at 251.46 38.6584 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20379,7 +20349,7 @@
 			)
 		)
 		(property "Sheetfile" "expansion.kicad_sch"
-			(at 255.27 99.6446 0)
+			(at 251.46 43.7646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20398,7 +20368,7 @@
 		)
 	)
 	(sheet
-		(at 250.19 147.32)
+		(at 251.46 80.01)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20414,7 +20384,7 @@
 		)
 		(uuid "4d40a837-3705-404c-b0d5-13197d2fd868")
 		(property "Sheetname" "DRAM"
-			(at 250.19 146.6084 0)
+			(at 251.46 79.2984 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20425,7 +20395,7 @@
 			)
 		)
 		(property "Sheetfile" "dram.kicad_sch"
-			(at 250.19 151.7146 0)
+			(at 251.46 84.4046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20444,7 +20414,7 @@
 		)
 	)
 	(sheet
-		(at 275.59 139.7)
+		(at 251.46 90.17)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20460,7 +20430,7 @@
 		)
 		(uuid "5a42d726-d0b5-440f-96e7-a3b824ea4775")
 		(property "Sheetname" "IO Controller"
-			(at 275.59 138.9884 0)
+			(at 251.46 89.4584 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20471,7 +20441,7 @@
 			)
 		)
 		(property "Sheetfile" "io_controller.kicad_sch"
-			(at 275.59 144.0946 0)
+			(at 251.46 94.5646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20490,7 +20460,7 @@
 		)
 	)
 	(sheet
-		(at 250.19 157.48)
+		(at 251.46 100.33)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20506,7 +20476,7 @@
 		)
 		(uuid "5cbf01bf-1578-4453-8c49-0916f379c556")
 		(property "Sheetname" "IDE"
-			(at 250.19 156.7684 0)
+			(at 251.46 99.6184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20517,7 +20487,7 @@
 			)
 		)
 		(property "Sheetfile" "ide.kicad_sch"
-			(at 250.19 161.8746 0)
+			(at 251.46 104.7246 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20536,7 +20506,7 @@
 		)
 	)
 	(sheet
-		(at 250.19 106.68)
+		(at 251.46 49.53)
 		(size 12.7 3.81)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20552,7 +20522,7 @@
 		)
 		(uuid "f1f17144-2f81-4a59-83b2-91b33fea8419")
 		(property "Sheetname" "Power & Mechanical"
-			(at 250.19 105.9684 0)
+			(at 251.46 48.8184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20563,7 +20533,7 @@
 			)
 		)
 		(property "Sheetfile" "power_mechanical.kicad_sch"
-			(at 250.19 111.0746 0)
+			(at 251.46 53.9246 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
