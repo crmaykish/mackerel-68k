@@ -1,4 +1,4 @@
-// IDE and DUART wait states, counted in CPU clocks while /AS is asserted
+// ROM, SRAM, DUART and IDE wait states, counted in CPU clocks while /AS is asserted
 module wait_states #(
 	parameter integer CPU_CLK_HZ = 33_000_000
 ) (
@@ -12,6 +12,8 @@ module wait_states #(
 	output IACK_DUART_n,
 	output IDE_RD_n,
 	output IDE_WR_n,
+	output reg rom_ack = 0,
+	output reg sram_ack = 0,
 	output reg duart_ack = 0,
 	output reg ide_ack = 0
 );
@@ -22,6 +24,12 @@ function integer clocks(input integer ns);
 endfunction
 
 // Counter value each step waits for. The counter is 0 on the first clock that sees /AS.
+// An ack at count N gives N waits, or N + 1 if it reaches the CPU too late for that DSACK sample.
+// Reads latch N + 2 clocks after S1, less 27 ns: /AS (10 ns), the CPLD (16 ns) and data setup (1 ns)
+localparam ROM_ACK = clocks(70 + 27) - 2; // SST39SF040-70
+localparam SRAM_RD_ACK = clocks(55 + 27) - 2; // AS6C4008-55
+// SRAM writes end at the ack: CE starts with /DS, half a clock + 10 ns after count 0, and needs tCW (50 ns)
+localparam SRAM_WR_ACK = clocks(10 + 50) + 1;
 // DUART CS high time tCSW (90 ns), also covers IDE t1 (70 ns from the address, valid 14 ns after S0)
 localparam STROBE = clocks(90) - 1;
 // DUART CS to data tDD (175 ns)
@@ -35,6 +43,8 @@ reg duart_cs = 0, ide_rd = 0, ide_wr = 0;
 always @(posedge CLK or posedge AS_n) begin
 	if (AS_n) begin
 		wait_cnt <= 0;
+		rom_ack <= 0;
+		sram_ack <= 0;
 		duart_cs <= 0;
 		duart_ack <= 0;
 		ide_rd <= 0;
@@ -43,6 +53,8 @@ always @(posedge CLK or posedge AS_n) begin
 	end else begin
 		if (wait_cnt != IDE_ACK)
 			wait_cnt <= wait_cnt + 1'b1;
+		rom_ack <= wait_cnt >= ROM_ACK;
+		sram_ack <= wait_cnt >= (RW ? SRAM_RD_ACK : SRAM_WR_ACK);
 		duart_cs <= wait_cnt >= STROBE;
 		duart_ack <= wait_cnt >= DUART_ACK;
 		// IDE_SEL and RW are registered here so /AS alone ends the strobes
