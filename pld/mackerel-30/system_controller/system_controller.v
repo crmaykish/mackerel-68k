@@ -88,7 +88,9 @@ boot_signal bs(RST_n, AS_n, BOOT);
 wire ROM_EN = ~BOOT || ROM_SPACE;
 assign CS_ROM_n = ~(~CPU_SPACE && ~AS_n && ROM_EN);
 
-assign CS_SRAM_n = ~(BOOT && ~CPU_SPACE && ~AS_n && ~DS_n && SRAM_SPACE);
+// SRAM at 0xC0000000. /WE is R/W, so a write ends with CE
+wire sram_ack;
+assign CS_SRAM_n = ~(BOOT && ~CPU_SPACE && ~AS_n && ~DS_n && SRAM_SPACE && (RW || ~sram_ack));
 
 // DRAM at 0x00000000-0x0FFFFFFF, not gated by /AS: the DRAM controller synchronises /AS itself
 assign CS_DRAM_n = ~(BOOT && ~CPU_SPACE && DRAM_SPACE);
@@ -123,8 +125,8 @@ assign CS_FPU_n = ~(CPU_SPACE && AM == 4'b0010);
 // CPU clock: the timer divider and the wait states are derived from it
 parameter integer CPU_CLK_HZ = 33_000_000;
 
-// The IDE strobes, the DUART's CS and IACK, and their DSACK enables
-wire duart_ack, ide_ack;
+// The IDE strobes, the DUART's CS and IACK, and the ROM, SRAM, DUART and IDE DSACK enables
+wire rom_ack, duart_ack, ide_ack;
 wait_states #(.CPU_CLK_HZ(CPU_CLK_HZ)) ws(
 	.CLK(CLK),
 	.AS_n(AS_n),
@@ -136,6 +138,8 @@ wait_states #(.CPU_CLK_HZ(CPU_CLK_HZ)) ws(
 	.IACK_DUART_n(IACK_DUART_n),
 	.IDE_RD_n(IDE_RD_n),
 	.IDE_WR_n(IDE_WR_n),
+	.rom_ack(rom_ack),
+	.sram_ack(sram_ack),
 	.duart_ack(duart_ack),
 	.ide_ack(ide_ack)
 );
@@ -236,8 +240,8 @@ assign DSACK0_n = ~(
 	(DRAM_ACK && ~DSACK0_DRAM_n) ||
 	(IO_ACK && ~DS_n && AM == 4'b0000 && duart_ack) ||       // DUART
 	(IO_ACK && ~DS_n && AM == 4'b0011) ||                    // timer
-	(~AS_n && ROM_EN) ||                                     // ROM, and everything during the boot shadow
-	(BOOT && ~AS_n && ~DS_n && SRAM_SPACE) ||
+	(~AS_n && ROM_EN && rom_ack) ||                          // ROM, and everything during the boot shadow
+	(BOOT && ~AS_n && ~DS_n && SRAM_SPACE && sram_ack) ||
 	(FPU_ACK && ~DSACK0_FPU_n && ~DSACK1_FPU_n));
 
 assign DSACK1_n = ~(
