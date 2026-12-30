@@ -27,14 +27,14 @@
 #include "netboot.h" // network boot over the W5500
 #endif
 
-#define VERSION "0.10.6"
+#define VERSION "0.10.7"
 
 #define INPUT_BUFFER_SIZE 64
 
 void handler_run(uint32_t addr);
 void handler_ymodem(uint32_t addr);
 void handler_zero(uint32_t addr, uint32_t size);
-void handler_boot();
+void handler_boot(const char *filename);
 #ifdef MACKEREL_F
 static void autoboot(void);
 static void handler_sdflash(const char *server, const char *board);
@@ -73,7 +73,7 @@ void handler_help()
 {
     printf("Available commands:\r\n");
     printf(" ymodem <addr>         - Receive a file via YMODEM into RAM at <addr> (default 0x%X)\r\n", PROGRAM_START);
-    printf(" boot                  - Load Linux (IMAGE.BIN) from disk and run\r\n");
+    printf(" boot [file]           - Load Linux (IMAGE.BIN) or <file> from disk and run\r\n");
 #ifdef HAS_NETBOOT
     printf(" netboot [srv] [board] - Fetch an image over Ethernet (W5500) from server <srv> and run\r\n");
 #endif
@@ -144,7 +144,9 @@ int main()
         }
         else if (strncmp(buffer, "boot", 4) == 0)
         {
-            handler_boot();
+            strtok(buffer, " ");
+            char *filename = strtok(NULL, " ");
+            handler_boot(filename);
         }
 #ifdef HAS_NETBOOT
         else if (strncmp(buffer, "netboot", 7) == 0)
@@ -457,53 +459,50 @@ static int block_read(uint32_t block_num, uint8_t *block, uint32_t count)
 }
 #endif
 
-static int load_named_file(fat16_boot_sector_t *bs, fat16_dir_entry_t *files,
-                           const char *name12, uint32_t addr)
+static int load_named_file(fat16_boot_sector_t *bs, const char *name12, uint32_t addr)
 {
-    for (int i = 0; i < 16; i++)
+    fat16_dir_entry_t file;
+
+    if (fat16_find_file(bs, name12, &file) != 0)
+        return -1;
+
+    if (!load_fits(addr, file.file_size))
     {
-        if (files[i].file_size == 0)
-            continue;
-
-        char filename[13];
-        fat16_get_file_name(&files[i], filename);
-
-        if (strncmp(filename, name12, 12) != 0)
-            continue;
-
-        if (!load_fits(addr, files[i].file_size))
-        {
-            printf("\r\n%s is too large to load at 0x%lX (%ld bytes)\r\n",
-                   name12, (unsigned long)addr, files[i].file_size);
-            return -1;
-        }
-
-        printf("\r\nReading %s (%ld bytes) into RAM at 0x%lX...\r\n",
-               name12, files[i].file_size, (unsigned long)addr);
-
-        int n = fat16_read_file(bs, files[i].first_cluster_low,
-                                (uint8_t *)addr, files[i].file_size);
-
-        if (n != (int)files[i].file_size)
-        {
-            printf("Read failed (%d of %ld bytes)\r\n", n, files[i].file_size);
-            return -1;
-        }
-
-        printf("Read %d bytes OK\r\n", n);
-        return n;
+        printf("\r\n%s is too large to load at 0x%lX (%ld bytes)\r\n",
+               name12, (unsigned long)addr, file.file_size);
+        return -1;
     }
 
-    return -1; // not found
+    printf("\r\nReading %s (%ld bytes) into RAM at 0x%lX...\r\n",
+           name12, file.file_size, (unsigned long)addr);
+
+    int n = fat16_read_file(bs, file.first_cluster_low, (uint8_t *)addr, file.file_size);
+
+    if (n != (int)file.file_size)
+    {
+        printf("Read failed (%d of %ld bytes)\r\n", n, file.file_size);
+        return -1;
+    }
+
+    printf("Read %d bytes OK\r\n", n);
+    return n;
 }
 
-void handler_boot()
+// Load a file from disk to PROGRAM_START and run it. A NULL filename means IMAGE.BIN
+void handler_boot(const char *filename)
 {
     fat16_boot_sector_t boot_sector;
-    fat16_dir_entry_t files_list[16] = {0};
+    const char *image = filename ? filename : "IMAGE.BIN";
+    char padded_name[13];
+
+    if (fat16_pad_file_name(image, padded_name) != 0)
+    {
+        printf("Invalid filename: %s (must be 8.3, e.g. TEST.BIN)\r\n", image);
+        return;
+    }
 
 #ifdef MACKEREL_F
-    printf("Loading IMAGE.BIN from SD card...\r\n");
+    printf("Loading %s from SD card...\r\n", image);
 
     if (!sd_spi_init())
     {
@@ -512,12 +511,12 @@ void handler_boot()
     }
     sd_spi_print_info();
 #elif defined(MACKEREL_08)
-    printf("Loading Linux kernel from SD card...\r\n");
+    printf("Loading %s from SD card...\r\n", filename ? filename : "Linux kernel");
 
     if (!sd_init())
         return;
 #else
-    printf("Loading Linux kernel from IDE...\r\n");
+    printf("Loading %s from IDE...\r\n", filename ? filename : "Linux kernel");
 
     // Reset the IDE interface
     uint16_t buf[256];
@@ -536,12 +535,11 @@ void handler_boot()
     fat16_print_boot_sector_info(&boot_sector);
 
     printf("\r\nReading files on disk...\r\n");
-    fat16_list_files(&boot_sector, files_list);
 
     // Load the kernel image (the ROMfs root is appended inside IMAGE.BIN)
-    if (load_named_file(&boot_sector, files_list, "IMAGE   .BIN", PROGRAM_START) < 0)
+    if (load_named_file(&boot_sector, padded_name, PROGRAM_START) < 0)
     {
-        printf("ERROR: Could not load IMAGE.BIN from disk\r\n");
+        printf("ERROR: Could not load %s from disk\r\n", image);
         return;
     }
 
@@ -559,7 +557,7 @@ static void leds_show(uint8_t mask)
 static void autoboot(void)
 {
     fat16_boot_sector_t bs;
-    fat16_dir_entry_t files[16] = {0};
+    fat16_dir_entry_t image;
 
     // Bring up the SD + FAT and look for IMAGE.BIN
     if (!sd_spi_init())
@@ -567,22 +565,7 @@ static void autoboot(void)
     if (fat16_init(block_read) != 0)
         return;
     fat16_read_boot_sector(2048, &bs);
-    fat16_list_files(&bs, files);
-
-    bool have_image = false;
-    for (int i = 0; i < 16; i++)
-    {
-        if (files[i].file_size == 0)
-            continue;
-        char fn[13];
-        fat16_get_file_name(&files[i], fn);
-        if (strncmp(fn, "IMAGE   .BIN", 12) == 0)
-        {
-            have_image = true;
-            break;
-        }
-    }
-    if (!have_image)
+    if (fat16_find_file(&bs, "IMAGE   .BIN", &image) != 0)
         return;
 
     printf("SD card detected with IMAGE.BIN.\r\n");
@@ -610,7 +593,7 @@ static void autoboot(void)
     leds_show(0x3F); // all on
     printf("Auto-booting...\r\n");
 
-    if (load_named_file(&bs, files, "IMAGE   .BIN", PROGRAM_START) < 0)
+    if (load_named_file(&bs, "IMAGE   .BIN", PROGRAM_START) < 0)
     {
         printf("ERROR: Could not load IMAGE.BIN\r\n");
         leds_show(0x00);

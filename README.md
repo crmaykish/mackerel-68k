@@ -145,7 +145,7 @@ Every version of Mackerel runs a small bootloader program installed on the Flash
 
 The bootloader supports the YMODEM protocol for loading programs and data into RAM (see the `ymodem` command), using `lrzsz-sb` on the PC for example. Other terminal programs like TeraTerm should also work.
 
-The `boot` command is used to load the Linux kernel from disk (SD or IDE). It expects an `IMAGE.BIN` file on the first FAT16 partition of the drive. See the `prepare_disk.sh` script in the [mackerel-linux repository](https://github.com/crmaykish/mackerel-linux).
+The `boot` command is used to load the Linux kernel from disk (SD or IDE). It expects an `IMAGE.BIN` file on the first FAT16 partition of the drive. To load a different file, give its name, e.g. `boot test.bin` (8.3 names only, upper or lower case). See the `prepare_disk.sh` script in the [mackerel-linux repository](https://github.com/crmaykish/mackerel-linux).
 
 On Mackerel-F, and on a Mackerel-10 with a W5500 module wired up, the bootloader also supports `netboot` (pulling the kernel over Ethernet). Mackerel-F also has a five-second SD autoboot on power-up.
 
