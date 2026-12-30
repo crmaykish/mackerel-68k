@@ -376,11 +376,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "00d89f0b-73ac-49e4-ae3f-bb53a55d634b")
-		(at 298.9 87.05)
+		(at 55.15 140.55 -90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C60"
-			(at 2.5 -2.2 0)
+			(at 7 0.1 180)
 			(layer "F.SilkS")
 			(uuid "1dd73937-7662-493f-af83-156e6d31a9ed")
 			(effects
@@ -391,7 +391,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "95d9295e-3066-4f49-8d38-c259ecdc5011")
 			(effects
@@ -402,7 +402,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "df25512b-a3b3-47a5-9b23-497915d2579d")
@@ -413,7 +413,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8ab54ea5-633c-4163-b321-f01876a41980")
@@ -424,7 +424,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -449,24 +449,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "acd5d23c-c121-4d0a-a29c-ce394dac1915")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "099f5d19-2cb9-4039-aee4-0489ad301169")
+			(uuid "b144e42f-a48e-40d3-b3ca-fe16064b821a")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -479,14 +469,24 @@
 			(uuid "450cafc1-af65-428e-8084-0f07d331f590")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b144e42f-a48e-40d3-b3ca-fe16064b821a")
+			(uuid "099f5d19-2cb9-4039-aee4-0489ad301169")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "acd5d23c-c121-4d0a-a29c-ce394dac1915")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -511,7 +511,7 @@
 			(uuid "c90ded02-501f-4294-b298-d3700d257441")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "1c994344-c4e9-40d3-b554-819472508ca4")
 			(effects
@@ -522,7 +522,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -532,7 +532,7 @@
 			(uuid "87d63431-0386-45f9-9c8f-e6b871af344d")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -557,7 +557,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "F.Cu")
 		(uuid "00fe5495-8ad5-4a97-b76f-29dfbb7e06b5")
-		(at -114.1 210.8)
+		(at 239.55 130.6)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C88"
@@ -2721,7 +2721,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "0e7d33e0-4d21-444d-acc6-e6de6e1e5efa")
-		(at -120.505 14.675)
+		(at 59.25 76.9)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C54"
@@ -4023,7 +4023,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "12fdb969-4a41-4e9b-ad83-e5328bc0221f")
-		(at -127.135 71.225)
+		(at 198.3 6.75)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C78"
@@ -6211,7 +6211,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "2ca200d0-2ec1-46d1-a3b1-74505265fd01")
-		(at 29.76 153.1)
+		(at 47.66 64.05)
 		(descr "Through hole straight pin header, 2x03, 2.54mm pitch, double rows")
 		(tags "Through hole pin header THT 2x03 2.54mm double row")
 		(property "Reference" "J4"
@@ -6517,7 +6517,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "2e879460-9e41-488e-83e7-c3f098adb83d")
-		(at -179.125 71.875)
+		(at 208.65 64.95)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C85"
@@ -8677,11 +8677,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "35418b21-bab5-4c34-b544-6fe57359e2e5")
-		(at -148.055 63.975)
+		(at 118.8 71.95)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C74"
-			(at 2.5 -2.2 0)
+			(at 2.75 2.15 0)
 			(layer "F.SilkS")
 			(uuid "7333f811-b808-464c-b907-5051c6c78719")
 			(effects
@@ -9493,7 +9493,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "39652948-e35a-42fc-855c-1a54be2ef72d")
-		(at -179.125 61.525)
+		(at 208.65 54.6)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C82"
@@ -10360,7 +10360,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "3cd13434-e67f-45ab-9e1f-43cb200c2a3f")
-		(at -127.135 58.275)
+		(at 44.5 112.1)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C65"
@@ -10541,7 +10541,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "408f7ac7-8ea8-4817-b72d-0dcd0e10c321")
-		(at -179.125 58.075)
+		(at 208.65 51.15)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C81"
@@ -10722,7 +10722,7 @@
 	(footprint "Resistor_THT:R_Array_SIP9"
 		(layer "F.Cu")
 		(uuid "41ff2a02-6199-4b5b-9c96-07d9d1977116")
-		(at 93.4 135.82 -90)
+		(at 97.2 135.82 -90)
 		(descr "9-pin Resistor SIP pack")
 		(tags "R")
 		(property "Reference" "RN9"
@@ -11861,7 +11861,7 @@
 	(footprint "Package_LCC:PLCC-68_THT-Socket"
 		(layer "F.Cu")
 		(uuid "46603edf-acf9-4bd4-9d6d-08e81591a287")
-		(at 337.34 85.28 -90)
+		(at 85.59 150.73 -90)
 		(descr "PLCC, 68 pins, through hole")
 		(tags "plcc leaded")
 		(property "Reference" "U17"
@@ -13587,7 +13587,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "50c80840-df9d-4ea7-a26e-36d17fb2d7fa")
-		(at -120.505 18.125)
+		(at 82.7 78.85)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C55"
@@ -14395,11 +14395,11 @@
 	(footprint "Package_LCC:PLCC-84_THT-Socket"
 		(layer "F.Cu")
 		(uuid "5b4654b3-800a-4c1a-a0bd-df628707b9bb")
-		(at 124.46 38.1)
+		(at 126.38 36.51)
 		(descr "PLCC, 84 pins, through hole")
 		(tags "plcc leaded")
 		(property "Reference" "U5"
-			(at 0 -3.77 0)
+			(at -8.33 -4.41 0)
 			(layer "F.SilkS")
 			(uuid "70f3f5f1-8541-4e73-80ae-002fa69cee05")
 			(effects
@@ -15637,11 +15637,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "5b926fba-d19e-4d83-a760-d1ba10a6aea5")
-		(at 298.9 90.5)
+		(at 75.45 133.05)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C61"
-			(at 2.5 -2.2 0)
+			(at 2.5 -2.05 0)
 			(layer "F.SilkS")
 			(uuid "43040423-0616-490f-96cd-3fb1f40e1d8e")
 			(effects
@@ -21325,11 +21325,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "6c5bc949-4d63-4472-abad-4aaef9956429")
-		(at 298.9 73.25)
+		(at 90.65 160.95 90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C56"
-			(at 2.5 -2.2 0)
+			(at -2 0 180)
 			(layer "F.SilkS")
 			(uuid "337b9c32-1a69-45b6-bfb7-f5e4385b1f74")
 			(effects
@@ -21340,7 +21340,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "1d0c2175-5959-4aa0-b504-1668bbc32dd7")
 			(effects
@@ -21351,7 +21351,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8aa6238e-716b-4e83-addd-07e8260fa16e")
@@ -21362,7 +21362,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1c6106c6-13a8-4c13-b9e2-296e0ee41a09")
@@ -21373,7 +21373,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21460,7 +21460,7 @@
 			(uuid "1445aa1c-01e3-4359-80be-a588dfd7f473")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "a167425f-46ce-4ef7-9748-2ce976df6a9f")
 			(effects
@@ -21471,7 +21471,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -21481,7 +21481,7 @@
 			(uuid "a1950a07-57c9-43c1-b41c-f5d3f1c218a6")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -24683,7 +24683,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 		(layer "F.Cu")
 		(uuid "73c33035-01f0-477d-8dd2-a671dc5da86d")
-		(at -26.3 188.5)
+		(at 36.85 73.8)
 		(descr "CP, Radial series, Radial, pin pitch=3.50mm, diameter=8mm, height=12mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "C66"
@@ -26966,7 +26966,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "764496f0-a69d-4572-bdcd-7b20fc0089da")
-		(at -179.125 68.425)
+		(at 208.65 61.5)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C84"
@@ -27147,7 +27147,7 @@
 	(footprint "Resistor_THT:R_Array_SIP9"
 		(layer "F.Cu")
 		(uuid "79337859-16ec-4f03-b9e6-1de06a31b21e")
-		(at 146.4 43.2 -90)
+		(at 156.6 43.91 -90)
 		(descr "9-pin Resistor SIP pack")
 		(tags "R")
 		(property "Reference" "RN4"
@@ -28316,7 +28316,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "7cd1683f-1c4b-455f-8be8-a38237c99b19")
-		(at -179.125 49.175)
+		(at 167.35 119.45)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C68"
@@ -29297,7 +29297,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "862bdf30-1649-4a44-a55e-c1149ab0f0ed")
-		(at -120.505 11.225)
+		(at 77.65 32.15)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C53"
@@ -30355,7 +30355,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "F.Cu")
 		(uuid "8c8c16b1-9de2-498d-8e4a-ab65a98a2b39")
-		(at -128.6 210.6)
+		(at 239.9 111.85)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C87"
@@ -33503,7 +33503,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "94f1230a-29e6-491a-a33e-49f310ade0f6")
-		(at -127.135 67.775)
+		(at 59.55 34.9)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C40"
@@ -34257,7 +34257,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "96cf04a5-8f5e-4c76-a660-56e0c3284da9")
-		(at -179.125 54.625)
+		(at 208.65 47.7)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C80"
@@ -36131,7 +36131,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "9cef0054-14bd-42ec-a451-e9e313adf169")
-		(at -148.055 50.175)
+		(at 136.55 31.65)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C70"
@@ -36493,11 +36493,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "9d7c04f1-8998-4061-8593-eb3c160b4a8a")
-		(at -148.055 67.425)
+		(at 106.25 56.85 -90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C75"
-			(at 2.5 -2.2 0)
+			(at 7.2 0.2 180)
 			(layer "F.SilkS")
 			(uuid "9254d184-7519-4ddd-84b3-41d8ca4e83de")
 			(effects
@@ -36508,7 +36508,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "37690f84-9f57-4f9f-886c-aa5d2b4d15d7")
 			(effects
@@ -36519,7 +36519,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5c37eb30-6b6d-44b5-b8f3-5f14fb98cd38")
@@ -36530,7 +36530,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "72b644e2-4514-4dc6-bc2e-9516d5dd7ca2")
@@ -36541,7 +36541,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -36566,24 +36566,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "eb2ac5a5-0c95-4325-8be2-306b48ba6647")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e75d4252-bef9-479e-8aef-f9dfd3c74f95")
+			(uuid "372747bf-3aa2-4cab-8b3f-66205cd26d4f")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -36596,14 +36586,24 @@
 			(uuid "a6fc964d-69d3-41a6-abb2-6afd312ee74d")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "372747bf-3aa2-4cab-8b3f-66205cd26d4f")
+			(uuid "e75d4252-bef9-479e-8aef-f9dfd3c74f95")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "eb2ac5a5-0c95-4325-8be2-306b48ba6647")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -36628,7 +36628,7 @@
 			(uuid "e675de57-6440-42a4-b83a-1279555f917d")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "efe70898-7abc-4e26-9229-fd15a9ab9229")
 			(effects
@@ -36639,7 +36639,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -36649,7 +36649,7 @@
 			(uuid "db0d4ad6-0326-41d6-8634-ccfc6844fffc")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -39250,7 +39250,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 		(layer "F.Cu")
 		(uuid "acf1320c-79a2-4d82-9e89-e72843ffbcf2")
-		(at -39.5 188.9)
+		(at 138.75 130.9)
 		(descr "CP, Radial series, Radial, pin pitch=3.50mm, diameter=8mm, height=12mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "C11"
@@ -40993,7 +40993,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "F.Cu")
 		(uuid "ad03aa32-a67d-48a0-95dd-ef0bae080e6a")
-		(at -120.8 201.2)
+		(at 179.25 25.6)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C89"
@@ -42815,7 +42815,7 @@
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "b77aa5ae-2a9f-4c15-966e-2abcbd9ae709")
-		(at 36.9 153.1)
+		(at 56.41 63.77)
 		(descr "Through hole straight pin header, 2x03, 2.54mm pitch, double rows")
 		(tags "Through hole pin header THT 2x03 2.54mm double row")
 		(property "Reference" "J5"
@@ -43121,7 +43121,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 		(layer "F.Cu")
 		(uuid "b9139463-be17-4d8c-b950-61cb1dd72ce9")
-		(at 66.04 182.88)
+		(at 205.2 182.4)
 		(descr "CP, Radial series, Radial, pin pitch=3.50mm, diameter=8mm, height=12mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "C22"
@@ -45102,7 +45102,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "bc65673a-d483-4798-a068-820b1beb8b24")
-		(at -179.125 38.825)
+		(at 145.3 193.05)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C31"
@@ -49121,13 +49121,13 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c59f5340-fc94-46e5-a098-b1bdf8c73cbb")
-		(at 298.9 80.15)
+		(at 70.15 168.45 180)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C58"
-			(at 2.5 -2.2 0)
+			(at 7.9 0 0)
 			(layer "F.SilkS")
-			(uuid "d3b0f028-1610-4059-9cf7-2521fa86af6e")
+			(uuid "dbecbd8e-6784-490c-bc4e-ee6c42568746")
 			(effects
 				(font
 					(size 1 1)
@@ -49138,7 +49138,7 @@
 		(property "Value" "0.1uF"
 			(at 2.5 2.2 0)
 			(layer "F.Fab")
-			(uuid "9eb12762-3fa9-4eef-ba3e-95e8bb185acf")
+			(uuid "1752e982-c96e-4a99-8a6f-4b2724e3a355")
 			(effects
 				(font
 					(size 1 1)
@@ -49150,7 +49150,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cd765604-016d-4c35-aea2-4e2719662498")
+			(uuid "14678938-e301-4530-9642-d48e3bcae6d9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49161,7 +49161,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7634ac6b-dfa0-448a-870a-2f7d4fdafd2e")
+			(uuid "14b49749-c769-4ee4-b4e2-0e9f9db51ebd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49169,7 +49169,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49194,24 +49194,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "19654a10-9d16-4f9e-ab97-50e1159e86d4")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e0f1737d-94ff-42dd-9872-f93fb7b065f5")
+			(uuid "37ad9134-35db-410b-9704-b6495a5c5591")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -49224,14 +49214,24 @@
 			(uuid "ce335e4d-427f-491e-8236-14cf6d327c8d")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "37ad9134-35db-410b-9704-b6495a5c5591")
+			(uuid "e0f1737d-94ff-42dd-9872-f93fb7b065f5")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "19654a10-9d16-4f9e-ab97-50e1159e86d4")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -49267,7 +49267,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -49277,7 +49277,7 @@
 			(uuid "fcea753b-18eb-4f12-a509-2dc4ad78079c")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -51576,11 +51576,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c75043cf-4a7d-4fe8-9f62-cff6859cedbf")
-		(at 298.9 93.95)
+		(at 83.05 133.05)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C62"
-			(at 2.5 -2.2 0)
+			(at 7.9 0.1 0)
 			(layer "F.SilkS")
 			(uuid "1778ad7a-bbea-4cb6-b466-414437c00435")
 			(effects
@@ -51757,7 +51757,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c7f8f1bd-4eca-4eaf-a825-fca02a46ff34")
-		(at -179.125 45.725)
+		(at 145.3 199.95)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C33"
@@ -53338,7 +53338,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "ceb513d9-f1f0-48bc-8ce6-4d9dddefb835")
-		(at -120.505 21.575)
+		(at 93.1 62.1)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C67"
@@ -53913,11 +53913,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "d0cb9c4e-e80c-47fd-b323-05dfc04a83a7")
-		(at 298.9 83.6)
+		(at 55.15 160.95 90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C59"
-			(at 2.5 -2.2 0)
+			(at -2.1 -0.2 180)
 			(layer "F.SilkS")
 			(uuid "872c2724-989f-4a01-bb34-20f4d1d2103e")
 			(effects
@@ -53928,7 +53928,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "8888441c-c5e1-41a5-95c7-00f8f7c95a61")
 			(effects
@@ -53939,7 +53939,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7e96c075-c19e-4d08-8e50-33839793f228")
@@ -53950,7 +53950,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3beeab10-dd3b-4e00-a5c3-0bc9873c7d66")
@@ -53961,7 +53961,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -54048,7 +54048,7 @@
 			(uuid "2a1416f7-8cf1-4cb5-be72-379a448240a0")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "106d1297-e28b-4379-a748-d39b52b56701")
 			(effects
@@ -54059,7 +54059,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -54069,7 +54069,7 @@
 			(uuid "adbc0b37-95e8-4dc3-bc3f-41742ece8e57")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -54380,7 +54380,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "F.Cu")
 		(uuid "d3d12de1-fdb2-4410-83ad-ccbe80425a1d")
-		(at -102.9 198.5)
+		(at 193.3 12.65)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C77"
@@ -57206,11 +57206,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "da629f90-7c90-465d-b7ed-d64f57973733")
-		(at -148.055 70.875)
+		(at 106.25 39.05 -90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C76"
-			(at 2.5 -2.2 0)
+			(at 7.15 0.1 180)
 			(layer "F.SilkS")
 			(uuid "25f750ca-afd9-47bd-8015-5d23d2fa4136")
 			(effects
@@ -57221,7 +57221,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "053b3018-eeb9-4108-9350-6897e2e1033e")
 			(effects
@@ -57232,7 +57232,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b2a99846-d9a6-41c7-8464-53a273328eea")
@@ -57243,7 +57243,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4951cd9b-8840-4f90-a75a-5d7bb5d1e3a2")
@@ -57254,7 +57254,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -57279,24 +57279,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "85428613-91bd-4343-b686-3ad0b4844e45")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e7f64b95-76c8-4d78-a9c4-ef8926c2fcc1")
+			(uuid "d63b4441-f3dd-4284-aca0-d6d667ad8f01")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -57309,14 +57299,24 @@
 			(uuid "e55ce097-63cb-4c75-a434-5c42ad1d2163")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d63b4441-f3dd-4284-aca0-d6d667ad8f01")
+			(uuid "e7f64b95-76c8-4d78-a9c4-ef8926c2fcc1")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "85428613-91bd-4343-b686-3ad0b4844e45")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -57341,7 +57341,7 @@
 			(uuid "c1d71dfb-5855-404e-b852-9dff37cb243c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "4b8506d8-3f69-4a09-93a1-f968ae46cfc7")
 			(effects
@@ -57352,7 +57352,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -57362,7 +57362,7 @@
 			(uuid "6211f3e8-78d6-41ed-a7ce-e2e8da339625")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -57625,7 +57625,7 @@
 	(footprint "Resistor_THT:R_Array_SIP9"
 		(layer "F.Cu")
 		(uuid "da8c36fb-6041-4152-8aa0-3567ae34c478")
-		(at 127.4 33.1 180)
+		(at 118 9.1 180)
 		(descr "9-pin Resistor SIP pack")
 		(tags "R")
 		(property "Reference" "RN3"
@@ -58310,11 +58310,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "dce4b8b8-df5b-4e79-86e6-0f3a1a5e6a0b")
-		(at -148.055 60.525)
+		(at 126.45 71.95)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C73"
-			(at 2.5 -2.2 0)
+			(at 2.45 2.25 0)
 			(layer "F.SilkS")
 			(uuid "4d2817e1-a383-4941-8070-51ae96dc1b37")
 			(effects
@@ -58491,7 +58491,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "dde34e86-cc9d-4a73-990a-a058c1e4f848")
-		(at -179.125 64.975)
+		(at 208.65 58.05)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C83"
@@ -58672,7 +58672,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "e018e6ac-c1b6-4c02-b3d8-6fd5ab667540")
-		(at -148.055 46.725)
+		(at 123.9 31.6)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C69"
@@ -58853,7 +58853,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "e283d8a1-9c51-460b-8b0d-9ecc1ef446f7")
-		(at -179.125 42.275)
+		(at 145.3 196.5)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C32"
@@ -59034,7 +59034,7 @@
 	(footprint "Resistor_THT:R_Array_SIP9"
 		(layer "F.Cu")
 		(uuid "e3534cdd-5b1c-4fa1-b177-0883bd7dd4c1")
-		(at 140.5 143.76 -90)
+		(at 137.9 143.91 -90)
 		(descr "9-pin Resistor SIP pack")
 		(tags "R")
 		(property "Reference" "RN10"
@@ -59510,11 +59510,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "e961a655-dd26-45e4-948c-385489b60f71")
-		(at 298.9 97.4)
+		(at 72.8 133.05 180)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C63"
-			(at 2.5 -2.2 0)
+			(at 8.05 -0.1 0)
 			(layer "F.SilkS")
 			(uuid "2d5b66a1-2027-4b9c-ae34-1725e73fc566")
 			(effects
@@ -59558,7 +59558,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -59583,24 +59583,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6a2af440-d78b-4aba-93dc-fd9099abbaca")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5071cd45-c929-48c6-a76e-6655d49f7b2d")
+			(uuid "b4a05d85-6115-4b11-8603-d92d25360566")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -59613,14 +59603,24 @@
 			(uuid "a01a3786-6c6e-4f26-ad02-935776f82fda")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b4a05d85-6115-4b11-8603-d92d25360566")
+			(uuid "5071cd45-c929-48c6-a76e-6655d49f7b2d")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6a2af440-d78b-4aba-93dc-fd9099abbaca")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -59656,7 +59656,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -59666,7 +59666,7 @@
 			(uuid "e4ed67d2-f123-4c7d-8f50-605291c95e1a")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -60578,7 +60578,7 @@
 	(footprint "Resistor_THT:R_Array_SIP9"
 		(layer "F.Cu")
 		(uuid "f08dcd17-301c-49b8-9ef5-4ae86b766d62")
-		(at 51.2 135.28 -90)
+		(at 46.95 138.21 -90)
 		(descr "9-pin Resistor SIP pack")
 		(tags "R")
 		(property "Reference" "RN11"
@@ -61004,7 +61004,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "f4328a7d-bdf7-4321-bb5a-48860250b730")
-		(at -179.125 75.325)
+		(at 208.65 68.4)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C86"
@@ -61185,11 +61185,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "f532dc80-4bab-4df2-a6d3-32676a11e962")
-		(at -148.055 53.625)
+		(at 146.4 49.25 90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C71"
-			(at 2.5 -2.2 0)
+			(at 6.9 0.25 180)
 			(layer "F.SilkS")
 			(uuid "db709749-1918-4a4e-820e-be3d880e788c")
 			(effects
@@ -61200,7 +61200,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "e45bbe92-3e1d-42e7-9646-7ceeb02274fc")
 			(effects
@@ -61211,7 +61211,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e8298f77-e973-43ab-b586-9ec7a2f6692e")
@@ -61222,7 +61222,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1c8e5fc3-7ad7-4c79-a91a-693cb2462a4c")
@@ -61233,7 +61233,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -61320,7 +61320,7 @@
 			(uuid "de681565-061e-4f21-8e8c-aa9763c9c3e8")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "b0ee1406-89ae-4021-af6f-c47051c44103")
 			(effects
@@ -61331,7 +61331,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61341,7 +61341,7 @@
 			(uuid "d1b81870-186e-4748-8d3b-a698a1028c8f")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -61366,7 +61366,7 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "F.Cu")
 		(uuid "f6f1b145-7f0f-465e-a5e3-730facee840e")
-		(at -57.7 235.7)
+		(at 203.8 14.2)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C79"
@@ -63425,7 +63425,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "fb6c31eb-e621-4921-ab16-77e1b36b7d65")
-		(at -148.055 57.075)
+		(at 139.05 71.95 180)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C72"
@@ -63473,7 +63473,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -63498,24 +63498,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8b8537e2-24ff-4d2f-aeb9-3811d6b33d73")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "7a38a277-3256-42fd-b359-5cbb3bcb2da1")
+			(uuid "503aa0c1-f6d1-43bb-a066-25e2112c33e8")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -63528,14 +63518,24 @@
 			(uuid "db83e3f9-f4c8-4316-b8b8-6911c8a0d731")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "503aa0c1-f6d1-43bb-a066-25e2112c33e8")
+			(uuid "7a38a277-3256-42fd-b359-5cbb3bcb2da1")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8b8537e2-24ff-4d2f-aeb9-3811d6b33d73")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -63571,7 +63571,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -63581,7 +63581,7 @@
 			(uuid "99db35ac-0708-439c-8469-a5d07d346d01")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -63606,11 +63606,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "fd583034-8887-4fe3-9712-a1fe010149d3")
-		(at 298.9 76.7)
+		(at 72.85 168.45)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C57"
-			(at 2.5 -2.2 0)
+			(at 7.8 0 0)
 			(layer "F.SilkS")
 			(uuid "d4ed56d7-1881-4ed1-a77b-09aafc56e082")
 			(effects
@@ -63938,11 +63938,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "ffa8feb1-49ee-403d-a85c-46ffadefa1c1")
-		(at -152.195 11.225)
+		(at 146.45 108.5 90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C12"
-			(at 2.5 -2.2 0)
+			(at 2.5 -2.2 90)
 			(layer "F.SilkS")
 			(uuid "84e34cda-fd32-4aab-b730-fedee428fb32")
 			(effects
@@ -63953,7 +63953,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "63075a00-8d5e-46f2-88fb-4bce9c84d0f1")
 			(effects
@@ -63964,7 +63964,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fa1e861a-52a0-4a22-8a15-5cc0201b9f1f")
@@ -63975,7 +63975,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ff222b82-7153-42ed-a98c-13723ba4b4d4")
@@ -63986,7 +63986,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -64073,7 +64073,7 @@
 			(uuid "829eb01f-74c0-49fa-9a0a-3080d788a0cd")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "8fa922e2-1c45-4d7b-809b-076c07fd9659")
 			(effects
@@ -64084,7 +64084,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -64094,7 +64094,7 @@
 			(uuid "6a75c257-8edf-4873-85a7-bfc46460fdfe")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -64119,7 +64119,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "ffda2512-fc7e-4d07-93d3-72a96cdaaefa")
-		(at -127.135 54.825)
+		(at 41.8 81.7)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C64"
