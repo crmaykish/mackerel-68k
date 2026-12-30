@@ -376,7 +376,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "00d89f0b-73ac-49e4-ae3f-bb53a55d634b")
-		(at -158.205 60.525)
+		(at 298.9 87.05)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C60"
@@ -1920,7 +1920,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "03b3977a-97db-41cb-8c84-3cc8d25b13ec")
-		(at -179.125 14.675)
+		(at 173.5 131.1)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C24"
@@ -2322,11 +2322,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "09d00ef7-d464-4752-aac1-c16ff31d3aaa")
-		(at -179.125 28.475)
+		(at 155.5 171.5)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C28"
-			(at 2.5 -2.2 0)
+			(at 2.6 2.1 0)
 			(layer "F.SilkS")
 			(uuid "39b6b228-8aef-4873-b63c-58a733d917dd")
 			(effects
@@ -5006,7 +5006,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "1af04bc2-432a-4ff7-b62d-ce635a2feac1")
-		(at -152.195 18.125)
+		(at 135.8 78.9)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C14"
@@ -5842,7 +5842,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "2989bf46-5b5a-4fd9-a709-3b1b95268df9")
-		(at -179.125 21.575)
+		(at 176 171.5 180)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C26"
@@ -5890,7 +5890,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -5915,24 +5915,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6c3c3ac1-b63e-4090-b300-3156c4646b12")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f5c16a0c-eee1-4819-b65a-e40b7e8df1a1")
+			(uuid "0652ab4c-37fc-4b6a-81da-8092cc0e35b9")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -5945,14 +5935,24 @@
 			(uuid "19061d3f-3998-4e7f-b45f-3a32e6222dcd")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0652ab4c-37fc-4b6a-81da-8092cc0e35b9")
+			(uuid "f5c16a0c-eee1-4819-b65a-e40b7e8df1a1")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6c3c3ac1-b63e-4090-b300-3156c4646b12")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -5988,7 +5988,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -5998,7 +5998,7 @@
 			(uuid "a993c4d9-8700-495a-aa2d-b9726d525b9d")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -11861,7 +11861,7 @@
 	(footprint "Package_LCC:PLCC-68_THT-Socket"
 		(layer "F.Cu")
 		(uuid "46603edf-acf9-4bd4-9d6d-08e81591a287")
-		(at 83.76 150.16 -90)
+		(at 337.34 85.28 -90)
 		(descr "PLCC, 68 pins, through hole")
 		(tags "plcc leaded")
 		(property "Reference" "U17"
@@ -15637,7 +15637,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "5b926fba-d19e-4d83-a760-d1ba10a6aea5")
-		(at -158.205 63.975)
+		(at 298.9 90.5)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C61"
@@ -16039,11 +16039,11 @@
 	(footprint "Package_LCC:PLCC-84_THT-Socket"
 		(layer "F.Cu")
 		(uuid "5c6cb21b-d730-4f9f-81e6-9def59031ccd")
-		(at 162.4 134.56)
+		(at 163.3 136.1)
 		(descr "PLCC, 84 pins, through hole")
 		(tags "plcc leaded")
 		(property "Reference" "U3"
-			(at 0 -3.77 0)
+			(at 6.4 -4.3 0)
 			(layer "F.SilkS")
 			(uuid "025099e5-722a-4fad-80cc-c8e85265f73e")
 			(effects
@@ -18843,7 +18843,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "60dd620e-11f0-47cc-a5a3-0efd25f97a48")
-		(at -179.125 11.225)
+		(at 160.8 131.1)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C23"
@@ -20926,11 +20926,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "6a0184f7-76af-4dd9-afc8-15151744c39b")
-		(at -179.125 18.125)
+		(at 183.6 148.8 90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C25"
-			(at 2.5 -2.2 0)
+			(at 6.9 0 180)
 			(layer "F.SilkS")
 			(uuid "acfacc1f-7067-4f27-a261-0aa223e7c7fd")
 			(effects
@@ -20941,7 +20941,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "6e49a084-b479-4fb9-9c19-cea2205ca2bb")
 			(effects
@@ -20952,7 +20952,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5add8c82-e4ba-4fb3-bc3d-0655b8e4bc72")
@@ -20963,7 +20963,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3bb5cb0e-dbbd-4dca-887b-87a25b769164")
@@ -20974,7 +20974,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -21061,7 +21061,7 @@
 			(uuid "21a16d68-6238-4b13-afeb-fe7a51234e74")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "0bc41d85-1162-44bd-822e-012837465a8e")
 			(effects
@@ -21072,7 +21072,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -21082,7 +21082,7 @@
 			(uuid "4d8551b7-8c59-43d4-b8f0-c3994207c8e7")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -21325,7 +21325,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "6c5bc949-4d63-4472-abad-4aaef9956429")
-		(at -158.205 46.725)
+		(at 298.9 73.25)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C56"
@@ -34076,11 +34076,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "968f7a7a-625d-4a20-b8b6-00b010d74a2e")
-		(at -152.195 31.925)
+		(at 117.7 119.3)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C18"
-			(at 2.5 -2.2 0)
+			(at 2.6 2.1 0)
 			(layer "F.SilkS")
 			(uuid "32261d1f-d28a-410f-9f82-76723089a82e")
 			(effects
@@ -36312,7 +36312,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "9d4da79a-b2c7-4309-bbb5-1d7bd2060fb2")
-		(at -152.195 38.825)
+		(at 112.8 79)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C20"
@@ -36674,11 +36674,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "9d85eb90-4bdf-4a0b-89ea-b1136b400f6c")
-		(at -179.125 25.025)
+		(at 163.2 171.5)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C27"
-			(at 2.5 -2.2 0)
+			(at 2.6 2.1 0)
 			(layer "F.SilkS")
 			(uuid "7aba1eb8-68f2-45dd-bb19-9d06394a4d63")
 			(effects
@@ -37314,11 +37314,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "a1bd524f-717f-43ea-814f-a2a2046e034b")
-		(at -152.195 28.475)
+		(at 125.6 119.3)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C17"
-			(at 2.5 -2.2 0)
+			(at 2.5 2.2 0)
 			(layer "F.SilkS")
 			(uuid "eb8299b5-dabd-4f1d-8c1b-145ea4dd7110")
 			(effects
@@ -37495,11 +37495,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "a438468d-af2f-4371-bc26-6b69082adabe")
-		(at -152.195 25.025)
+		(at 138.5 119.3)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C16"
-			(at 2.5 -2.2 0)
+			(at 2.5 2.1 0)
 			(layer "F.SilkS")
 			(uuid "26f77d1d-4f3c-4749-94e5-8ed6c082f9d1")
 			(effects
@@ -39069,11 +39069,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "ac14edd7-05c1-46c2-9764-9efe4553601c")
-		(at -152.195 21.575)
+		(at 145.8 96.6 90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C15"
-			(at 2.5 -2.2 0)
+			(at -2.1 0.1 180)
 			(layer "F.SilkS")
 			(uuid "ad8ad625-0094-4324-b8f1-c6d563e8fe0c")
 			(effects
@@ -39084,7 +39084,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "55ca2e86-df3a-4baf-8adb-bfdb325e12c2")
 			(effects
@@ -39095,7 +39095,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "67103dad-7ba9-4f09-8d07-4e7b044007a6")
@@ -39106,7 +39106,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8064f99d-245a-4c69-b48a-3ba3d88e0d5f")
@@ -39117,7 +39117,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -39204,7 +39204,7 @@
 			(uuid "998045a7-8f49-4e27-b692-fb0b0553ab49")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "171fd428-324d-4c07-b2c8-3afc00819075")
 			(effects
@@ -39215,7 +39215,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -39225,7 +39225,7 @@
 			(uuid "a6937ee1-0a2c-4612-83f4-1e935e7e704c")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48352,11 +48352,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c40340a7-c452-46a9-a2fc-6f7d5d1b1bce")
-		(at -152.195 35.375)
+		(at 105.3 104.2 -90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C19"
-			(at 2.5 -2.2 0)
+			(at 7 0.1 180)
 			(layer "F.SilkS")
 			(uuid "e74ec50f-e2d5-430a-a276-c4d5984acf0a")
 			(effects
@@ -48367,7 +48367,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "34f036ec-2f00-4dcd-aa25-00b0983ca302")
 			(effects
@@ -48378,7 +48378,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5965edbf-3bcc-48e1-8aff-93c3066da787")
@@ -48389,7 +48389,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9b37272c-109e-41d0-bec8-cfe052d35a11")
@@ -48400,7 +48400,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -48425,24 +48425,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d1088345-33d8-4746-8d66-7e0330264c94")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2d8c081a-75e9-4acb-b1ef-3f35cafc7fb1")
+			(uuid "3d823cef-0552-4eaf-975b-3b235516f3c8")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -48455,14 +48445,24 @@
 			(uuid "ad27954d-da9f-41a7-91d9-d8818e243538")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3d823cef-0552-4eaf-975b-3b235516f3c8")
+			(uuid "2d8c081a-75e9-4acb-b1ef-3f35cafc7fb1")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d1088345-33d8-4746-8d66-7e0330264c94")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -48487,7 +48487,7 @@
 			(uuid "0fcb4f21-0f93-4bb6-88a2-35accab4645b")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "e7785bd9-7a99-4749-85b7-35b16d8a0faf")
 			(effects
@@ -48498,7 +48498,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -48508,7 +48508,7 @@
 			(uuid "66a935ab-c1c1-4bf1-8e77-ca6bae16194d")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -49121,7 +49121,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c59f5340-fc94-46e5-a098-b1bdf8c73cbb")
-		(at -158.205 53.625)
+		(at 298.9 80.15)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C58"
@@ -51395,7 +51395,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c6e60b25-00e2-4b77-8f69-ccf6c5b3b0fb")
-		(at -152.195 14.675)
+		(at 123 78.9)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C13"
@@ -51576,7 +51576,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "c75043cf-4a7d-4fe8-9f62-cff6859cedbf")
-		(at -158.205 67.425)
+		(at 298.9 93.95)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C62"
@@ -52936,7 +52936,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "cdfc92fd-856c-42f8-8fdb-b78e0bea6e74")
-		(at -179.125 35.375)
+		(at 150.5 131.1)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C30"
@@ -53732,11 +53732,11 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "d0baa2e8-da5e-4cbd-afaa-a79cb62a26d6")
-		(at -179.125 31.925)
+		(at 143.1 156.4 -90)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C29"
-			(at 2.5 -2.2 0)
+			(at 7 0.1 180)
 			(layer "F.SilkS")
 			(uuid "34db1dc9-d6d9-46b9-ae15-a4e9408475dc")
 			(effects
@@ -53747,7 +53747,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 2.5 2.2 0)
+			(at 2.5 2.2 90)
 			(layer "F.Fab")
 			(uuid "fa927a47-2721-475b-a261-9214562726df")
 			(effects
@@ -53758,7 +53758,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2036c5f1-1bf8-476f-bb5c-512d22a48eb0")
@@ -53769,7 +53769,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a9a1f3f5-659e-420d-a019-c2d96e4e2c6e")
@@ -53780,7 +53780,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -53805,24 +53805,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 0.23 -1.07)
-			(end 4.77 -1.07)
+			(start 4.77 1.07)
+			(end 0.23 1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4ed868f7-c554-4a37-9923-64871c924981")
-		)
-		(fp_line
-			(start 0.23 -1.014)
-			(end 0.23 -1.07)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "5442253b-6c2e-4b44-a066-90d71ed461b1")
+			(uuid "0fb9bdd4-5dec-4405-8d0d-1c9ed2a8dcaa")
 		)
 		(fp_line
 			(start 4.77 1.014)
@@ -53835,14 +53825,24 @@
 			(uuid "c437d6bf-2b5c-4f9a-9357-339f5a366cf1")
 		)
 		(fp_line
-			(start 4.77 1.07)
-			(end 0.23 1.07)
+			(start 0.23 -1.014)
+			(end 0.23 -1.07)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0fb9bdd4-5dec-4405-8d0d-1c9ed2a8dcaa")
+			(uuid "5442253b-6c2e-4b44-a066-90d71ed461b1")
+		)
+		(fp_line
+			(start 0.23 -1.07)
+			(end 4.77 -1.07)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4ed868f7-c554-4a37-9923-64871c924981")
 		)
 		(fp_rect
 			(start -1.05 -1.2)
@@ -53867,7 +53867,7 @@
 			(uuid "7b00e066-3d32-4b15-9693-25a963401732")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "b35e91ee-7cd8-41fd-9d0b-885cbfd1939f")
 			(effects
@@ -53878,7 +53878,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -53888,7 +53888,7 @@
 			(uuid "b4d3bb43-0509-4ad7-9e9e-91494b95eb55")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 270)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -53913,7 +53913,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "d0cb9c4e-e80c-47fd-b323-05dfc04a83a7")
-		(at -158.205 57.075)
+		(at 298.9 83.6)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C59"
@@ -55964,11 +55964,11 @@
 	(footprint "Package_LCC:PLCC-84_THT-Socket"
 		(layer "F.Cu")
 		(uuid "d683e357-4c4b-44f4-aad9-2b3973eff884")
-		(at 124.46 85.09)
+		(at 125.6 83.86)
 		(descr "PLCC, 84 pins, through hole")
 		(tags "plcc leaded")
 		(property "Reference" "U2"
-			(at 0 -3.77 0)
+			(at 6.1 -4.46 0)
 			(layer "F.SilkS")
 			(uuid "02ac9ddc-cbab-4a74-a085-bbbed53ed618")
 			(effects
@@ -59510,7 +59510,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "e961a655-dd26-45e4-948c-385489b60f71")
-		(at -158.205 70.875)
+		(at 298.9 97.4)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C63"
@@ -63606,7 +63606,7 @@
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
 		(layer "F.Cu")
 		(uuid "fd583034-8887-4fe3-9712-a1fe010149d3")
-		(at -158.205 50.175)
+		(at 298.9 76.7)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C57"
@@ -64300,11 +64300,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "1682dda7-d44c-4f0e-be68-fbd7d4e96fc9")
-		(at 126.9625 206.45 180)
+		(at 121.5375 141.1 180)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C3"
-			(at 0 1.85 0)
+			(at 1.7375 -1.9 0)
 			(layer "B.SilkS")
 			(uuid "e5d48497-077d-4b08-b875-402d2ad1bf68")
 			(effects
@@ -64465,11 +64465,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "3b128234-b21d-4ad5-bdb8-4f59686cbde5")
-		(at 126.9625 229.9 180)
+		(at 124.0625 148.7 180)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C10"
-			(at 0 1.85 0)
+			(at 4.2625 -0.1 0)
 			(layer "B.SilkS")
 			(uuid "8954aa87-5872-4860-b446-a00846037723")
 			(effects
@@ -64630,7 +64630,7 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "51ba356c-be92-45f9-8c89-e54bcf2a71c6")
-		(at 126.9625 223.2 180)
+		(at 121.5375 156.6 180)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C8"
@@ -64795,11 +64795,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "587378c3-ea49-41fa-a9f1-d9a800efe045")
-		(at 126.9625 213.15 180)
+		(at 109.9 149.9625 -90)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C5"
-			(at 0 1.85 0)
+			(at -1.5625 -2.2 180)
 			(layer "B.SilkS")
 			(uuid "1ac9d085-3d69-45dd-bdcd-b7d37684016c")
 			(effects
@@ -64811,7 +64811,7 @@
 			)
 		)
 		(property "Value" "0.1uF"
-			(at 0 -1.85 0)
+			(at 0 -1.85 90)
 			(layer "B.Fab")
 			(uuid "99910301-64cd-4ce1-82ab-894b22dee085")
 			(effects
@@ -64823,7 +64823,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b2460bd9-3261-4a82-892f-3f6e7b06e4fe")
@@ -64835,7 +64835,7 @@
 			)
 		)
 		(property "Description" "capacitor, US symbol"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a98809f1-1eb7-4e50-8bcb-899e402a1715")
@@ -64847,7 +64847,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -64915,7 +64915,7 @@
 			(uuid "da683191-9aff-470c-aa38-911d19cc50a5")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "202d002c-b37e-4880-ab6f-e1c0c9dab0f6")
 			(effects
@@ -64927,7 +64927,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.5625 0 180)
+			(at -1.5625 0 270)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -64936,7 +64936,7 @@
 			(uuid "f8536684-293e-486a-a0a5-110aaebe7dc6")
 		)
 		(pad "2" smd roundrect
-			(at 1.5625 0 180)
+			(at 1.5625 0 270)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -64960,11 +64960,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "5bda9d76-a8af-43b5-8c73-1e545dd87a1a")
-		(at 126.9625 209.8 180)
+		(at 123.6375 143.7 180)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C4"
-			(at 0 1.85 0)
+			(at 1.4375 -2 0)
 			(layer "B.SilkS")
 			(uuid "b589a10c-3311-49a1-b5df-b2a6967831da")
 			(effects
@@ -65125,11 +65125,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "940b54f1-636a-45d7-88ac-3ca92b24f62f")
-		(at 126.9625 203.1 180)
+		(at 111.3625 143.8)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C2"
-			(at 0 1.85 0)
+			(at 1.4375 2 0)
 			(layer "B.SilkS")
 			(uuid "31e33102-52b0-4f81-b715-fc19b1e9c84e")
 			(effects
@@ -65177,7 +65177,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -65203,16 +65203,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.711252 0.91)
-			(end 0.711252 0.91)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "fe1a519e-9649-4aeb-b308-4e61db8d1194")
-		)
-		(fp_line
 			(start -0.711252 -0.91)
 			(end 0.711252 -0.91)
 			(stroke
@@ -65221,6 +65211,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "04eab1e8-9214-4734-bfa0-24adbd39a2e2")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "fe1a519e-9649-4aeb-b308-4e61db8d1194")
 		)
 		(fp_rect
 			(start -2.48 1.15)
@@ -65257,7 +65257,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.5625 0 180)
+			(at -1.5625 0)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -65266,7 +65266,7 @@
 			(uuid "40327c70-f693-4b20-a591-e37e765e9811")
 		)
 		(pad "2" smd roundrect
-			(at 1.5625 0 180)
+			(at 1.5625 0)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -65290,11 +65290,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "9694353c-0f33-43d2-85a7-b2cc88ba4a94")
-		(at 126.9625 226.55 180)
+		(at 124.0375 151.4 180)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C9"
-			(at 0 1.85 0)
+			(at 3.5375 0 0)
 			(layer "B.SilkS")
 			(uuid "83b5cdd4-c59d-46df-ab2c-6cb200ac4f1b")
 			(effects
@@ -65455,11 +65455,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "9771f1d1-4868-440e-a52d-d34eaf68d165")
-		(at 126.9625 199.75 180)
+		(at 116.3375 141.1 180)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C1"
-			(at 0 1.85 0)
+			(at 0 -2 0)
 			(layer "B.SilkS")
 			(uuid "1e25fe28-7cc2-477b-840d-cb0bed4565d4")
 			(effects
@@ -65620,11 +65620,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "d1ad8c58-925b-4b5d-b6d8-7672f6495ec1")
-		(at 126.9625 219.85 180)
+		(at 116.3625 156.6)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C7"
-			(at 0 1.85 0)
+			(at 0 -1.8 0)
 			(layer "B.SilkS")
 			(uuid "bdae6f09-0b6e-40ad-9829-6c7e22cce927")
 			(effects
@@ -65672,7 +65672,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -65698,16 +65698,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.711252 0.91)
-			(end 0.711252 0.91)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "8979abac-db6a-4231-a1be-6475edabcc53")
-		)
-		(fp_line
 			(start -0.711252 -0.91)
 			(end 0.711252 -0.91)
 			(stroke
@@ -65716,6 +65706,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "b12f4c22-2da3-4041-b853-27a100b46f34")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "8979abac-db6a-4231-a1be-6475edabcc53")
 		)
 		(fp_rect
 			(start -2.48 1.15)
@@ -65752,7 +65752,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.5625 0 180)
+			(at -1.5625 0)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -65761,7 +65761,7 @@
 			(uuid "a08a444d-56ef-4f71-9555-7fea6d9b5bb7")
 		)
 		(pad "2" smd roundrect
-			(at 1.5625 0 180)
+			(at 1.5625 0)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -65785,11 +65785,11 @@
 	(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "d4b77091-7ddf-4755-80e7-a092cf3be6bf")
-		(at 126.9625 216.5 180)
+		(at 111.4625 154)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C6"
-			(at 0 1.85 0)
+			(at 1.3375 -1.8 0)
 			(layer "B.SilkS")
 			(uuid "90b3d652-b37d-45b2-93cf-fa824e29041a")
 			(effects
@@ -65837,7 +65837,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -65863,16 +65863,6 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.711252 0.91)
-			(end 0.711252 0.91)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2601324d-3682-43ac-84cd-7330dc6b8108")
-		)
-		(fp_line
 			(start -0.711252 -0.91)
 			(end 0.711252 -0.91)
 			(stroke
@@ -65881,6 +65871,16 @@
 			)
 			(layer "B.SilkS")
 			(uuid "82b7c6f5-b965-4482-8357-7fa727de31ac")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "2601324d-3682-43ac-84cd-7330dc6b8108")
 		)
 		(fp_rect
 			(start -2.48 1.15)
@@ -65917,7 +65917,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.5625 0 180)
+			(at -1.5625 0)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
@@ -65926,7 +65926,7 @@
 			(uuid "264ac1b5-74be-4ea7-b75d-ef8e040194d2")
 		)
 		(pad "2" smd roundrect
-			(at 1.5625 0 180)
+			(at 1.5625 0)
 			(size 1.325 1.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.188679)
