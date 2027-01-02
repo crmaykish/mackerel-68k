@@ -177,6 +177,73 @@ void fat16_get_file_name(fat16_dir_entry_t *dir_entry, char *filename)
     filename[12] = 0; // Null-terminate the string
 }
 
+int fat16_pad_file_name(const char *name, char *filename)
+{
+    int pos = 0;
+    int end = 8;
+
+    memcpy(filename, "        .   ", 13);
+
+    for (; *name; name++)
+    {
+        char c = *name;
+
+        if (c == '.')
+        {
+            // One dot only, and not at the start
+            if (pos == 0 || end == 12)
+                return -1;
+            pos = 9;
+            end = 12;
+            continue;
+        }
+
+        if (pos == end)
+            return -1; // name or extension too long
+
+        // Short names are stored in upper case
+        if (c >= 'a' && c <= 'z')
+            c -= 'a' - 'A';
+        filename[pos++] = c;
+    }
+
+    return pos == 0 ? -1 : 0;
+}
+
+int fat16_find_file(fat16_boot_sector_t *boot_sector, const char *filename, fat16_dir_entry_t *entry)
+{
+    uint32_t root_dir_sector = fat16_part_lba + boot_sector->reserved_sectors + (boot_sector->num_fats * boot_sector->fat_size_16);
+    uint8_t buffer[512];
+
+    for (int i = 0; i < boot_sector->root_entries; i++)
+    {
+        // 16 entries per sector
+        if (i % 16 == 0 && read_sector(root_dir_sector + i / 16, buffer, 1) != 0)
+            return -1;
+
+        fat16_dir_entry_t *e = (fat16_dir_entry_t *)(buffer + (i % 16) * 32);
+
+        // 0x00 marks the end of the directory
+        if (e->filename[0] == 0x00)
+            return -1;
+
+        // Skip deleted entries, directories, volume labels, long name entries and empty files
+        if (e->filename[0] == 0xE5 || (e->attributes & 0x18) || e->file_size == 0)
+            continue;
+
+        char name[13];
+        fat16_get_file_name(e, name);
+        if (strcmp(name, filename) == 0)
+        {
+            memcpy(entry, e, sizeof(*entry));
+            bswap_dir_entry(entry);
+            return 0;
+        }
+    }
+
+    return -1;
+}
+
 // Function to get the next cluster from the FAT
 uint16_t get_fat_entry(fat16_boot_sector_t *boot_sector, uint16_t cluster)
 {

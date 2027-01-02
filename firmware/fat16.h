@@ -65,6 +65,14 @@ int fat16_list_files(fat16_boot_sector_t *boot_sector, fat16_dir_entry_t files_l
 
 void fat16_get_file_name(fat16_dir_entry_t *dir_entry, char *filename);
 
+// Convert a typed name ("test.bin") to the padded form fat16_get_file_name()
+// returns ("TEST    .BIN"). Returns 0, or -1 if it isn't a valid 8.3 name
+int fat16_pad_file_name(const char *name, char *filename);
+
+// Search the whole root directory for a non-empty file by its padded name
+// Returns 0 and fills in entry if found, -1 otherwise
+int fat16_find_file(fat16_boot_sector_t *boot_sector, const char *filename, fat16_dir_entry_t *entry);
+
 int fat16_read_file(fat16_boot_sector_t *boot_sector, uint16_t starting_cluster, uint8_t *buffer, uint32_t buffer_size);
 
 #endif
