@@ -4934,10 +4934,10 @@
 		(uuid "94994157-0ff1-441a-8495-8d4f4515f717")
 	)
 	(junction
-		(at 72.39 54.61)
+		(at 48.26 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "98900baa-77e0-49b8-905f-0342fe380b20")
+		(uuid "9a555b86-cf79-4287-baeb-983615c04988")
 	)
 	(junction
 		(at 224.79 156.21)
@@ -5060,10 +5060,6 @@
 		(uuid "eb82146a-fb2b-410b-ba93-2bdbea7fc107")
 	)
 	(no_connect
-		(at 111.76 97.79)
-		(uuid "0ecd71b9-dfd3-4235-8b81-a2a716150593")
-	)
-	(no_connect
 		(at 177.8 95.25)
 		(uuid "36187212-da72-4dd7-a519-60a5a1f63f82")
 	)
@@ -5072,20 +5068,12 @@
 		(uuid "401ad7c3-3839-4e63-97b2-f204e4c5114f")
 	)
 	(no_connect
-		(at 111.76 102.87)
-		(uuid "6041fe37-c985-4e48-8aee-5d16d712c6dd")
-	)
-	(no_connect
 		(at 177.8 87.63)
 		(uuid "6cf09432-7834-4c38-8c4b-42c46112d63c")
 	)
 	(no_connect
 		(at 177.8 90.17)
 		(uuid "a7822034-26fb-4fe7-aca8-cfae535ae456")
-	)
-	(no_connect
-		(at 111.76 107.95)
-		(uuid "ee0dc3cf-41e0-43c9-9ba3-67552fdc32f6")
 	)
 	(no_connect
 		(at 227.33 48.26)
@@ -5123,6 +5111,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 54.61) (xy 77.47 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "149d5594-97d8-464b-9d42-28e1556f1c45")
+	)
+	(wire
+		(pts
 			(xy 186.69 148.59) (xy 194.31 148.59)
 		)
 		(stroke
@@ -5143,7 +5141,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 54.61) (xy 72.39 52.07)
+			(xy 72.39 52.07) (xy 72.39 55.88)
 		)
 		(stroke
 			(width 0)
@@ -5433,16 +5431,6 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 55.88) (xy 72.39 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "868c740c-f0ac-4dcb-aea1-af73df25ebae")
-	)
-	(wire
-		(pts
 			(xy 111.76 87.63) (xy 121.92 87.63)
 		)
 		(stroke
@@ -5473,16 +5461,6 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 54.61) (xy 77.47 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b724ae1-c810-4341-8ff6-18366f73bcbf")
-	)
-	(wire
-		(pts
 			(xy 252.73 78.74) (xy 252.73 82.55)
 		)
 		(stroke
@@ -5500,6 +5478,16 @@
 			(type default)
 		)
 		(uuid "9f104dc7-1486-4bbe-93c5-78afcde3214b")
+	)
+	(wire
+		(pts
+			(xy 48.26 46.99) (xy 67.31 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a20d817d-3eba-4526-9f9a-fb8cdb0d0092")
 	)
 	(wire
 		(pts
@@ -5533,7 +5521,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 46.99) (xy 67.31 46.99)
+			(xy 45.72 46.99) (xy 48.26 46.99)
 		)
 		(stroke
 			(width 0)
@@ -6065,6 +6053,30 @@
 			)
 		)
 	)
+	(global_label "CLK_DRAM2"
+		(shape input)
+		(at 66.04 54.61 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "01bc1f03-bd5f-49cb-aeb1-bd4cb1dfdf4e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 52.2296 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "CLK_DRAM"
 		(shape output)
 		(at 269.24 48.26 0)
@@ -6150,6 +6162,30 @@
 		(uuid "0a5a5f8c-c80f-4098-bb25-56a19827e542")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 208.506 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "{slash}CBACK"
+		(shape output)
+		(at 111.76 102.87 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0a88770e-30c9-4277-aed9-2b0c4c5cc6dd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 122.2443 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6486,6 +6522,30 @@
 		(uuid "3ae14101-7061-44cf-8c62-37135f6c1204")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 208.506 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "{slash}STERM"
+		(shape output)
+		(at 111.76 107.95 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "440789e4-0c2a-4ec0-a70d-d7d46d08ffed")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 122.1232 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7819,7 +7879,7 @@
 	)
 	(global_label "CLK_DRAM"
 		(shape input)
-		(at 66.04 46.99 180)
+		(at 45.72 46.99 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7829,7 +7889,7 @@
 		)
 		(uuid "be1996eb-ece0-41f5-baf8-eedbf8fd4597")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 53.4391 46.99 0)
+			(at 33.1191 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7982,6 +8042,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "{slash}CBREQ"
+		(shape input)
+		(at 111.76 97.79 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "de39a667-816c-4330-be51-b2578a3b4d1d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 122.3652 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -9433,6 +9517,98 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 48.26 50.8 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5438826c-2b57-4b3c-ba75-4066b6da8c02")
+		(property "Reference" "R48"
+			(at 45.72 52.578 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 48.26 52.578 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 50.038 50.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 48.26 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 48.26 50.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0dcb956d-7ce5-4105-a9c1-3d35f9d612c2")
+		)
+		(pin "2"
+			(uuid "83dcee8b-f0b8-497e-b2e3-ebb8f41f8491")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/4d40a837-3705-404c-b0d5-13197d2fd868"
+					(reference "R48")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_US")
 		(at 224.79 152.4 0)
 		(unit 1)
@@ -9675,6 +9851,84 @@
 			(project "mackerel-30-v1"
 				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/4d40a837-3705-404c-b0d5-13197d2fd868"
 					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 48.26 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6419d4b2-7414-4a7d-b963-41abbd7fc0c9")
+		(property "Reference" "#PWR033"
+			(at 48.26 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 48.26 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 48.26 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 48.26 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9541df92-d96e-4381-843c-d7f927cb16a4")
+		)
+		(instances
+			(project "mackerel-30-v1"
+				(path "/f87c48dc-c3d5-4996-ac86-ba552a719c2e/4d40a837-3705-404c-b0d5-13197d2fd868"
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)

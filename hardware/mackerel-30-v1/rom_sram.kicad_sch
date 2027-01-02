@@ -5384,30 +5384,6 @@
 			)
 		)
 	)
-	(global_label "R{slash}W"
-		(shape input)
-		(at 266.7 63.5 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8048ceca-042a-4704-9cd0-929f13979298")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 273.7371 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "{slash}IRQ_DUART"
 		(shape output)
 		(at 115.57 85.09 0)
@@ -5693,6 +5669,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "{slash}WE_ROM"
+		(shape input)
+		(at 266.7 63.5 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "97723d83-0beb-46fc-a9a7-80d8d09bc260")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 278.6356 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
